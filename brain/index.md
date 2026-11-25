@@ -1,0 +1,64 @@
+
+# YouTube Video Intelligence MCP — Knowledge Hub
+
+Welcome to the team's Second Brain.
+
+This vault stores research, technical decisions, project knowledge, meeting notes, and lessons learned for the YouTube Video Intelligence MCP Server.
+
+## Navigation
+
+### PARA Structure
+
+- [[projects/youtube-video-intelligence-mcp|Project Overview]]
+- [[areas/README|Areas]]
+- [[resources/README|Resources]]
+- [[inbox/README|Inbox]]
+- [[archive/README|Archive]]
+
+## Project Documentation
+
+### Available
+- [Software Requirements Specification](../docs/Software_Requirements_Specification.pdf)
+
+### Planned — Stage 2: Design
+- Architecture Documentation
+- Architecture Diagrams
+- Architecture Decision Records
+
+### Planned — Later Stages
+- Testing and CI Documentation
+- Defect and Regression Test Reports
+- Final Project Report
+
+### Team
+
+| Member | Responsibility |
+|---|---|
+| Boyina Saketh | Team Lead and MCP Integration |
+| KYS Yaswanth | YouTube Data API and Authentication |
+| Repalle Dhanush | Similarity, Recommendations and Engagement Analysis |
+| Anish Nagabundi | Playlist, Testing and Documentation |
+
+## Knowledge Management Rules
+
+1. Add new research to `brain/inbox/` first.
+2. Process research into the appropriate PARA folder.
+3. Use descriptive Markdown filenames.
+4. Link related notes using Obsidian `[[wikilinks]]`.
+5. Reference relevant requirement IDs (FR, NFR, SK).
+6. Record important project activities in [[log]].
+7. Submit brain changes through GitHub pull requests.
+
+## Project Requirements
+
+- Use only the official YouTube Data API v3.
+- Do not scrape YouTube.
+- Keep credentials and OAuth tokens outside the repository.
+- Use fixtures and mocks for ordinary CI tests.
+- Require explicit confirmation before playlist creation.
+
+---
+
+**Project:** YouTube Video Intelligence MCP Server  
+**Repository:** https://github.com/Alex240424/youtube-video-intelligence-mcp-
+**Vault:** brain/

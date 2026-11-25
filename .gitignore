@@ -1,0 +1,48 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+client_secret*.json
+token.json
+tokens/
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Build and coverage
+dist/
+build/
+coverage/
+htmlcov/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Obsidian temporary workspace files
+brain/.obsidian/workspace.json
+brain/.obsidian/workspace-mobile.json
+brain/.trash/
+
+# Ignore all local Obsidian configuration
+brain/.obsidian/
