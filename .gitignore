@@ -46,3 +46,43 @@ brain/.trash/
 
 # Ignore all local Obsidian configuration
 brain/.obsidian/
+
+# Additional Python build artifacts
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+
+# Additional virtual environments
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Additional testing and coverage artifacts
+.cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.hypothesis/
+
+# Additional secrets and credentials
+*.token
+tokens.json
+oauth_credentials.json
+*.pfx
+*.p12
+*.jwt
+
+# Local databases, logs and generated reports
+*.sqlite
+*.sqlite3
+*.db
+*.log
+fr2_*_report.json
+
+# Local desktop client configuration
+client.json
+claude_desktop_config.json

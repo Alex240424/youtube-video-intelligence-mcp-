@@ -5,7 +5,7 @@ record_status: historical-metadata-incomplete
 ---
 # YouTube Data API v3 Quota Costs and Governance
 
-> **Current-version clarification (2026-11-27):** Current operational policy: [[quota-ledger-and-cache]]. Historical quota descriptions below are not an authoritative live cloud quota figure.
+> **Current-version clarification (2026-11-27):** Current operational policy: [[quota-costs]]. Historical quota descriptions below are not an authoritative live cloud quota figure.
 
 **Requirement Trace:** CON-3, FR-0.3, NFR-QUO-1..5, TQ-6  
 **Related Notes:** [[provider-interface]]
@@ -38,4 +38,4 @@ These weights are deliberately retained for the local budget:
 3. **Cache Policy:** Cache hits consume **0 quota units**.
 4. **Ledgering:** Every real API call increments `spent_units` in a persistent or in-memory ledger.
 
-- Current related note: [[quota-ledger-and-cache]].
+- Current related note: [[quota-costs]].
