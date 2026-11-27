@@ -1,4 +1,3 @@
-
 # Project Activity Log
 
 This file records important activities, progress, decisions, and updates made throughout the YouTube Video Intelligence MCP Server project.
@@ -38,6 +37,38 @@ This file records important activities, progress, decisions, and updates made th
 - Stage 1 requirements and documentation: In progress.
 
 ---
+
+
+### 2026-11-27 — Stage 1: Content Intelligence Research
+
+**Contributor:** Repalle Dhanush
+
+**Issue:** #11
+
+**Activities:**
+- Integrated four existing AI-assisted research notes into the Second Brain.
+- Reviewed metadata-based video similarity techniques.
+- Reviewed channel subject discovery and ranking.
+- Examined recommendation preference signals and engagement metrics.
+
+**Research findings:**
+- TF-IDF and cosine similarity support metadata-based content discovery.
+- Independent candidate channel sampling improves subject relevance assessment.
+- Recommendations use available user-library signals rather than watch history.
+- Metadata-based analysis has limitations in measuring actual semantic relevance and viewing behaviour.
+
+**Related requirements:** FR-1, FR-2, FR-3, FR-4.
+
+**Related notes:**
+- [[canonical-video-relevance]]
+- [[channel-subject-discovery]]
+- [[engagement-metrics]]
+- [[similarity-techniques]]
+
+**Next steps:**
+- Submit research changes for independent teammate review.
+- Apply the verified findings during Stage 2 architecture and design.
+
 
 ## Future Updates
 
