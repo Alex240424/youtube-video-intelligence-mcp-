@@ -44,7 +44,7 @@ This vault stores research, technical decisions, project knowledge, meeting note
 1. Add new research to `brain/inbox/` first.
 2. Process research into the appropriate PARA folder.
 3. Use descriptive Markdown filenames.
-4. Link related notes using Obsidian `[[wikilinks]]`.
+4. Link related notes using Obsidian-style links to connect related notes.
 5. Reference relevant requirement IDs (FR, NFR, SK).
 6. Record important project activities in [[log]].
 7. Submit brain changes through GitHub pull requests.
