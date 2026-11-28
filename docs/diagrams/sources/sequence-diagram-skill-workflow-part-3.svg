@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2050" height="1017" viewBox="0 0 2050 1017">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4 L0,8 Z" fill="#34465a"/></marker></defs>
+<rect x="0" y="0" width="2050" height="1017" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="2050" height="100" rx="0" fill="#172b44" stroke="none" stroke-width="1.5"/>
+<text x="34" y="43" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#ffffff" text-anchor="start" font-weight="700">Sequence diagram • Video-to-playlist skill</text>
+<text x="35" y="74" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#d4e2f1" text-anchor="start" font-weight="400">Part 3 | Step 5: closing analytics or manual reconciliation</text>
+<rect x="0" y="981" width="2050" height="36" rx="0" fill="#e9eff5" stroke="none" stroke-width="1.5"/>
+<text x="32" y="1004" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#52667d" text-anchor="start" font-weight="700">YOUTUBE VIDEO INTELLIGENCE MCP  /  STAGE 2  /  CANONICAL v1.3.1</text>
+<text x="2020" y="1004" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#52667d" text-anchor="end" font-weight="400">Design reference • local stdio deployment</text>
+<rect x="25" y="120" width="2000" height="822" rx="10" fill="#ffffff" stroke="#b8c7d7" stroke-width="1.5"/>
+<rect x="25" y="120" width="2000" height="35" rx="8" fill="#e5edf5" stroke="none" stroke-width="1.5"/>
+<text x="40" y="144" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="700">Part 3 | Step 5: closing analytics or manual reconciliation</text>
+<rect x="52.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="170.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Human</text>
+<line x1="170.0" y1="202" x2="170.0" y2="927" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="480.0" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="597.5" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">AI client</text>
+<line x1="597.5" y1="202" x2="597.5" y2="927" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="907.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1025.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">MCP / registry</text>
+<line x1="1025.0" y1="202" x2="1025.0" y2="927" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1335.0" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1452.5" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Proposal store</text>
+<line x1="1452.5" y1="202" x2="1452.5" y2="927" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1762.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1880.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Provider / API</text>
+<line x1="1880.0" y1="202" x2="1880.0" y2="927" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="39" y="212" width="1972" height="38" rx="5" fill="#ecf7f1" stroke="#b0d3c2" stroke-width="1.5"/>
+<text x="51" y="235" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#196e55" text-anchor="start" font-weight="600">ALT  |  Successful creation (including valid completed replay).</text>
+<polyline points="597.5,290 1025.0,290" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="811.25" y="272" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">analyze_playlist(playlist_id)</text>
+<polyline points="1025.0,333 1880.0,333" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1452.5" y="315" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Read playlist and item metadata</text>
+<polyline points="1880.0,376 1025.0,376" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1452.5" y="358" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Normalized entries</text>
+<polyline points="1025.0,419 597.5,419" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="811.25" y="401" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Duration, count, diversity, spread, languages</text>
+<polyline points="597.5,462 170.0,462" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="383.75" y="444" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Report actual result / synthetic if offline</text>
+<rect x="39" y="473" width="1972" height="38" rx="5" fill="#ecf7f1" stroke="#b0d3c2" stroke-width="1.5"/>
+<text x="51" y="496" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#196e55" text-anchor="start" font-weight="600">ALT  |  Partial or uncertain write: stop skill; no automated retry or closing write workflow.</text>
+<polyline points="597.5,551 170.0,551" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="383.75" y="533" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Show known playlist ID and receipt</text>
+<rect x="39" y="562" width="1972" height="38" rx="5" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="51" y="585" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#a46510" text-anchor="start" font-weight="600">NOTE  |  Receipt fields: created_items, failed_items, unknown_items, not_attempted_items, playlist_creation_unknown, playlist_creation_error.</text>
+<polyline points="597.5,640 170.0,640" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="383.75" y="622" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Request manual inspection before further writes</text>
+<rect x="39" y="651" width="1972" height="38" rx="5" fill="#ecf7f1" stroke="#b0d3c2" stroke-width="1.5"/>
+<text x="51" y="674" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#196e55" text-anchor="start" font-weight="600">OPT  |  Later read-only reconciliation or plan analysis, separately requested.</text>
+<polyline points="597.5,729 1025.0,729" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="811.25" y="711" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">analyze_playlist(proposal_id)</text>
+<polyline points="1025.0,772 1452.5,772" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1238.75" y="754" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Read stored plan / receipt</text>
+<polyline points="1452.5,815 1025.0,815" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1238.75" y="797" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Proposal and reconciliation state</text>
+<polyline points="1025.0,858 597.5,858" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="811.25" y="840" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Analytics / receipt; no write</text>
+<polyline points="597.5,901 170.0,901" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="383.75" y="883" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Clearly label plan versus actual playlist</text>
+</svg>

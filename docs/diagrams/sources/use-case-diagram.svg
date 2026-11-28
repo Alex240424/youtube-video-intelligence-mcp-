@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1150" viewBox="0 0 1660 1150">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4 L0,8 Z" fill="#34465a"/></marker></defs>
+<rect x="0" y="0" width="1660" height="1150" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1660" height="100" rx="0" fill="#172b44" stroke="none" stroke-width="1.5"/>
+<text x="34" y="43" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#ffffff" text-anchor="start" font-weight="700">UML use case diagram</text>
+<text x="35" y="74" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#d4e2f1" text-anchor="start" font-weight="400">System boundary = MCP server; skill orchestration and CI remain outside the runtime</text>
+<rect x="0" y="1114" width="1660" height="36" rx="0" fill="#e9eff5" stroke="none" stroke-width="1.5"/>
+<text x="32" y="1137" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#52667d" text-anchor="start" font-weight="700">YOUTUBE VIDEO INTELLIGENCE MCP  /  STAGE 2  /  CANONICAL v1.3.1</text>
+<text x="1630" y="1137" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#52667d" text-anchor="end" font-weight="400">Design reference • local stdio deployment</text>
+<rect x="370" y="145" width="925" height="855" rx="12" fill="#ffffff" stroke="#b8c7d7" stroke-width="1.5"/>
+<text x="832" y="178" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#172b44" text-anchor="middle" font-weight="700">YouTube Video Intelligence MCP Server</text>
+<rect x="25" y="225" width="275" height="90" rx="9" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="162.5" y="250" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">«actor» Human user</text>
+<text x="162.5" y="274" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Learner / playlist owner</text>
+<rect x="25" y="415" width="275" height="90" rx="9" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="162.5" y="440" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">«actor» AI client</text>
+<text x="162.5" y="464" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">MCP tool invocation</text>
+<rect x="25" y="565" width="305" height="93" rx="7" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="40" y="587" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#a46510" text-anchor="start" font-weight="700">Client-side skill</text>
+<text x="40" y="608" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="start" font-weight="400">video-to-playlist orchestrates</text>
+<text x="40" y="627" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="start" font-weight="400">steps 1–5 via individual tools.</text>
+<text x="40" y="646" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="start" font-weight="400">Not an MCP tool itself.</text>
+<rect x="1350" y="310" width="285" height="95" rx="9" fill="#ecf7f1" stroke="#196e55" stroke-width="1.5"/>
+<text x="1492.5" y="335" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">«actor» YouTube API</text>
+<text x="1492.5" y="359" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Official Data API v3</text>
+<rect x="1350" y="705" width="285" height="95" rx="9" fill="#ecf7f1" stroke="#196e55" stroke-width="1.5"/>
+<text x="1492.5" y="730" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">«actor» Google OAuth</text>
+<text x="1492.5" y="754" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Token refresh service</text>
+<polyline points="300,460 335,460 335,240 445,240" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="300,460 335,460 335,335 445,335" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="300,460 335,460 335,430 445,430" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="300,460 335,460 335,525 445,525" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="300,460 335,460 335,620 445,620" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="300,460 335,460 335,715 445,715" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="300,465 350,465 350,195 850,195 850,240 905,240" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="300,465 350,465 350,195 850,195 850,400 905,400" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="300,465 350,465 350,195 850,195 850,560 905,560" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="162,315 162,415" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<text x="210" y="369" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#52667d" text-anchor="middle" font-weight="400">Requests</text>
+<polyline points="300,270 345,270 345,790 850,790 850,725 905,725" fill="none" stroke="#196e55" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1350,355 1320,355 1320,240 1255,240" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1350,355 1320,355 1320,400 1255,400" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1350,355 1320,355 1320,560 1255,560" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1350,752 1320,752 1320,875 1255,875" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1350,340 1335,340 1335,193 810,193 810,240 795,240" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1350,340 1335,340 1335,193 810,193 810,335 795,335" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1350,340 1335,340 1335,193 810,193 810,430 795,430" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1350,340 1335,340 1335,193 810,193 810,525 795,525" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1350,340 1335,340 1335,193 810,193 810,715 795,715" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="620" cy="240" rx="175" ry="38" fill="#edf5fc" stroke="#175c9b" stroke-width="1.6"/>
+<text x="620" y="233" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#172b44" text-anchor="middle" font-weight="600">Retrieve video details</text>
+<text x="620" y="262" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">get_video_details</text>
+<ellipse cx="620" cy="335" rx="175" ry="38" fill="#edf5fc" stroke="#175c9b" stroke-width="1.6"/>
+<text x="620" y="328" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#172b44" text-anchor="middle" font-weight="600">Find similar videos</text>
+<text x="620" y="357" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">find_similar_videos</text>
+<ellipse cx="620" cy="430" rx="175" ry="38" fill="#edf5fc" stroke="#175c9b" stroke-width="1.6"/>
+<text x="620" y="423" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#172b44" text-anchor="middle" font-weight="600">Find similar channels</text>
+<text x="620" y="452" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">find_similar_channels</text>
+<ellipse cx="620" cy="525" rx="175" ry="38" fill="#edf5fc" stroke="#175c9b" stroke-width="1.6"/>
+<text x="620" y="518" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#172b44" text-anchor="middle" font-weight="600">Recommend videos</text>
+<text x="620" y="547" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">recommend_videos</text>
+<ellipse cx="620" cy="620" rx="175" ry="38" fill="#edf5fc" stroke="#175c9b" stroke-width="1.6"/>
+<text x="620" y="613" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#172b44" text-anchor="middle" font-weight="600">Inspect quota status</text>
+<text x="620" y="642" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">get_quota_status</text>
+<ellipse cx="620" cy="715" rx="175" ry="38" fill="#edf5fc" stroke="#175c9b" stroke-width="1.6"/>
+<text x="620" y="708" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#172b44" text-anchor="middle" font-weight="600">Analyze engagement</text>
+<text x="620" y="737" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">analyze_engagement</text>
+<ellipse cx="1080" cy="240" rx="175" ry="38" fill="#edf5fc" stroke="#175c9b" stroke-width="1.6"/>
+<text x="1080" y="233" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#172b44" text-anchor="middle" font-weight="600">Plan constrained playlist</text>
+<text x="1080" y="262" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">plan_playlist</text>
+<ellipse cx="1080" cy="400" rx="175" ry="38" fill="#edf5fc" stroke="#175c9b" stroke-width="1.6"/>
+<text x="1080" y="393" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#172b44" text-anchor="middle" font-weight="600">Create playlist</text>
+<text x="1080" y="422" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">create_playlist</text>
+<ellipse cx="1080" cy="560" rx="175" ry="38" fill="#edf5fc" stroke="#175c9b" stroke-width="1.6"/>
+<text x="1080" y="553" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#172b44" text-anchor="middle" font-weight="600">Analyze playlist</text>
+<text x="1080" y="582" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">analyze_playlist</text>
+<ellipse cx="1080" cy="725" rx="175" ry="38" fill="#edf5fc" stroke="#175c9b" stroke-width="1.6"/>
+<text x="1080" y="715" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#172b44" text-anchor="middle" font-weight="600">Provide independent</text>
+<text x="1080" y="735" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#172b44" text-anchor="middle" font-weight="600">local approval</text>
+<ellipse cx="1080" cy="875" rx="175" ry="38" fill="#edf5fc" stroke="#175c9b" stroke-width="1.6"/>
+<text x="1080" y="875" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#172b44" text-anchor="middle" font-weight="600">Refresh OAuth token</text>
+<ellipse cx="620" cy="875" rx="175" ry="38" fill="#edf5fc" stroke="#175c9b" stroke-width="1.6"/>
+<text x="620" y="868" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#172b44" text-anchor="middle" font-weight="600">Compare periods</text>
+<text x="620" y="897" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">optional A versus B</text>
+<polyline points="620,837 620,753" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="690" y="803" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#175c9b" text-anchor="middle" font-weight="400">«extend»</text>
+<polyline points="1255,725 1280,725 1280,400 1255,400" fill="none" stroke="#196e55" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1205" y="674" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#196e55" text-anchor="middle" font-weight="400">«extend»</text>
+<text x="1080" y="786" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#196e55" text-anchor="middle" font-weight="400">[new write, not completed replay]</text>
+<rect x="25" y="835" width="305" height="115" rx="7" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="40" y="857" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#a46510" text-anchor="start" font-weight="700">Outside runtime</text>
+<text x="40" y="878" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="start" font-weight="400">CI runner and offline fixtures</text>
+<text x="40" y="897" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="start" font-weight="400">validate behavior during</text>
+<text x="40" y="916" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="start" font-weight="400">development; no live quota or</text>
+<text x="40" y="935" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="start" font-weight="400">OAuth writes in ordinary CI.</text>
+<rect x="370" y="1010" width="1265" height="82" rx="7" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="385" y="1032" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#a46510" text-anchor="start" font-weight="700">Supporting behavior</text>
+<text x="385" y="1053" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="start" font-weight="400">YouTube supports live reads and writes, not local quota or proposal-only analysis. OAuth refresh is conditional.</text>
+<text x="385" y="1072" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="start" font-weight="400">Atomic claims and journaling are internal mechanisms; see the sequence diagrams.</text>
+</svg>
