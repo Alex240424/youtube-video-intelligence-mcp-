@@ -20,6 +20,48 @@ This vault stores research, technical decisions, project knowledge, meeting note
 ### Available
 - [Software Requirements Specification](../docs/Software_Requirements_Specification.pdf)
 
+
+## Research Resource Index
+
+### MCP and Architecture
+- [[mcp-spec-2024-11-05]]
+- [[canonical-mcp-resource-contract]]
+- [[provider-interface]]
+- [[agent-skills-format]]
+
+### Video and Channel Intelligence
+- [[similarity-techniques]]
+- [[canonical-video-relevance]]
+- [[channel-subject-discovery]]
+- [[engagement-metrics]]
+
+### Playlist Planning and Safety
+- [[iso8601-durations]]
+- [[playlist-constraint-satisfaction]]
+- [[playlist-duration-selection]]
+- [[playlist-approval-invariant]]
+- [[hash-bound-proposals]]
+- [[write-outcome-recovery]]
+
+### Security and Authentication
+- [[oauth-scopes]]
+- [[oauth-refresh-and-local-state]]
+- [[prompt-injection]]
+- [[untrusted-data-policy]]
+- [[strict-preflight-validation]]
+- [[youtube-signup-required]]
+
+### Quota, Performance and Reliability
+- [[quota-costs]]
+- [[quota-ledger-and-cache]]
+- [[reliability-and-evaluation-gates]]
+
+### Second Brain and Development Workflow
+- [[para-structure]]
+- [[second-brain-workflow]]
+- [[local-check]]
+
+
 ### Planned — Stage 2: Design
 - Architecture Documentation
 - Architecture Diagrams
