@@ -1,4 +1,3 @@
-
 ---
 name: brain-ingest
 description: Capture new research and project knowledge as structured notes in the team's Second Brain.
@@ -33,6 +32,26 @@ Use this skill whenever a team member:
 ## Note format
 
 Use this structure for each research note:
+
+## YAML Frontmatter
+
+Every research note must begin with YAML metadata:
+
+```yaml
+---
+title: descriptive-note-title
+type: research
+status: inbox
+date: YYYY-MM-DD
+author: Your Name
+requirement_ids:
+  - FR-1
+source:
+  - Source title
+---
+```
+
+Use the actual author and creation date. Include only applicable requirement IDs and sources; never invent them.
 
 # Research Topic
 

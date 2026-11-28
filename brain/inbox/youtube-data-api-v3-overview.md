@@ -236,8 +236,8 @@ This allows ordinary tests to run without depending on the live YouTube API.
 
 ## 10. Related Notes
 
-- [[youtube-oauth-authentication]]
-- [[youtube-api-quota-management]]
+- [[oauth-scopes]]
+- [[quota-costs]]
 - [[similarity-techniques]]
 - [[provider-interface]]
 - [[mcp-server-architecture]]
