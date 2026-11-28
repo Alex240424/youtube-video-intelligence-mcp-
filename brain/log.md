@@ -63,6 +63,36 @@ This file records important activities, progress, decisions, and updates made th
 - Obtain independent review from the assigned reviewer.
 
 ---
+## 2026-11-28 - Task 1b YouTube API OAuth and Quota Research
+
+**Activities:**
+- Reviewed the existing YouTube API OAuth and quota resource notes from the earlier merged work.
+- Reviewed OAuth scope selection, playlist creation permissions, refresh-token expiry conditions, and authentication failure handling against Google's official documentation.
+- Updated `oauth-refresh-and-local-state.md` and `oauth-scopes.md` to distinguish documented Google behaviour from unverified project implementation.
+- Updated `quota-costs.md` to distinguish Google API quota costs from historical application-level credit weights.
+- Reviewed and updated `quota-ledger-and-cache.md`, preserving historical design information while marking implementation and cache behaviour as unverified.
+- Used the `brain-ingest` workflow to prepare a source-backed quota research note with official Google documentation references. Submission was deferred because the new Inbox path is outside the Task 1b allowlist; the note was preserved separately for future authorized use.
+- Inspected `youtube-data-api-v3-overview.md`; its `[[oauth-scopes]]` and `[[quota-costs]]` links were already correct, so no changes were necessary.
+
+**Decisions:**
+- Keep Google API quota units separate from internal application credits.
+- Treat historical quota weights, cache TTLs, and implementation descriptions as unverified unless supported by current source code and tests.
+- Preserve existing YAML metadata and historical documentation.
+
+**Progress:**
+- OAuth and quota documentation updates completed.
+-Source-backed quota research note prepared using brain-ingest and preserved separately because its Inbox path was outside the Task 1b allowlist.
+- API overview link review completed.
+- Current repository implementation evidence remains insufficient to verify OAuth, persistent quota accounting, and caching behaviour.
+
+**Next Steps:**
+- Run `python scripts/secret_scanner.py`.
+- Personally review all Task 1b changes.
+- Run the Task 1b workflow check and submission commands.
+- Request independent review and merge from Dhanush.
+
+---
+
 ## 2026-11-27 — Stage 1: Content Intelligence Research
 
 **Contributor:** Repalle Dhanush
@@ -95,35 +125,6 @@ This file records important activities, progress, decisions, and updates made th
 
 ---
 
-## 2026-11-28 - Task 1b YouTube API OAuth and Quota Research
-
-**Activities:**
-- Reviewed the existing YouTube API OAuth and quota resource notes from the earlier merged work.
-- Reviewed OAuth scope selection, playlist creation permissions, refresh-token expiry conditions, and authentication failure handling against Google's official documentation.
-- Updated `oauth-refresh-and-local-state.md` and `oauth-scopes.md` to distinguish documented Google behaviour from unverified project implementation.
-- Updated `quota-costs.md` to distinguish Google API quota costs from historical application-level credit weights.
-- Reviewed and updated `quota-ledger-and-cache.md`, preserving historical design information while marking implementation and cache behaviour as unverified.
-- Used the `brain-ingest` workflow to prepare a source-backed quota research note with official Google documentation references. Submission was deferred because the new Inbox path is outside the Task 1b allowlist; the note was preserved separately for future authorized use.
-- Inspected `youtube-data-api-v3-overview.md`; its `[[oauth-scopes]]` and `[[quota-costs]]` links were already correct, so no changes were necessary.
-
-**Decisions:**
-- Keep Google API quota units separate from internal application credits.
-- Treat historical quota weights, cache TTLs, and implementation descriptions as unverified unless supported by current source code and tests.
-- Preserve existing YAML metadata and historical documentation.
-
-**Progress:**
-- OAuth and quota documentation updates completed.
--Source-backed quota research note prepared using brain-ingest and preserved separately because its Inbox path was outside the Task 1b allowlist.
-- API overview link review completed.
-- Current repository implementation evidence remains insufficient to verify OAuth, persistent quota accounting, and caching behaviour.
-
-**Next Steps:**
-- Run `python scripts/secret_scanner.py`.
-- Personally review all Task 1b changes.
-- Run the Task 1b workflow check and submission commands.
-- Request independent review and merge from Dhanush.
-
----
 ## Future Updates
 
 Add new entries below this section whenever important project activities take place.
