@@ -1,0 +1,29 @@
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "youtube-video-intelligence-mcp"
+version = "1.3.1"
+description = "YouTube Video Intelligence MCP Server for AI-driven curation and analysis"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0.0",
+    "httpx>=0.27.0",
+    "jsonschema>=4.20",
+    "tzdata>=2024.1",
+    "google-auth-oauthlib>=1.2",
+]
+
+[project.scripts]
+youtube-mcp = "yt_mcp.server:main"
+youtube-mcp-auth = "yt_mcp.auth.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
