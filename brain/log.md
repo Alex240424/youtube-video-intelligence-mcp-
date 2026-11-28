@@ -1,4 +1,3 @@
-
 # Project Activity Log
 
 This file records important activities, progress, decisions, and updates made throughout the YouTube Video Intelligence MCP Server project.
@@ -143,4 +142,10 @@ Use this format:
 - 
 
 **Next Steps:**
-- 
+-
+
+## 2026-11-28 — Task 1d (Issue #17): Playlist Safety and Verification Review
+- **Author:** Anish Nagubandi (esearch/playlist-testing)
+- **Reviewed & Reconciled:** Reconciled playlist-approval-invariant.md, playlist-duration-selection.md, prompt-injection.md, and write-outcome-recovery.md against reference copies; reviewed hash-bound-proposals.md, iso8601-durations.md, playlist-constraint-satisfaction.md, strict-preflight-validation.md, and untrusted-data-policy.md.
+- **Ingested Note:** Added rain/inbox/playlist-safety-and-verification-1d.md via rain-ingest covering planner constraints, hash-bound proposal + local approval invariants, preflight/untrusted-data boundaries, and uncertain-write recovery.
+- **Open Verification Items:** Confirm ADR-001 and exact-second DP implementation/tests, verify PersistentProposalStore claiming/retention (OPEN-8) in current source, and run scripts/secret_scanner.py and scripts/validate_brain.py.
