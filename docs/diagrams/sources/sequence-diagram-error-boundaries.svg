@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="2643" viewBox="0 0 1700 2643">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4 L0,8 Z" fill="#34465a"/></marker></defs>
+<rect x="0" y="0" width="1700" height="2643" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1700" height="100" rx="0" fill="#172b44" stroke="none" stroke-width="1.5"/>
+<text x="34" y="43" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#ffffff" text-anchor="start" font-weight="700">Sequence diagram • Error boundaries</text>
+<text x="35" y="74" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#d4e2f1" text-anchor="start" font-weight="400">Four independent scenarios • errors are ToolResponse envelopes (ok=false), not invented exception names</text>
+<rect x="0" y="2607" width="1700" height="36" rx="0" fill="#e9eff5" stroke="none" stroke-width="1.5"/>
+<text x="32" y="2630" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#52667d" text-anchor="start" font-weight="700">YOUTUBE VIDEO INTELLIGENCE MCP  /  STAGE 2  /  CANONICAL v1.3.1</text>
+<text x="1670" y="2630" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#52667d" text-anchor="end" font-weight="400">Design reference • local stdio deployment</text>
+<rect x="25" y="120" width="1650" height="340" rx="10" fill="#ffffff" stroke="#b8c7d7" stroke-width="1.5"/>
+<rect x="25" y="120" width="1650" height="35" rx="8" fill="#e5edf5" stroke="none" stroke-width="1.5"/>
+<text x="40" y="144" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="700">A | Local reservation rejected</text>
+<rect x="52.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="170.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">AI client</text>
+<line x1="170.0" y1="202" x2="170.0" y2="445" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="392.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="510.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">MCP / registry</text>
+<line x1="510.0" y1="202" x2="510.0" y2="445" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="732.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="850.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Quota guard</text>
+<line x1="850.0" y1="202" x2="850.0" y2="445" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1072.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1190.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Provider</text>
+<line x1="1190.0" y1="202" x2="1190.0" y2="445" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1412.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1530.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">YouTube API v3</text>
+<line x1="1530.0" y1="202" x2="1530.0" y2="445" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<polyline points="170.0,244 510.0,244" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="340.0" y="226" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">find_similar_videos(...)</text>
+<polyline points="510.0,287 850.0,287" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="680.0" y="269" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Reserve estimated worst-case units</text>
+<polyline points="850.0,330 510.0,330" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="680.0" y="312" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">BUDGET_INSUFFICIENT</text>
+<polyline points="510.0,373 170.0,373" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="340.0" y="355" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Error envelope; no API requests</text>
+<rect x="39" y="384" width="1622" height="38" rx="5" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="51" y="407" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#a46510" text-anchor="start" font-weight="600">NOTE  |  QUOTA_EXCEEDED is reserved for upstream quota exhaustion, not local pre-call reservation refusal.</text>
+<rect x="25" y="482" width="1650" height="693" rx="10" fill="#ffffff" stroke="#b8c7d7" stroke-width="1.5"/>
+<rect x="25" y="482" width="1650" height="35" rx="8" fill="#e5edf5" stroke="none" stroke-width="1.5"/>
+<text x="40" y="506" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="700">B | Untrusted metadata and invalid approval</text>
+<rect x="52.5" y="528" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="170.0" y="551" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">AI client</text>
+<line x1="170.0" y1="564" x2="170.0" y2="1160" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="392.5" y="528" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="510.0" y="551" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">MCP / registry</text>
+<line x1="510.0" y1="564" x2="510.0" y2="1160" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="732.5" y="528" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="850.0" y="551" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Proposal store</text>
+<line x1="850.0" y1="564" x2="850.0" y2="1160" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1072.5" y="528" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1190.0" y="551" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Local approval</text>
+<line x1="1190.0" y1="564" x2="1190.0" y2="1160" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1412.5" y="528" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1530.0" y="551" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Human</text>
+<line x1="1530.0" y1="564" x2="1530.0" y2="1160" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="39" y="574" width="1622" height="38" rx="5" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="51" y="597" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#a46510" text-anchor="start" font-weight="600">NOTE  |  Metadata may contain malicious instructions; it is untrusted data, never authorization.</text>
+<polyline points="170.0,652 510.0,652" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="340.0" y="634" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">create_playlist(proposal_id, hash)</text>
+<rect x="39" y="663" width="1622" height="38" rx="5" fill="#ecf7f1" stroke="#b0d3c2" stroke-width="1.5"/>
+<text x="51" y="686" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#196e55" text-anchor="start" font-weight="600">ALT  |  Malformed proposal ID → INVALID_INPUT; invalid confirmation token → PROPOSAL_INVALID.</text>
+<polyline points="510.0,741 170.0,741" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="340.0" y="723" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Structured error; no write</text>
+<rect x="39" y="752" width="1622" height="38" rx="5" fill="#ecf7f1" stroke="#b0d3c2" stroke-width="1.5"/>
+<text x="51" y="775" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#196e55" text-anchor="start" font-weight="600">ALT  |  Well-formed request: validate stored proposal, namespace, hash, expiry and claim availability.</text>
+<polyline points="510.0,830 850.0,830" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="680.0" y="812" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Validate proposal and claim availability</text>
+<polyline points="850.0,873 510.0,873" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="680.0" y="855" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Validated proposal or PROPOSAL_INVALID</text>
+<rect x="39" y="884" width="1622" height="38" rx="5" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="51" y="907" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#a46510" text-anchor="start" font-weight="600">NOTE  |  Reserve write budget, check live OAuth scope and verify all required constraints before displaying approval.</text>
+<polyline points="510.0,962 1190.0,962" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="850.0" y="944" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Display immutable stored preview</text>
+<polyline points="1190.0,1005 1530.0,1005" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1360.0" y="987" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Ask for exact local approval phrase</text>
+<polyline points="1530.0,1048 1190.0,1048" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1360.0" y="1030" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Decline / timeout / invalid phrase</text>
+<polyline points="1190.0,1091 510.0,1091" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="850.0" y="1073" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Approval false</text>
+<polyline points="510.0,1134 170.0,1134" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="340.0" y="1116" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">PROPOSAL_INVALID; no write</text>
+<rect x="25" y="1197" width="1650" height="779" rx="10" fill="#ffffff" stroke="#b8c7d7" stroke-width="1.5"/>
+<rect x="25" y="1197" width="1650" height="35" rx="8" fill="#e5edf5" stroke="none" stroke-width="1.5"/>
+<text x="40" y="1221" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="700">C | OAuth expiry and refresh</text>
+<rect x="52.5" y="1243" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="170.0" y="1266" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">AI client</text>
+<line x1="170.0" y1="1279" x2="170.0" y2="1961" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="392.5" y="1243" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="510.0" y="1266" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Registry / provider</text>
+<line x1="510.0" y1="1279" x2="510.0" y2="1961" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="732.5" y="1243" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="850.0" y="1266" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Token store</text>
+<line x1="850.0" y1="1279" x2="850.0" y2="1961" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1072.5" y="1243" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1190.0" y="1266" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Google OAuth</text>
+<line x1="1190.0" y1="1279" x2="1190.0" y2="1961" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1412.5" y="1243" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1530.0" y="1266" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">YouTube API v3</text>
+<line x1="1530.0" y1="1279" x2="1530.0" y2="1961" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<polyline points="170.0,1321 510.0,1321" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="340.0" y="1303" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Authorized read or write request</text>
+<polyline points="510.0,1364 850.0,1364" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="680.0" y="1346" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Load token; check expiry timestamp</text>
+<polyline points="850.0,1407 510.0,1407" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="680.0" y="1389" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Expired access token + refresh record</text>
+<polyline points="510.0,1450 1190.0,1450" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="850.0" y="1432" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">POST refresh token grant</text>
+<rect x="39" y="1461" width="1622" height="38" rx="5" fill="#ecf7f1" stroke="#b0d3c2" stroke-width="1.5"/>
+<text x="51" y="1484" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#196e55" text-anchor="start" font-weight="600">ALT  |  Refresh succeeds: use returned expiry and validated scopes (no unexpected scope expansion).</text>
+<polyline points="1190.0,1539 510.0,1539" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="850.0" y="1521" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">New access token / expiry</text>
+<polyline points="510.0,1582 850.0,1582" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="680.0" y="1564" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Persist refreshed token record</text>
+<polyline points="510.0,1625 1530.0,1625" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1020.0" y="1607" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Authorized API request</text>
+<polyline points="1530.0,1668 510.0,1668" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1020.0" y="1650" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">API response</text>
+<polyline points="510.0,1711 170.0,1711" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="340.0" y="1693" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Tool response</text>
+<rect x="39" y="1722" width="1622" height="38" rx="5" fill="#ecf7f1" stroke="#b0d3c2" stroke-width="1.5"/>
+<text x="51" y="1745" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#196e55" text-anchor="start" font-weight="600">ALT  |  Refresh fails (e.g., revoked/expired refresh token or invalid response).</text>
+<polyline points="1190.0,1800 510.0,1800" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="850.0" y="1782" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Refresh error</text>
+<polyline points="510.0,1843 170.0,1843" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="340.0" y="1825" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">AUTH_EXPIRED; sanitized error</text>
+<rect x="39" y="1854" width="1622" height="38" rx="5" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="51" y="1877" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#a46510" text-anchor="start" font-weight="600">NOTE  |  Re-authorize outside MCP: python -m yt_mcp.auth.cli --client-secrets PATH  (add --write for required write scope).</text>
+<rect x="39" y="1900" width="1622" height="38" rx="5" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="51" y="1923" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#a46510" text-anchor="start" font-weight="600">NOTE  |  OAuth Testing-mode refresh tokens can expire after seven days under applicable conditions; not a universal lifetime.</text>
+<rect x="25" y="1998" width="1650" height="558" rx="10" fill="#ffffff" stroke="#b8c7d7" stroke-width="1.5"/>
+<rect x="25" y="1998" width="1650" height="35" rx="8" fill="#e5edf5" stroke="none" stroke-width="1.5"/>
+<text x="40" y="2022" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="700">D | Account has no YouTube channel</text>
+<rect x="52.5" y="2044" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="170.0" y="2067" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">AI client</text>
+<line x1="170.0" y1="2080" x2="170.0" y2="2541" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="392.5" y="2044" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="510.0" y="2067" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">MCP / registry</text>
+<line x1="510.0" y1="2080" x2="510.0" y2="2541" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="732.5" y="2044" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="850.0" y="2067" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Playlist service</text>
+<line x1="850.0" y1="2080" x2="850.0" y2="2541" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1072.5" y="2044" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1190.0" y="2067" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Provider</text>
+<line x1="1190.0" y1="2080" x2="1190.0" y2="2541" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1412.5" y="2044" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1530.0" y="2067" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">YouTube API v3</text>
+<line x1="1530.0" y1="2080" x2="1530.0" y2="2541" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<polyline points="170.0,2122 510.0,2122" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="340.0" y="2104" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">create_playlist(id, hash)</text>
+<rect x="39" y="2133" width="1622" height="38" rx="5" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="51" y="2156" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#a46510" text-anchor="start" font-weight="600">NOTE  |  After proposal checks, budget, scope, independent approval and atomic claim.</text>
+<polyline points="510.0,2211 850.0,2211" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="680.0" y="2193" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Execute approved playlist write</text>
+<polyline points="850.0,2254 1190.0,2254" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1020.0" y="2236" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">get_own_channel()</text>
+<polyline points="1190.0,2297 1530.0,2297" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1360.0" y="2279" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">GET channels (mine=true)</text>
+<polyline points="1530.0,2340 1190.0,2340" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1360.0" y="2322" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">No owned channel</text>
+<polyline points="1190.0,2383 850.0,2383" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1020.0" y="2365" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">None</text>
+<polyline points="850.0,2426 510.0,2426" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="680.0" y="2408" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">SIGNUP_REQUIRED; no playlist POST</text>
+<polyline points="510.0,2469 170.0,2469" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="340.0" y="2451" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Error envelope; create channel first</text>
+<rect x="39" y="2480" width="1622" height="38" rx="5" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="51" y="2503" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#a46510" text-anchor="start" font-weight="600">NOTE  |  Provider youtubeSignupRequired rejection maps to SIGNUP_REQUIRED; if during creation, preserve the write receipt.</text>
+</svg>

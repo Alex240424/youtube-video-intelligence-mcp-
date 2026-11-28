@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="974" viewBox="0 0 1700 974">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4 L0,8 Z" fill="#34465a"/></marker></defs>
+<rect x="0" y="0" width="1700" height="974" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1700" height="100" rx="0" fill="#172b44" stroke="none" stroke-width="1.5"/>
+<text x="34" y="43" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#ffffff" text-anchor="start" font-weight="700">Sequence diagram • Error boundaries</text>
+<text x="35" y="74" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#d4e2f1" text-anchor="start" font-weight="400">C | OAuth expiry and refresh</text>
+<rect x="0" y="938" width="1700" height="36" rx="0" fill="#e9eff5" stroke="none" stroke-width="1.5"/>
+<text x="32" y="961" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#52667d" text-anchor="start" font-weight="700">YOUTUBE VIDEO INTELLIGENCE MCP  /  STAGE 2  /  CANONICAL v1.3.1</text>
+<text x="1670" y="961" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#52667d" text-anchor="end" font-weight="400">Design reference • local stdio deployment</text>
+<rect x="25" y="120" width="1650" height="779" rx="10" fill="#ffffff" stroke="#b8c7d7" stroke-width="1.5"/>
+<rect x="25" y="120" width="1650" height="35" rx="8" fill="#e5edf5" stroke="none" stroke-width="1.5"/>
+<text x="40" y="144" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="700">C | OAuth expiry and refresh</text>
+<rect x="52.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="170.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">AI client</text>
+<line x1="170.0" y1="202" x2="170.0" y2="884" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="392.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="510.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Registry / provider</text>
+<line x1="510.0" y1="202" x2="510.0" y2="884" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="732.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="850.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Token store</text>
+<line x1="850.0" y1="202" x2="850.0" y2="884" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1072.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1190.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Google OAuth</text>
+<line x1="1190.0" y1="202" x2="1190.0" y2="884" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1412.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1530.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">YouTube API v3</text>
+<line x1="1530.0" y1="202" x2="1530.0" y2="884" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<polyline points="170.0,244 510.0,244" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="340.0" y="226" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Authorized read or write request</text>
+<polyline points="510.0,287 850.0,287" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="680.0" y="269" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Load token; check expiry timestamp</text>
+<polyline points="850.0,330 510.0,330" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="680.0" y="312" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Expired access token + refresh record</text>
+<polyline points="510.0,373 1190.0,373" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="850.0" y="355" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">POST refresh token grant</text>
+<rect x="39" y="384" width="1622" height="38" rx="5" fill="#ecf7f1" stroke="#b0d3c2" stroke-width="1.5"/>
+<text x="51" y="407" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#196e55" text-anchor="start" font-weight="600">ALT  |  Refresh succeeds: use returned expiry and validated scopes (no unexpected scope expansion).</text>
+<polyline points="1190.0,462 510.0,462" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="850.0" y="444" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">New access token / expiry</text>
+<polyline points="510.0,505 850.0,505" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="680.0" y="487" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Persist refreshed token record</text>
+<polyline points="510.0,548 1530.0,548" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1020.0" y="530" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Authorized API request</text>
+<polyline points="1530.0,591 510.0,591" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1020.0" y="573" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">API response</text>
+<polyline points="510.0,634 170.0,634" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="340.0" y="616" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Tool response</text>
+<rect x="39" y="645" width="1622" height="38" rx="5" fill="#ecf7f1" stroke="#b0d3c2" stroke-width="1.5"/>
+<text x="51" y="668" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#196e55" text-anchor="start" font-weight="600">ALT  |  Refresh fails (e.g., revoked/expired refresh token or invalid response).</text>
+<polyline points="1190.0,723 510.0,723" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="850.0" y="705" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Refresh error</text>
+<polyline points="510.0,766 170.0,766" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="340.0" y="748" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">AUTH_EXPIRED; sanitized error</text>
+<rect x="39" y="777" width="1622" height="38" rx="5" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="51" y="800" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#a46510" text-anchor="start" font-weight="600">NOTE  |  Re-authorize outside MCP: python -m yt_mcp.auth.cli --client-secrets PATH  (add --write for required write scope).</text>
+<rect x="39" y="823" width="1622" height="38" rx="5" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="51" y="846" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#a46510" text-anchor="start" font-weight="600">NOTE  |  OAuth Testing-mode refresh tokens can expire after seven days under applicable conditions; not a universal lifetime.</text>
+</svg>

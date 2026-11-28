@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1850" height="3842" viewBox="0 0 1850 3842">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4 L0,8 Z" fill="#34465a"/></marker></defs>
+<rect x="0" y="0" width="1850" height="3842" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1850" height="100" rx="0" fill="#172b44" stroke="none" stroke-width="1.5"/>
+<text x="34" y="43" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#ffffff" text-anchor="start" font-weight="700">Sequence diagram • Read intelligence</text>
+<text x="35" y="74" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#d4e2f1" text-anchor="start" font-weight="400">FR-1 to FR-4 • conceptual calls, not literal Python signatures • live API arrows are skipped on cache hits / offline mode</text>
+<rect x="0" y="3806" width="1850" height="36" rx="0" fill="#e9eff5" stroke="none" stroke-width="1.5"/>
+<text x="32" y="3829" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#52667d" text-anchor="start" font-weight="700">YOUTUBE VIDEO INTELLIGENCE MCP  /  STAGE 2  /  CANONICAL v1.3.1</text>
+<text x="1820" y="3829" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#52667d" text-anchor="end" font-weight="400">Design reference • local stdio deployment</text>
+<rect x="25" y="120" width="1800" height="708" rx="10" fill="#ffffff" stroke="#b8c7d7" stroke-width="1.5"/>
+<rect x="25" y="120" width="1800" height="35" rx="8" fill="#e5edf5" stroke="none" stroke-width="1.5"/>
+<text x="40" y="144" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="700">FR-1 | find_similar_videos</text>
+<rect x="52.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="170.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">AI client</text>
+<line x1="170.0" y1="202" x2="170.0" y2="813" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="354.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="472.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">MCP / registry</text>
+<line x1="472.0" y1="202" x2="472.0" y2="813" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="656.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="774.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Quota guard</text>
+<line x1="774.0" y1="202" x2="774.0" y2="813" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="958.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1076.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Domain service</text>
+<line x1="1076.0" y1="202" x2="1076.0" y2="813" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1260.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1378.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Cached provider</text>
+<line x1="1378.0" y1="202" x2="1378.0" y2="813" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1562.5" y="166" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1680.0" y="189" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">YouTube API v3</text>
+<line x1="1680.0" y1="202" x2="1680.0" y2="813" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<polyline points="170.0,244 472.0,244" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="321.0" y="226" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">tools/call (tool name + arguments)</text>
+<polyline points="472.0,299 774.0,299" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="623.0" y="269" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">After strict preflight: reserve units</text>
+<text x="623.0" y="285" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">(includes permitted read retries)</text>
+<polyline points="774.0,342 472.0,342" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="623.0" y="324" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Reservation granted</text>
+<rect x="39" y="353" width="1772" height="38" rx="5" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="51" y="376" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#a46510" text-anchor="start" font-weight="600">NOTE  |  Live auth is checked at the tool boundary. Actual HTTP attempts are charged before sending; cache hits need no HTTP charge.</text>
+<polyline points="472.0,431 1076.0,431" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="774.0" y="413" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Discover similar videos</text>
+<polyline points="1076.0,474 1378.0,474" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1227.0" y="456" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Resolve seed and search candidates</text>
+<polyline points="1378.0,517 1680.0,517" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1529.0" y="499" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">GET videos / search / channels</text>
+<polyline points="1680.0,560 1378.0,560" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1529.0" y="542" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Raw metadata (untrusted)</text>
+<polyline points="1378.0,603 1076.0,603" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1227.0" y="585" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Normalized candidates</text>
+<polyline points="1076.0,646 1098.0,646 1098.0,658 1076.0,658" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1105.0" y="628" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="start" font-weight="400">Filter + multi-signal score</text>
+<text x="1105.0" y="644" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="start" font-weight="400">Text floor; rank or abstain</text>
+<polyline points="1076.0,701 472.0,701" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="774.0" y="683" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Data + diagnostics</text>
+<polyline points="472.0,744 774.0,744" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="623.0" y="726" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Settle actual usage; release unused hold</text>
+<polyline points="472.0,787 170.0,787" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="321.0" y="769" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Structured ToolResponse</text>
+<rect x="25" y="850" width="1800" height="1141" rx="10" fill="#ffffff" stroke="#b8c7d7" stroke-width="1.5"/>
+<rect x="25" y="850" width="1800" height="35" rx="8" fill="#e5edf5" stroke="none" stroke-width="1.5"/>
+<text x="40" y="874" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="700">FR-2 | find_similar_channels</text>
+<rect x="52.5" y="896" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="170.0" y="919" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">AI client</text>
+<line x1="170.0" y1="932" x2="170.0" y2="1976" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="354.5" y="896" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="472.0" y="919" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">MCP / registry</text>
+<line x1="472.0" y1="932" x2="472.0" y2="1976" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="656.5" y="896" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="774.0" y="919" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Quota guard</text>
+<line x1="774.0" y1="932" x2="774.0" y2="1976" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="958.5" y="896" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1076.0" y="919" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Domain service</text>
+<line x1="1076.0" y1="932" x2="1076.0" y2="1976" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1260.5" y="896" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1378.0" y="919" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Cached provider</text>
+<line x1="1378.0" y1="932" x2="1378.0" y2="1976" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1562.5" y="896" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1680.0" y="919" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">YouTube API v3</text>
+<line x1="1680.0" y1="932" x2="1680.0" y2="1976" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<polyline points="170.0,974 472.0,974" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="321.0" y="956" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">tools/call (tool name + arguments)</text>
+<polyline points="472.0,1029 774.0,1029" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="623.0" y="999" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">After strict preflight: reserve units</text>
+<text x="623.0" y="1015" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">(includes permitted read retries)</text>
+<polyline points="774.0,1072 472.0,1072" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="623.0" y="1054" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Reservation granted</text>
+<rect x="39" y="1083" width="1772" height="38" rx="5" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="51" y="1106" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#a46510" text-anchor="start" font-weight="600">NOTE  |  Live auth is checked at the tool boundary. Actual HTTP attempts are charged before sending; cache hits need no HTTP charge.</text>
+<polyline points="472.0,1161 1076.0,1161" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="774.0" y="1143" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Resolve seed channel</text>
+<polyline points="1076.0,1204 1378.0,1204" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1227.0" y="1186" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Seed metadata + sample uploads</text>
+<polyline points="1378.0,1247 1680.0,1247" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1529.0" y="1229" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">GET channels / playlistItems</text>
+<polyline points="1680.0,1290 1378.0,1290" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1529.0" y="1272" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Metadata + uploads</text>
+<polyline points="1378.0,1333 1076.0,1333" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1227.0" y="1315" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Seed sample</text>
+<polyline points="1076.0,1364 1098.0,1364 1098.0,1376 1076.0,1376" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1105.0" y="1358" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="start" font-weight="400">Extract subjects + tokens</text>
+<polyline points="1076.0,1419 1378.0,1419" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1227.0" y="1401" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Search candidate channels</text>
+<polyline points="1378.0,1462 1680.0,1462" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1529.0" y="1444" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">GET search / channels</text>
+<polyline points="1680.0,1505 1378.0,1505" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1529.0" y="1487" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Candidate metadata</text>
+<polyline points="1378.0,1548 1076.0,1548" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1227.0" y="1530" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Candidate pool</text>
+<rect x="39" y="1559" width="1772" height="38" rx="5" fill="#ecf7f1" stroke="#b0d3c2" stroke-width="1.5"/>
+<text x="51" y="1582" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#196e55" text-anchor="start" font-weight="600">LOOP  |  Independently sample uploads for bounded candidate channels; apply configured sample and query limits.</text>
+<polyline points="1076.0,1637 1378.0,1637" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1227.0" y="1619" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Fetch candidate uploads</text>
+<polyline points="1378.0,1680 1680.0,1680" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1529.0" y="1662" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">GET playlistItems / videos</text>
+<polyline points="1680.0,1723 1378.0,1723" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1529.0" y="1705" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Upload metadata</text>
+<polyline points="1378.0,1766 1076.0,1766" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1227.0" y="1748" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Candidate samples</text>
+<polyline points="1076.0,1809 1098.0,1809 1098.0,1821 1076.0,1821" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1105.0" y="1791" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="start" font-weight="400">Threshold + rank qualified channels</text>
+<text x="1105.0" y="1807" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="start" font-weight="400">0.65 lexical / 0.35 subject if both available</text>
+<polyline points="1076.0,1864 472.0,1864" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="774.0" y="1846" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Data + diagnostics</text>
+<polyline points="472.0,1907 774.0,1907" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="623.0" y="1889" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Settle actual usage; release unused hold</text>
+<polyline points="472.0,1950 170.0,1950" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="321.0" y="1932" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Structured ToolResponse</text>
+<rect x="25" y="2013" width="1800" height="923" rx="10" fill="#ffffff" stroke="#b8c7d7" stroke-width="1.5"/>
+<rect x="25" y="2013" width="1800" height="35" rx="8" fill="#e5edf5" stroke="none" stroke-width="1.5"/>
+<text x="40" y="2037" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="700">FR-3 | recommend_videos</text>
+<rect x="52.5" y="2059" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="170.0" y="2082" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">AI client</text>
+<line x1="170.0" y1="2095" x2="170.0" y2="2921" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="354.5" y="2059" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="472.0" y="2082" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">MCP / registry</text>
+<line x1="472.0" y1="2095" x2="472.0" y2="2921" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="656.5" y="2059" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="774.0" y="2082" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Quota guard</text>
+<line x1="774.0" y1="2095" x2="774.0" y2="2921" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="958.5" y="2059" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1076.0" y="2082" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Domain service</text>
+<line x1="1076.0" y1="2095" x2="1076.0" y2="2921" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1260.5" y="2059" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1378.0" y="2082" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Cached provider</text>
+<line x1="1378.0" y1="2095" x2="1378.0" y2="2921" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1562.5" y="2059" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1680.0" y="2082" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">YouTube API v3</text>
+<line x1="1680.0" y1="2095" x2="1680.0" y2="2921" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<polyline points="170.0,2137 472.0,2137" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="321.0" y="2119" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">tools/call (tool name + arguments)</text>
+<polyline points="472.0,2192 774.0,2192" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="623.0" y="2162" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">After strict preflight: reserve units</text>
+<text x="623.0" y="2178" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">(includes permitted read retries)</text>
+<polyline points="774.0,2235 472.0,2235" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="623.0" y="2217" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Reservation granted</text>
+<rect x="39" y="2246" width="1772" height="38" rx="5" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="51" y="2269" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#a46510" text-anchor="start" font-weight="600">NOTE  |  Live auth is checked at the tool boundary. Actual HTTP attempts are charged before sending; cache hits need no HTTP charge.</text>
+<polyline points="472.0,2324 1076.0,2324" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="774.0" y="2306" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Generate recommendations</text>
+<polyline points="1076.0,2367 1378.0,2367" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1227.0" y="2349" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Bounded user library</text>
+<polyline points="1378.0,2410 1680.0,2410" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1529.0" y="2392" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">GET likes / subscriptions / playlists</text>
+<polyline points="1680.0,2453 1378.0,2453" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1529.0" y="2435" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Library metadata</text>
+<polyline points="1378.0,2496 1076.0,2496" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1227.0" y="2478" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Normalized UserItems</text>
+<polyline points="1076.0,2539 1098.0,2539 1098.0,2551 1076.0,2551" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1105.0" y="2521" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="start" font-weight="400">Derive taste profile</text>
+<text x="1105.0" y="2537" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="start" font-weight="400">No watch history</text>
+<polyline points="1076.0,2594 1378.0,2594" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1227.0" y="2576" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Discover candidates</text>
+<polyline points="1378.0,2637 1680.0,2637" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1529.0" y="2619" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">GET search / videos / uploads</text>
+<polyline points="1680.0,2680 1378.0,2680" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1529.0" y="2662" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Candidate metadata</text>
+<polyline points="1378.0,2723 1076.0,2723" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1227.0" y="2705" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Candidate videos</text>
+<polyline points="1076.0,2754 1098.0,2754 1098.0,2766 1076.0,2766" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1105.0" y="2748" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="start" font-weight="400">Rank, filter and deduplicate</text>
+<polyline points="1076.0,2809 472.0,2809" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="774.0" y="2791" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Data + diagnostics</text>
+<polyline points="472.0,2852 774.0,2852" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="623.0" y="2834" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Settle actual usage; release unused hold</text>
+<polyline points="472.0,2895 170.0,2895" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="321.0" y="2877" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Structured ToolResponse</text>
+<rect x="25" y="2958" width="1800" height="797" rx="10" fill="#ffffff" stroke="#b8c7d7" stroke-width="1.5"/>
+<rect x="25" y="2958" width="1800" height="35" rx="8" fill="#e5edf5" stroke="none" stroke-width="1.5"/>
+<text x="40" y="2982" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#172b44" text-anchor="start" font-weight="700">FR-4 | analyze_engagement</text>
+<rect x="52.5" y="3004" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="170.0" y="3027" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">AI client</text>
+<line x1="170.0" y1="3040" x2="170.0" y2="3740" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="354.5" y="3004" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="472.0" y="3027" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">MCP / registry</text>
+<line x1="472.0" y1="3040" x2="472.0" y2="3740" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="656.5" y="3004" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="774.0" y="3027" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Quota guard</text>
+<line x1="774.0" y1="3040" x2="774.0" y2="3740" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="958.5" y="3004" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1076.0" y="3027" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Domain service</text>
+<line x1="1076.0" y1="3040" x2="1076.0" y2="3740" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1260.5" y="3004" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1378.0" y="3027" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">Cached provider</text>
+<line x1="1378.0" y1="3040" x2="1378.0" y2="3740" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="1562.5" y="3004" width="235" height="36" rx="5" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1680.0" y="3027" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="middle" font-weight="700">YouTube API v3</text>
+<line x1="1680.0" y1="3040" x2="1680.0" y2="3740" stroke="#b8c7d7" stroke-width="1.4" stroke-dasharray="5 5"/>
+<polyline points="170.0,3082 472.0,3082" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="321.0" y="3064" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">tools/call (tool name + arguments)</text>
+<polyline points="472.0,3137 774.0,3137" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="623.0" y="3107" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">After strict preflight: reserve units</text>
+<text x="623.0" y="3123" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">(includes permitted read retries)</text>
+<polyline points="774.0,3180 472.0,3180" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="623.0" y="3162" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Reservation granted</text>
+<rect x="39" y="3191" width="1772" height="38" rx="5" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="51" y="3214" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#a46510" text-anchor="start" font-weight="600">NOTE  |  Live auth is checked at the tool boundary. Actual HTTP attempts are charged before sending; cache hits need no HTTP charge.</text>
+<polyline points="472.0,3269 1076.0,3269" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="774.0" y="3251" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Scope, bucket, optional periods</text>
+<polyline points="1076.0,3312 1378.0,3312" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1227.0" y="3294" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Fetch bounded library</text>
+<polyline points="1378.0,3355 1680.0,3355" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1529.0" y="3337" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">GET likes / subscriptions / playlists</text>
+<polyline points="1680.0,3398 1378.0,3398" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1529.0" y="3380" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Library metadata</text>
+<polyline points="1378.0,3441 1076.0,3441" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1227.0" y="3423" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Normalized UserItems</text>
+<polyline points="1076.0,3484 1098.0,3484 1098.0,3496 1076.0,3496" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1105.0" y="3466" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="start" font-weight="400">UTC temporal buckets; category,</text>
+<text x="1105.0" y="3482" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="start" font-weight="400">channel and duration trends</text>
+<rect x="39" y="3507" width="1772" height="38" rx="5" fill="#ecf7f1" stroke="#b0d3c2" stroke-width="1.5"/>
+<text x="51" y="3530" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#196e55" text-anchor="start" font-weight="600">OPT  |  If both comparison periods are supplied: compute A versus B deltas.</text>
+<polyline points="1076.0,3573 1098.0,3573 1098.0,3585 1076.0,3585" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1105.0" y="3567" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="start" font-weight="400">Compare period metrics</text>
+<polyline points="1076.0,3628 472.0,3628" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="774.0" y="3610" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Data + diagnostics</text>
+<polyline points="472.0,3671 774.0,3671" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="623.0" y="3653" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#175c9b" text-anchor="middle" font-weight="400">Settle actual usage; release unused hold</text>
+<polyline points="472.0,3714 170.0,3714" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="321.0" y="3696" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#52667d" text-anchor="middle" font-weight="400">Structured ToolResponse</text>
+</svg>

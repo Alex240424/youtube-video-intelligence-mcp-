@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="940" viewBox="0 0 1450 940">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4 L0,8 Z" fill="#34465a"/></marker></defs>
+<rect x="0" y="0" width="1450" height="940" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1450" height="100" rx="0" fill="#172b44" stroke="none" stroke-width="1.5"/>
+<text x="34" y="43" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#ffffff" text-anchor="start" font-weight="700">Data flow diagram • Level 0</text>
+<text x="35" y="74" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#d4e2f1" text-anchor="start" font-weight="400">Context diagram — one system process, external entities and boundary-crossing data</text>
+<rect x="0" y="904" width="1450" height="36" rx="0" fill="#e9eff5" stroke="none" stroke-width="1.5"/>
+<text x="32" y="927" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#52667d" text-anchor="start" font-weight="700">YOUTUBE VIDEO INTELLIGENCE MCP  /  STAGE 2  /  CANONICAL v1.3.1</text>
+<text x="1420" y="927" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#52667d" text-anchor="end" font-weight="400">Design reference • local stdio deployment</text>
+<rect x="95" y="170" width="340" height="100" rx="9" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="265.0" y="195" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">Human user / learner</text>
+<text x="265.0" y="219" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Natural language requests</text>
+<text x="265.0" y="239" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Constraints and decisions</text>
+<rect x="1015" y="170" width="340" height="100" rx="9" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="1185.0" y="195" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">AI client</text>
+<text x="1185.0" y="219" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Claude Desktop (tested)</text>
+<text x="1185.0" y="239" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Other compatible clients possible</text>
+<polyline points="435,198 1015,198" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="725" y="184" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#52667d" text-anchor="middle" font-weight="400">Requests and explicit chat decision (external context)</text>
+<polyline points="1015,240 435,240" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="725" y="230" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#52667d" text-anchor="middle" font-weight="400">Explanations, proposal, results (external context)</text>
+<rect x="470" y="390" width="510" height="180" rx="27" fill="#edf5fc" stroke="#175c9b" stroke-width="2"/>
+<text x="725" y="430" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#175c9b" text-anchor="middle" font-weight="700">0.0</text>
+<text x="725" y="473" font-family="DejaVu Sans, Arial, sans-serif" font-size="28" fill="#172b44" text-anchor="middle" font-weight="700">YouTube Video Intelligence</text>
+<text x="725" y="509" font-family="DejaVu Sans, Arial, sans-serif" font-size="28" fill="#172b44" text-anchor="middle" font-weight="700">MCP Server</text>
+<text x="725" y="550" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#52667d" text-anchor="middle" font-weight="400">Local stdio + server-controlled approval UI</text>
+<polyline points="1100,270 1100,430 980,430" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1160" y="418" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#175c9b" text-anchor="middle" font-weight="400">JSON-RPC tools / resources</text>
+<polyline points="980,520 1250,520 1250,270" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1135" y="506" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#52667d" text-anchor="middle" font-weight="400">Structured results / errors</text>
+<polyline points="470,430 200,430 200,270" fill="none" stroke="#196e55" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="328" y="416" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#196e55" text-anchor="middle" font-weight="400">Exact proposal preview</text>
+<polyline points="330,270 330,520 470,520" fill="none" stroke="#196e55" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="322" y="558" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#196e55" text-anchor="middle" font-weight="400">Local approval / decline</text>
+<rect x="140" y="710" width="465" height="100" rx="9" fill="#ecf7f1" stroke="#196e55" stroke-width="1.5"/>
+<text x="372.5" y="735" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">Official YouTube Data API v3</text>
+<text x="372.5" y="759" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Video, channel, library and playlist endpoints</text>
+<rect x="845" y="710" width="465" height="100" rx="9" fill="#ecf7f1" stroke="#196e55" stroke-width="1.5"/>
+<text x="1077.5" y="735" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">Google OAuth service</text>
+<text x="1077.5" y="759" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Token refresh endpoint (live mode)</text>
+<polyline points="560,570 560,625 350,625 350,710" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="333" y="613" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#175c9b" text-anchor="middle" font-weight="400">Authorized HTTPS list / search / insert</text>
+<polyline points="490,710 490,670 680,670 680,570" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="598" y="658" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#52667d" text-anchor="middle" font-weight="400">Metadata, IDs, API errors</text>
+<polyline points="800,570 800,625 1090,625 1090,710" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1050" y="613" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#175c9b" text-anchor="middle" font-weight="400">Refresh request (when required)</text>
+<polyline points="960,710 960,670 895,670 895,570" fill="none" stroke="#52667d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="1080" y="657" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#52667d" text-anchor="middle" font-weight="400">Token response / error</text>
+<rect x="120" y="835" width="1210" height="57" rx="7" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="135" y="857" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#a46510" text-anchor="start" font-weight="700">Boundary note</text>
+<text x="135" y="878" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="start" font-weight="400">Local token, quota, proposal and cache stores are internal; they are shown in Level 1. Approval is not inferred from chat text.</text>
+</svg>

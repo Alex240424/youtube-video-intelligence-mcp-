@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="1110" viewBox="0 0 1450 1110">
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4 L0,8 Z" fill="#34465a"/></marker></defs>
+<rect x="0" y="0" width="1450" height="1110" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1450" height="100" rx="0" fill="#172b44" stroke="none" stroke-width="1.5"/>
+<text x="34" y="43" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#ffffff" text-anchor="start" font-weight="700">Component architecture</text>
+<text x="35" y="74" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#d4e2f1" text-anchor="start" font-weight="400">Canonical source package src/yt_mcp • local MCP protocol 2024-11-05 over stdio</text>
+<rect x="0" y="1074" width="1450" height="36" rx="0" fill="#e9eff5" stroke="none" stroke-width="1.5"/>
+<text x="32" y="1097" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#52667d" text-anchor="start" font-weight="700">YOUTUBE VIDEO INTELLIGENCE MCP  /  STAGE 2  /  CANONICAL v1.3.1</text>
+<text x="1420" y="1097" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#52667d" text-anchor="end" font-weight="400">Design reference • local stdio deployment</text>
+<rect x="455" y="125" width="540" height="82" rx="9" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="725.0" y="150" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">AI client</text>
+<text x="725.0" y="174" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Claude Desktop • skill orchestration</text>
+<rect x="455" y="260" width="540" height="105" rx="9" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="725.0" y="285" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">MCPServer</text>
+<text x="725.0" y="309" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">JSON-RPC dispatch • tool and resource listing</text>
+<text x="725.0" y="329" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">SKILL.md resource exposure</text>
+<polyline points="725,207 725,260" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<text x="790" y="241" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#175c9b" text-anchor="middle" font-weight="400">stdio</text>
+<rect x="455" y="420" width="540" height="110" rx="9" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="725.0" y="445" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">ToolRegistry</text>
+<text x="725.0" y="469" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Schema / strict preflight • quota reservation</text>
+<text x="725.0" y="489" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Live auth • structured result/error • actual charge hook</text>
+<polyline points="725,365 725,420" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<rect x="35" y="420" width="350" height="110" rx="9" fill="#fdf0ef" stroke="#ce858a" stroke-width="1.5"/>
+<text x="210.0" y="445" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">Local approval + auth</text>
+<text x="210.0" y="469" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Trusted terminal / Tk dialog</text>
+<text x="210.0" y="489" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">OAuth scope and expiry checks</text>
+<polyline points="455,475 385,475" fill="none" stroke="#196e55" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<rect x="1065" y="420" width="350" height="110" rx="9" fill="#fff6e5" stroke="#d2a96d" stroke-width="1.5"/>
+<text x="1240.0" y="445" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">Quota guard</text>
+<text x="1240.0" y="469" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Reserve, charge attempts, settle</text>
+<text x="1240.0" y="489" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Live SQLite / offline memory</text>
+<polyline points="995,475 1065,475" fill="none" stroke="#a46510" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<rect x="455" y="590" width="540" height="110" rx="9" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="725.0" y="615" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">Domain services</text>
+<text x="725.0" y="639" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Video/channel discovery, recommendations, engagement</text>
+<text x="725.0" y="659" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Planner, creation and playlist analytics</text>
+<polyline points="725,530 725,590" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<rect x="35" y="590" width="350" height="110" rx="9" fill="#edf5fc" stroke="#175c9b" stroke-width="1.5"/>
+<text x="210.0" y="615" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">Pure core + models</text>
+<text x="210.0" y="639" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Similarity, subjects, duration, planner</text>
+<text x="210.0" y="659" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Pydantic normalized models; no network</text>
+<polyline points="455,645 385,645" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<rect x="1065" y="590" width="350" height="110" rx="9" fill="#f4effb" stroke="#69479b" stroke-width="1.5"/>
+<text x="1240.0" y="615" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">Proposal store</text>
+<text x="1240.0" y="639" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Claim, intent, receipt; SQLite live</text>
+<text x="1240.0" y="659" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Session namespace; offline memory</text>
+<polyline points="995,645 1065,645" fill="none" stroke="#69479b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<rect x="455" y="760" width="540" height="110" rx="9" fill="#ecf7f1" stroke="#196e55" stroke-width="1.5"/>
+<text x="725.0" y="785" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">Provider interface + MemoryCache</text>
+<text x="725.0" y="809" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Live YouTubeProvider / HTTPX</text>
+<text x="725.0" y="829" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">RecordedProvider + FakeProvider (offline)</text>
+<polyline points="725,700 725,760" fill="none" stroke="#175c9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<rect x="35" y="760" width="350" height="110" rx="9" fill="#f4effb" stroke="#69479b" stroke-width="1.5"/>
+<text x="210.0" y="785" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">Local token store</text>
+<text x="210.0" y="809" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">tokens.json; restrictive permissions</text>
+<text x="210.0" y="829" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">No secret material in repository</text>
+<polyline points="210,530 210,565 17,565 17,815 35,815" fill="none" stroke="#69479b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<rect x="1065" y="760" width="350" height="110" rx="9" fill="#ecf7f1" stroke="#196e55" stroke-width="1.5"/>
+<text x="1240.0" y="785" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">Google OAuth</text>
+<text x="1240.0" y="809" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Refresh request / response</text>
+<text x="1240.0" y="829" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Live only; not YouTube quota</text>
+<polyline points="995,815 1065,815" fill="none" stroke="#196e55" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<rect x="455" y="930" width="540" height="85" rx="9" fill="#ecf7f1" stroke="#196e55" stroke-width="1.5"/>
+<text x="725.0" y="955" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172b44" text-anchor="middle" font-weight="700">Official YouTube Data API v3</text>
+<text x="725.0" y="979" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#52667d" text-anchor="middle" font-weight="400">Metadata reads and authorized playlist writes</text>
+<polyline points="725,870 725,930" fill="none" stroke="#196e55" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<text x="825" y="905" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#196e55" text-anchor="middle" font-weight="400">HTTPS live only</text>
+<rect x="35" y="925" width="350" height="90" rx="7" fill="#fff6e5" stroke="#e0b978" stroke-width="1.5"/>
+<text x="50" y="947" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#a46510" text-anchor="start" font-weight="700">Runtime scope</text>
+<text x="50" y="968" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="start" font-weight="400">Single local credential namespace;</text>
+<text x="50" y="987" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#172b44" text-anchor="start" font-weight="400">not a deployed multi-tenant service.</text>
+</svg>
