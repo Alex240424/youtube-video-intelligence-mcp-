@@ -8,8 +8,8 @@ tags: [reliability, playlist, recovery, phase5]
 # Write Outcome Recovery & Durable Retention
 
 **Requirement Trace:** FR-5, FR-5.10, OPEN-8, NFR-REL-3, NFR-REL-6, NFR-SEC, DR
-**Sources:** `skills/video-to-playlist/SKILL.md`, `docs/srs.md`, `src/yt_mcp/services/persistent_proposals.py`, `src/yt_mcp/tools/registry.py`, `src/yt_mcp/models/proposal.py` (`write_receipt`), `docs/v1_3_1_phase4_report.md`, `docs/data_models.md`, `ADR-015`
-**Evidence Status:** Documented workflow contract and Phase 4/7 source architecture; verify implementation and retention behavior against the active repository.
+**Sources:** `skills/video-to-playlist/SKILL.md`, `docs/srs.md`
+**Evidence Status:** Documented workflow contract and retention notes; active source-code and test verification for transactional claiming, receipt retention, and unresolved-write preservation is pending.
 
 ## Purpose
 
@@ -37,15 +37,12 @@ The actual playlist URL must only be returned after a successful server response
 6. Do not automatically retry or replay an operation with an uncertain outcome.
 7. If a stored receipt is available, read it using `analyze_playlist` with the corresponding `proposal_id`.
 
-## Claiming, Idempotency & Retention (Phase 7 Source Notes)
+## Claiming, Idempotency & Retention Notes
 
-* `PersistentProposalStore` uses a transactional SQLite `claimed` flag.
-* `get_and_validate` recomputes the ordered hash and checks namespace and expiry (completed receipts may be read idempotently).
-* `ensure_claim_available` and `claim_write` reject already-claimed or partial proposal IDs.
+* Transactional claiming (such as `PersistentProposalStore` claim checks), receipt lookup/idempotency, and preservation of unresolved writes are documented in project/reference notes; verify exact active source file and test coverage before treating them as proven in code.
 * An idempotent completed receipt is **not** a new write and must not be treated as permission to repeat playlist creation.
-* New proposal IDs are **not** automatically deduplicated against unresolved previous writes; the operator must reconcile the real YouTube account before generating another proposal.
-* `forget_reconciled` is local maintenance only, not an MCP tool.
-* **Retention policy:** Expired unused proposals are purged during activity; completed receipts and old quota records use a **30-day retention policy** (an engineering decision, not an SRS mandate); unresolved partial/uncertain writes are preserved until reconciled.
+* New proposal IDs must not be assumed to deduplicate automatically against unresolved prior writes; inspect the real account state before generating or executing another write.
+* **Retention policy:** Expired unused proposals are purged during activity; completed receipts and old quota records use a **30-day retention policy**, which is an **engineering decision rather than an SRS requirement**; unresolved partial/uncertain writes are preserved until reconciled.
 * **SRS Open Design Note (OPEN-8):** Tracks process-local TTL cache, non-caching of private library data, local persistent ledger/receipts, and retention review.
 
 ## Safety Rules
@@ -58,8 +55,7 @@ The actual playlist URL must only be returned after a successful server response
 
 ## Verification & Limitations
 
-* Phase 4 mocked and recorded tests cover uncertain insertions, old receipts, and retention policies without requiring intentional live network disruption.
-* Verify `src/yt_mcp/services/persistent_proposals.py` and test suites in the active repository before marking all recovery guarantees verified.
+* Source and test references for transactional claiming, receipt retention, and unresolved-write preservation should be confirmed directly against the current repository's implementation and test suite.
 
 ## Related Notes
 
