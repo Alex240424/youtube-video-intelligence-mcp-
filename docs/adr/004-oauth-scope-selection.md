@@ -1,4 +1,4 @@
-﻿# ADR-004: Least-Privilege OAuth Scope Selection
+# ADR-004: Least-Privilege OAuth Scope Selection
 
 **Status:** Accepted
 **Date:** 2026-11-20
@@ -16,87 +16,150 @@ OAuth scopes must be selected according to the operations required.
 Requesting broader permissions than necessary increases the user's
 consent and security exposure.
 
-The historical project design distinguishes read authorization from
-write authorization. The revised research clarifies that the exact
-scope used by the current application cannot be verified from this
-repository checkout.
+The historical project design records `youtube.readonly` for read access
+and `youtube` for playlist write access. Inspection of the reviewer-identified
+v1.3.1 reference runtime establishes a more specific current configuration:
+`youtube.readonly` for ordinary authorized reads and `youtube.force-ssl`
+when explicit playlist write permission is requested.
+
+The historical `youtube` scope is retained here for traceability; it is
+not the write scope selected by the inspected reference configuration.
 
 ## Decision
 
 ### 1. Read authorization
 
-The historical read scope is:
+The reference runtime defines:
 
 `https://www.googleapis.com/auth/youtube.readonly`
 
-It is intended for authorized read operations, including:
+as `READ_SCOPE` in:
 
-- Listing liked videos.
-- Listing subscriptions.
-- Listing the user's own playlists.
-- Retrieving the user's own channel information.
+- `src/yt_mcp/auth/scope_manager.py`
+
+The reference CLI requests this scope by default when `--write` is not
+specified.
+
+It supports authorized read operations that require account access,
+including the reference tool mappings for:
+
+- `recommend_videos`
+- `analyze_engagement`
+
+Other account-related provider operations are subject to their individual
+tool scope mappings.
 
 ### 2. Write authorization
 
-The historical project design uses:
+The reference runtime defines:
+
+`https://www.googleapis.com/auth/youtube.force-ssl`
+
+as `WRITE_SCOPE` in:
+
+- `src/yt_mcp/auth/scope_manager.py`
+
+The reference CLI selects this scope only when the explicit `--write`
+option is supplied:
+
+- `src/yt_mcp/auth/cli.py`
+
+The inspected tool scope mapping requires write authorization for
+`create_playlist`.
+
+The historical project scope:
 
 `https://www.googleapis.com/auth/youtube`
 
-for playlist creation and playlist-item insertion.
+is retained as a historical design choice, not as the current
+`WRITE_SCOPE` in the inspected reference runtime.
 
-Google documents that `playlists.insert` accepts the following scopes:
-
-- `https://www.googleapis.com/auth/youtube`
-- `https://www.googleapis.com/auth/youtube.force-ssl`
-- `https://www.googleapis.com/auth/youtubepartner`
-
-The availability of `youtube.force-ssl` does not establish that it is
-the narrowest scope for this project's complete set of operations.
-It also grants access to other sensitive YouTube operations.
-
-The project must select its write scope based on the complete required
-operation set and Google's current scope documentation.
+Google documentation lists multiple accepted scopes for playlist
+insertion. The reference implementation's use of `youtube.force-ssl`
+is an implementation finding; this ADR does not claim it is the
+narrowest possible scope across every YouTube API operation.
 
 ### 3. Authorization boundary
 
-- Write authorization should be requested only when a user-confirmed
-  operation requires it.
-- The historical CLI design separates authentication from MCP tool
-  execution.
-- The broader `youtube` scope must not be requested by default for
-  read-only workflows.
-- Missing or invalid authorization should lead to an explicit
-  reauthorization path rather than an unbounded retry loop.
+- Read authorization is requested by default.
+- Write authorization is requested through the explicit `--write` option.
+- The CLI uses Google's installed-application OAuth flow and a local
+  browser loopback callback.
+- The reference CLI stores authorization outside the project repository.
+- The CLI advises restarting the server after authorization.
+- Automatic token refresh is attempted when the stored token is expired
+  and the required refresh information is available.
 
-These are documented design decisions and requirements. Their current
-runtime implementation is unverified.
+### 4. Expired authorization and reauthorization
 
-## Consequences
+The reference runtime uses the structured error code:
 
-- Read-only workflows can use a dedicated read scope.
-- Write permissions are separated from ordinary read access.
-- Users should be asked for write authorization only when required.
-- The exact current OAuth scope configuration must be checked against
-  implementation code before claiming it is implemented.
+`AUTH_EXPIRED`
 
-## Verification Limitations
+Relevant implementation paths:
 
-The current repository checkout does not contain the OAuth provider
-or authentication implementation.
+- `src/yt_mcp/auth/refresh.py`
+- `src/yt_mcp/auth/cli.py`
+- `src/yt_mcp/models/envelope.py`
+- `src/yt_mcp/providers/live.py`
+- `src/yt_mcp/tools/registry.py`
 
-The following remain unverified:
+The refresh implementation checks the stored session and granted scopes.
+It attempts automatic refresh when possible. Missing refresh credentials,
+changed authorization state, rejected refresh requests, or other refresh
+failures produce an `AUTH_EXPIRED` error.
 
-- The scopes actually requested by the application.
-- Authorization URL construction and consent handling.
-- Token acquisition, refresh and persistence.
-- Whether write authorization is requested only when required.
-- Mapping of invalid or expired credentials to `REAUTH_REQUIRED`.
-- Retry limits and reauthorization behaviour.
+The error envelope provides a reauthorization next step using:
+
+`python -m yt_mcp.auth.cli --client-secrets PATH`
+
+`AUTH_EXPIRED` is non-retryable by default. The user must reauthorize
+rather than relying on an unbounded automatic retry loop.
+
+An HTTP 401 from the live provider is also mapped to `AUTH_EXPIRED`.
+The inspected implementation does not establish an unconditional
+refresh-and-retry cycle after every HTTP 401.
 
 The seven-day refresh-token expiry rule applies conditionally to
 external Google OAuth applications in Testing status when requesting
 scopes beyond basic identity scopes. It must not be generalized to
 every OAuth application.
+
+## Consequences
+
+- Read-only workflows use a dedicated read scope.
+- Playlist write permission is requested explicitly.
+- The historical `youtube` scope remains documented for traceability
+  without being misrepresented as the reference runtime's write scope.
+- Expired or invalid authorization has a structured reauthorization path.
+- Reference-runtime verification is distinguished from verification
+  of the integrated team repository.
+
+## Verification Evidence and Limitations
+
+The following behaviour was inspected in the reviewer-identified
+v1.3.1 reference source tree:
+
+| Behaviour | Reference source |
+|---|---|
+| Read and write scope constants | `src/yt_mcp/auth/scope_manager.py` |
+| Default read scope and explicit `--write` selection | `src/yt_mcp/auth/cli.py` |
+| Token refresh and `AUTH_EXPIRED` failures | `src/yt_mcp/auth/refresh.py` |
+| Error code and default next steps | `src/yt_mcp/models/envelope.py` |
+| Expired-token handling and HTTP error mapping | `src/yt_mcp/providers/live.py` |
+| Structured error conversion | `src/yt_mcp/tools/registry.py` |
+
+This evidence verifies the inspected reference source tree. It does not,
+by itself, prove that the same implementation is present or operational
+in the integrated team repository.
+
+The following still require independent verification in the integrated
+repository:
+
+- Scope configuration and CLI behaviour.
+- Token acquisition, refresh and persistence.
+- Runtime error mapping and reauthorization behaviour.
+- Relevant automated tests and CI evidence.
 
 ## References
 
@@ -113,4 +176,11 @@ Project evidence:
 - `brain/resources/oauth-refresh-and-local-state.md`
 - `docs/srs.md`
 
-Implementation status: unverified in the current repository checkout.
+Reference implementation evidence:
+
+- `src/yt_mcp/auth/scope_manager.py`
+- `src/yt_mcp/auth/cli.py`
+- `src/yt_mcp/auth/refresh.py`
+- `src/yt_mcp/models/envelope.py`
+- `src/yt_mcp/providers/live.py`
+- `src/yt_mcp/tools/registry.py`
