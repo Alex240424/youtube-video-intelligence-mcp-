@@ -1,25 +1,20 @@
 # ADR-010: Quality Gates, Coverage Thresholds, and Quota Budgets
 
-**Status:** Accepted  
-**Date:** 2026-11-07  
-**Deciders:** Team & Antigravity  
-**Requirements Trace:** D-10, OPEN-10, TQ-5, TQ-6, NFR-QUO-5  
+**Status:** Historical design proposal (reconciled with ADR-012 and ADR-018 in Task 2d; team ratification pending)
+**Date:** 2026-11-07
+**Deciders:** Team & Antigravity
+**Requirements Trace:** D-10, OPEN-10, TQ-5, TQ-6, NFR-QUO-5
 **Distilled Brain Notes:** [[local-check]], [[quota-costs]]
 
 ## Context
-Clear quantitative gates are needed for continuous integration (CI), local development checks, test coverage, and live testing quota budgets.
+Historical quality and quota budget targets were drafted for CI, local checks, and live testing. See ADR-012 and ADR-018 for reconciled CI and evaluation records.
 
 ## Decision
-1. **Test Coverage Threshold:**
-   - Minimum unit and integration test coverage: **$\ge 85\%$** across core business modules (`similarity`, `playlist_planner`, `engagement`, `duration`, `validator`, `quota_guard`).
-2. **PR CI Execution Budget:**
-   - **0 live quota units**. PR CI operates 100% offline using `RecordedProvider` and `FakeProvider`. No live credentials configured in pull request runs.
-3. **Scheduled Live Testing Budget:**
-   - Daily automated live workflow is capped at a strict budget of **250 quota units / day** (2.5% of total 10,000 allowance). If budget limit is reached, workflow terminates safely.
-4. **Performance Targets:**
-   - Core computational logic (similarity matrix, knapsack solver, engagement aggregation) execution latency: **$< 100\text{ms}$** for pools up to 100 videos.
-   - Local MCP tool dispatch overhead: **$< 20\text{ms}$**.
+1. **Test Coverage Target (Proposed):** Historical proposal notes `>= 85%` across core business modules (`ADR-012` notes `>= 80%`; final threshold and test-suite verification remain pending team agreement and Stage 3 test integration).
+2. **PR CI Execution Budget:** `0` live quota units; pull request checks run offline without live credentials.
+3. **Live Testing Budget (Proposed):** Historical proposal cites up to `250` quota units/day (`ADR-012` notes a weekly workflow capped at `500` units; ADR-018 notes a one-pair live pilot and unresolved team decisions).
+4. **Latency Targets (Proposed):** Historical targets for core logic and local dispatch overhead remain subject to benchmark verification.
 
 ## Consequences
-- Positive: High confidence in code reliability without risking project quota exhaustion.
-- Negative: Requires maintaining sanitised fixture files for offline integration suites.
+- Positive: Documents historical budget and coverage proposals without overstating unverified runtime metrics.
+- Negative: Discrepancies with ADR-012 and ADR-018 require team ratification and Stage 3 test/benchmark execution.

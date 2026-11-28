@@ -1,25 +1,21 @@
 # ADR-006: Proposal Content Hash and Two-Step Write Flow
 
-**Status:** Accepted  
-**Date:** 2026-11-20  
-**Deciders:** Luminous Group & Antigravity  
-**Resolves:** CON-8, FR-5.6  
-**Affected Specs:** L1, L6, L5  
-**Distilled Brain Notes:** [[prompt-injection]], [[playlist-constraint-satisfaction]]
+**Status:** Historical design proposal (reconciled with ADR-015; team ratification pending)
+**Date:** 2026-11-20
+**Deciders:** Luminous Group & Antigravity
+**Resolves:** CON-8, FR-5.6
+**Affected Specs:** L1, L6, L5
+**Distilled Brain Notes:** [[hash-bound-proposals]], [[playlist-approval-invariant]], [[write-outcome-recovery]]
 
 ## Context
-Creating playlists is a destructive write operation on the user's YouTube account. We must ensure: (a) explicit user confirmation is required for every write, and (b) a compromised proposal (tampered by malicious metadata) cannot substitute a different video list.
+Creating playlists modifies the user's YouTube account. We need content integrity over proposed items, explicit user confirmation before external writes, and safe handling when write outcomes are uncertain or retried.
 
 ## Decision
-Two-step proposal flow:
-
-1. **Plan Phase (`plan_playlist`):** Generates a `Proposal` with SHA-256 `content_hash = sha256(user_ns || constraints || sorted(video_ids))`. Returns `proposal_id` and `content_hash`.
-2. **Write Phase (`create_playlist`):** Requires both `proposal_id` and `confirmation_token == content_hash`. Any mismatch aborts with `PROPOSAL_INVALID`. All proposals expire after 30 minutes (`proposal_ttl_seconds`).
-
-**Key properties:**
-- State machine: `proposed → confirmed → created/partially_created`, or `proposed → expired`. Once created, re-sending the same call returns idempotent result.
-- Cross-user access is blocked (user namespace guard).
+Two-step proposal flow (reconciled with ADR-015):
+1. **Plan Phase (`plan_playlist`):** Builds a proposal with exact seconds, inclusive `max_video_seconds` boundary, and SHA-256 `content_hash` over `user_ns`, `constraints`, and **ordered** `video_ids` (preserving sequence rather than sorting).
+2. **Write & Approval Boundary (`create_playlist`):** Content hash verification checks proposal integrity only—it is **not** a substitute for independent user authorization (`APPROVE <proposal_id>` via local terminal/dialog per ADR-015). Proposals expire after their configured TTL (30 minutes / 1800s noted in `docs/data_models.md`; 15-minute figure in earlier draft ADR-009 is noted as a discrepancy pending ratification).
+3. **State & Recovery (per ADR-015):** Proposals use atomic claiming, state transitions, replay receipts for completed proposals, and explicit handling of partial/uncertain write outcomes rather than blind retries.
 
 ## Consequences
-- Positive: Cryptographic content binding prevents substitution attacks.
-- Negative: 30-minute TTL may frustrate slow users; this is by design.
+- Positive: Detects proposal tampering and separates content integrity from independent user approval and write recovery.
+- Negative: TTL values (15 min vs. 30 min) and exact persistence details remain subject to ADR-015/implementation verification.

@@ -1,21 +1,21 @@
 # ADR-008: Knapsack Playlist Planner via Dynamic Programming
 
-**Status:** Accepted  
-**Date:** 2026-11-20  
-**Deciders:** Luminous Group & Antigravity  
-**Resolves:** FR-5.2, FR-5.3  
-**Affected Specs:** L4-07, ADR-001 (duration tolerance)  
-**Distilled Brain Notes:** [[playlist-constraint-satisfaction]], [[iso8601-durations]]
+**Status:** Historical design proposal (reconciled with ADR-001 and ADR-015; team ratification pending)
+**Date:** 2026-11-20
+**Deciders:** Luminous Group & Antigravity
+**Resolves:** FR-5.2, FR-5.3
+**Affected Specs:** L4-07, ADR-001, ADR-015
+**Distilled Brain Notes:** [[playlist-duration-selection]], [[playlist-constraint-satisfaction]], [[iso8601-durations]]
 
 ## Context
-Playlist creation must respect: target total duration (± tolerance), maximum per-video duration (inclusive boundary), and language filters. No existing greedy heuristic guarantees DP-optimal selection.
+Playlist planning must select videos within target duration bounds, enforce inclusive per-video duration limits, and apply language/metadata filters deterministically.
 
 ## Decision
-1. **Hard filters:** Remove videos with unknown duration, duration > `max_video_seconds`, and mismatched language (or unknown language if `unknown_language_policy = "exclude"`).
-2. **Deduplication:** Remove duplicates by ID, then by (channel_id, normalized_title).
-3. **DP:** 10-second grid over durations. Target window: `[T*(1 − tau), T*(1 + tau)]` with `tau = 0.10`. Selection optimizes `(cumulative_relevance, −|total−T|, −|count|)`.
-4. **Fallback:** If no subset fits in the window, select the closest subset and report shortfall in `constraint_report`.
+1. **Hard filters & inclusive boundary:** Exclude videos with missing duration, duration strictly greater than `max_video_seconds` (inclusive boundary: `duration_seconds <= max_video_seconds`), or disallowed language per `unknown_language_policy`.
+2. **Deduplication:** Deduplicate by video ID and/or `(channel_id, normalized_title)` as specified in planner rules.
+3. **Exact-second / bounded selection & tolerance:** Evaluate durations in exact seconds (`duration_seconds`) with `±10%` total-duration tolerance (`[T*(1 - tau), T*(1 + tau)]`, `tau = 0.10`), reconciling historical 10-second grid notes against ADR-015's exact-seconds specification.
+4. **Shortfall handling:** When candidate durations cannot satisfy the target window, return the best available selection with an explicit shortfall report rather than silently fabricating duration compliance.
 
 ## Consequences
-- Deterministic, reproducible playlist output.
-- Latency target `< 200ms` on candidate pool of 60 (OPEN-17 accepted).
+- Positive: Aligns duration boundary and tolerance semantics across ADR-001, ADR-008, and ADR-015.
+- Negative: Grid granularity vs. exact-second DP performance remains subject to implementation and benchmark verification in Stage 3.
