@@ -168,7 +168,7 @@ This file records important activities, progress, decisions, and updates made th
 - **Author:** Anish Nagubandi | **Reviewer:** Repalle Dhanush | **Branch:** `docs/playlist-skills-design` (PR #28 open; review and merge pending)
 - **Activities:**
   - Integrated `docs/data_models.md`, playlist/skills/evaluation ADRs (`001`, `005`, `006`, `008`, `009`, `010`, `011`, `012`, `015`, `017`, `018`, `docs/adr/README.md`), and `scripts/validate_skills.py`.
-  - Reconciled all five canonical Skills (`brain-ingest`, `brain-query`, `brain-refine`, `local-check`, `video-to-playlist`), added distilled note citations (`[[second-brain-workflow]]`, `[[para-structure]]`) to `skills/brain-ingest/SKILL.md`, and removed duplicate `skills/local-ckeck/SKILL.md` after confirming its contents matched `skills/local-check/SKILL.md`.
+  - Reconciled all five canonical Skills (`brain-ingest`, `brain-query`, `brain-refine`, `local-check`, `video-to-playlist`), added distilled note citations (`[[second-brain-workflow]]`, `[[para-structure]]`) to `skills/brain-ingest/SKILL.md`, replaced ``Stage 3 / Phase 5 runtime evidence` (deferred to Stage 3)` with `[[second-brain-workflow]]` in `skills/brain-query/SKILL.md` while keeping `[[canonical-mcp-resource-contract]]`, and removed duplicate `skills/local-ckeck/SKILL.md` after confirming its contents matched `skills/local-check/SKILL.md`.
   - Recorded Stage 2 integration metadata, review outcomes, and unresolved items in `brain/projects/stage2-integration-review.md` and reconciled ADR-015, ADR-017, and ADR-018 with historical ADRs.
 - **Validation Evidence:** `validate_skills.py`, `validate_brain.py`, and `secret_scanner.py` passed locally; remote CI and reviewer approval remain pending.
 

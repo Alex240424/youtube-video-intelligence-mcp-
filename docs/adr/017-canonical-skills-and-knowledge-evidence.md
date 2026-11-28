@@ -4,21 +4,26 @@
 
 **Requirements:** SK-1–SK-3, TQ-7, SB-1–SB-6; OPEN-9.
 
-**Context:** Earlier ADR files (such as ADR-008 and ADR-011) and draft skills from prior PRs (`#3`, `#6`, `#9`, `#10`) had varying citations, naming typos (`local-ckeck`), and un-reconciled notes. This record documents the reconciled skills and Second Brain evidence without claiming final team ratification or Stage 3 runtime execution verification.
+**Context:** Earlier ADR files (ADR-008, ADR-011) and draft skills from prior PRs (`#3`, `#6`, `#9`, `#10`) had conflicting citations (``Stage 3 / Phase 5 runtime evidence` (deferred to Stage 3)` referencing unintegrated Stage 3/Phase 5 runtime evidence) and naming typos (`local-ckeck`). This record documents the reconciled Stage 2 skills, MCP resource exposure, native discovery fallbacks, and Second Brain evidence without claiming final team ratification or integrated Stage 3 runtime verification.
 
 ## Decision
 1. **Five Canonical Skills:** Maintain exactly five canonical skill directories under `skills/`:
-   - `skills/brain-ingest/SKILL.md`
-   - `skills/brain-query/SKILL.md`
+   - `skills/brain-ingest/SKILL.md` (cites `[[second-brain-workflow]]`, `[[para-structure]]`)
+   - `skills/brain-query/SKILL.md` (cites `[[second-brain-workflow]]`, `[[canonical-mcp-resource-contract]]`)
    - `skills/brain-refine/SKILL.md`
-   - `skills/local-check/SKILL.md` (replacing misspelled `skills/local-ckeck/SKILL.md`)
-   - `skills/video-to-playlist/SKILL.md`
-2. **Skill Reconciliation & Citations:** Reconcile existing skill drafts by preserving useful content, removing misspelled duplicate paths (`local-ckeck`), enforcing YAML frontmatter (`name`, `description`) and `[[wikilink]]` citations validated by `scripts/validate_skills.py`.
-3. **Resource Exposure & Native Discovery Limits:** Where native skill discovery or automatic MCP resource attachment is unavailable or incomplete in a client, skills must remain directly inspectable in `skills/<name>/SKILL.md` and explicitly attachable/referenced rather than assuming automatic host discovery.
-4. **Knowledge Evidence & Boundaries:** Maintain PARA organization, wikilink integrity (`scripts/validate_brain.py`), and source attribution; `video-to-playlist` stops on seed failure or zero similar results and its runtime execution review remains in Stage 3 (`3d`).
+   - `skills/local-check/SKILL.md` (reconciled from duplicate misspelled `skills/local-ckeck/SKILL.md`)
+   - `skills/video-to-playlist/SKILL.md` (cites `[[similarity-techniques]]`, `[[prompt-injection]]`, `[[agent-skills-format]]`)
+2. **MCP Resource Exposure & Native Discovery Fallbacks:**
+   - Each canonical skill under `skills/<name>/SKILL.md` must have valid YAML frontmatter (`name`, `description`) and at least one distilled `[[wikilink]]` citation verified by `scripts/validate_skills.py`.
+   - When exposed by the MCP server (`skill://<name>` resources alongside `yt-mcp://errors` and `yt-mcp://quota-costs` per `ADR-011` and `[[canonical-mcp-resource-contract]]`), hosts that lack native skill discovery or automatic resource attachment must attach or read `skills/<name>/SKILL.md` explicitly rather than assuming automatic discovery.
+3. **Workflow Failure & Boundary Rules:**
+   - `video-to-playlist` must stop immediately if seed video lookup fails or if `find_similar_videos` returns zero results, without falling back to unrequested topic-only playlist creation.
+   - Runtime execution and evaluation of `video-to-playlist` remain scheduled for Stage 3 (`3d`).
+4. **Second Brain Traceability:**
+   - Maintain PARA folder structure, valid wikilinks (`scripts/validate_brain.py`), zero secrets/personal data (`scripts/secret_scanner.py`), and explicit distinction between historical proposals, observed reference behavior, and unverified runtime execution.
 
 ## Consequences and review
-- **Reconciled in Task 2d:** All five canonical skill paths exist and pass `scripts/validate_skills.py`; `scripts/validate_brain.py` and `scripts/secret_scanner.py` are used to check knowledge integrity and sensitive data.
-- **Pending / Unresolved:** Formal team ratification of `v1.3.1` ADRs, expansion of ingested note counts as required by project goals, and runtime skill execution/MCP resource verification in Stage 3 remain pending.
+- **Reconciled in Task 2d:** All five canonical skill files exist, pass `scripts/validate_skills.py`, cite valid Stage 2 Second Brain notes, and avoid referencing unintegrated Stage 3/Phase 5 runtime evidence notes.
+- **Pending / Unresolved:** Formal team ratification of `v1.3.1` ADRs, expansion of ingested note counts toward project targets, and Stage 3 runtime execution/MCP resource integration review remain open.
 
-**Brain Citations:** [[second-brain-workflow]], [[para-structure]], [[agent-skills-format]], [[prompt-injection]], [[similarity-techniques]].
+**Brain Citations:** [[second-brain-workflow]], [[para-structure]], [[canonical-mcp-resource-contract]], [[agent-skills-format]], [[prompt-injection]], [[similarity-techniques]].

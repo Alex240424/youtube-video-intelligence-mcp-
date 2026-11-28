@@ -28,7 +28,7 @@ Stage 2 design and documentation integration review covering MCP architecture/AP
 ## Skill Reconciliation Outcomes
 - **Canonical Skills Verified (5):** `brain-ingest`, `brain-query`, `brain-refine`, `local-check`, and `video-to-playlist`.
 - **Duplicate Removal (`local-ckeck` -> `local-check`):** Verified `skills/local-ckeck/SKILL.md` matched `skills/local-check/SKILL.md` and removed the misspelled `skills/local-ckeck/SKILL.md` path.
-- **Citation & Frontmatter Reconciliation:** Preserved draft skill text from prior PRs, added `[[second-brain-workflow]]` and `[[para-structure]]` citations to `skills/brain-ingest/SKILL.md`, and verified `skills/video-to-playlist/SKILL.md` frontmatter and citations (`[[similarity-techniques]]`, `[[prompt-injection]]`, `[[agent-skills-format]]`). Runtime execution review of `video-to-playlist` remains scheduled for Stage 3 (`3d`).
+- **Citation & Frontmatter Reconciliation:** Preserved draft skill text from prior PRs, added `[[second-brain-workflow]]` and `[[para-structure]]` citations to `skills/brain-ingest/SKILL.md`, replaced ``Stage 3 / Phase 5 runtime evidence` (deferred to Stage 3)` with `[[second-brain-workflow]]` in `skills/brain-query/SKILL.md` while keeping `[[canonical-mcp-resource-contract]]`, and verified `skills/video-to-playlist/SKILL.md` frontmatter and citations (`[[similarity-techniques]]`, `[[prompt-injection]]`, `[[agent-skills-format]]`). Runtime execution review of `video-to-playlist` remains scheduled for Stage 3 (`3d`).
 
 ## Validation Evidence
 - `python scripts/validate_skills.py`: Passed across all 5 skills (`brain-ingest`, `brain-query`, `brain-refine`, `local-check`, `video-to-playlist`).
