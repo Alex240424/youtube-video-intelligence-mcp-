@@ -89,7 +89,7 @@ The system will use a provider interface with three implementations:
 - [x] Complete Second Brain setup.
 - [x] Create `AGENTS.md`.
 - [ ] Add at least 10 research notes using brain-ingest.
-- [ ] Set up CI skeleton.
+- [x] Set up CI skeleton (initial privacy/secret-scanning check).
 
 ### Stage 2 — Design
 - [ ] Prepare architecture documentation.
