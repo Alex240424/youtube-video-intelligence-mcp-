@@ -63,4 +63,84 @@ The historical metric definitions above are retained as design background. The c
 
 **Source:** Reference v1.3.1 `src/yt_mcp/core/engagement.py`, `src/yt_mcp/services/engagement.py` and `config.toml`.
 
+### Exact duration histogram intervals
+
+The reference configuration defines duration boundaries
+of 4, 10, 20, 40 and 60 minutes.
+
+| Output bucket | Exact interval in seconds |
+|---|---|
+| `<4min` | 0 < d < 240 |
+| `4-10min` | 240 <= d < 600 |
+| `10-20min` | 600 <= d < 1200 |
+| `20-40min` | 1200 <= d < 2400 |
+| `40-60min` | 2400 <= d < 3600 |
+| `>60min` | d >= 3600 |
+
+Here, d is the video's duration in seconds.
+
+The lower boundary of each intermediate bucket is inclusive
+and the upper boundary is exclusive. Exactly 4, 10, 20 and
+40 minutes enter the next bucket.
+
+Although the final output label is `>60min`, the current
+reference implementation includes exactly 60 minutes.
+
+Only available liked or playlist videos with known positive
+durations contribute to duration statistics. Subscriptions
+do not contribute. Missing, zero and negative durations
+are excluded.
+
+### Activity timestamp sources
+
+| Activity | Live provider source | Recorded provider source |
+|---|---|---|
+| Likes | Liked playlist item's `snippet.publishedAt` | Like fixture's `added_at` |
+| Subscriptions | Subscription's `snippet.publishedAt` | Subscription fixture's `added_at`, if available |
+| Playlist additions | Playlist item's `snippet.publishedAt` | Existing fixture video's `published_at` |
+
+The live provider obtains likes from the liked-videos
+playlist and reads the playlist-item timestamp rather than
+the video's original upload timestamp.
+
+For subscriptions, the subscription resource timestamp
+is used.
+
+For ordinary playlists, the playlist-item timestamp is
+passed through `PlaylistEntry.added_at` into
+`UserItem.added_at`.
+
+In recorded mode, existing playlist fixtures use video
+publication time as a proxy. Newly created simulated
+playlist entries receive the current UTC time when listed.
+Neither represents independently verified historical
+playlist-addition times.
+
+### Temporal aggregation and missing timestamps
+
+- All trend aggregation uses `UserItem.added_at`.
+- Weekly buckets use ISO week and ISO week-year.
+- Monthly buckets use year and month.
+- Yearly buckets use calendar year.
+- Naive timestamps are interpreted as UTC.
+- Missing timestamps are excluded from trend buckets.
+- Missing timestamps are excluded from period-filtered
+  results.
+- Period starts are inclusive and period ends are exclusive.
+
+These timestamps represent available library activity
+metadata, not actual video viewing events or watch time.
+
+### Additional reference source evidence
+
+- `src/yt_mcp/core/engagement.py`
+- `src/yt_mcp/services/engagement.py`
+- `src/yt_mcp/providers/live.py`
+- `src/yt_mcp/providers/recorded.py`
+- `config.toml`
+
+These definitions describe the v1.3.1 reference source.
+Verification against the integrated team implementation
+and its tests remains a subsequent-stage responsibility.
+
 **Requirement:** FR-4.
