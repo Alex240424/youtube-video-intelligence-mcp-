@@ -1,9 +1,9 @@
-
+﻿
 # Project Activity Log
 
 This file records important activities, progress, decisions, and updates made throughout the YouTube Video Intelligence MCP Server project.
 
-## 2026-11-25 — Initial Project Setup
+## 2026-11-25 â€” Initial Project Setup
 
 ### Repository Setup
 - Created the private GitHub repository: `youtube-video-intelligence-mcp`.
@@ -39,7 +39,7 @@ This file records important activities, progress, decisions, and updates made th
 
 ---
 
-## 2026-11-27 — Task 1a Documentation Review
+## 2026-11-27 â€” Task 1a Documentation Review
 
 **Activities:**
 - Created the channel-subject-discovery research note using FR-2 requirements from the original team SRS.
@@ -63,7 +63,7 @@ This file records important activities, progress, decisions, and updates made th
 - Obtain independent review from the assigned reviewer.
 
 ---
-## 2026-11-28 — Task 1b YouTube API OAuth and Quota Research
+## 2026-11-28 â€” Task 1b YouTube API OAuth and Quota Research
 
 **Activities:**
 - Reviewed the existing YouTube API OAuth and quota resource notes from the earlier merged work.
@@ -93,7 +93,7 @@ This file records important activities, progress, decisions, and updates made th
 
 ---
 
-## 2026-11-27 — Stage 1: Content Intelligence Research
+## 2026-11-27 â€” Stage 1: Content Intelligence Research
 
 **Contributor:** Repalle Dhanush
 
@@ -125,14 +125,14 @@ This file records important activities, progress, decisions, and updates made th
 
 ---
 
-## 2026-11-28 — Task 1d (Issue #17): Playlist Safety and Verification Review
+## 2026-11-28 â€” Task 1d (Issue #17): Playlist Safety and Verification Review
 - **Author:** Anish Nagubandi
 - **Branch:** `research/playlist-testing`
 - **Reviewed & Reconciled:** Reconciled `brain/resources/playlist-approval-invariant.md`, `brain/resources/playlist-duration-selection.md`, `brain/resources/prompt-injection.md`, and `brain/resources/write-outcome-recovery.md` against reference copies; reviewed `brain/resources/hash-bound-proposals.md`, `brain/resources/iso8601-durations.md`, `brain/resources/playlist-constraint-satisfaction.md`, `brain/resources/strict-preflight-validation.md`, and `brain/resources/untrusted-data-policy.md`.
 - **Ingested Note:** Added `brain/inbox/playlist-safety-and-verification-1d.md` via `brain-ingest` covering planner constraints, hash-bound proposal + local approval invariants, preflight/untrusted-data boundaries, and uncertain-write recovery.
 - **Pending Verification Items:** Keep `ADR-001` and exact-second dynamic programming implementation/tests marked pending until verified in code and tests; verify source/test backing for `UntrustedText`/sanitization/`RedactingFilter` and `PersistentProposalStore` claiming/retention behavior; treat the 30-day retention window as an engineering decision rather than an SRS requirement.
 
-## 2026-11-28 — Task 1e: Stage 1 Integration Review
+## 2026-11-28 â€” Task 1e: Stage 1 Integration Review
 
 - **Contributor:** Boyina Saketh
 - **Issue:** [#19](https://github.com/Alex240424/youtube-video-intelligence-mcp-/issues/19)
@@ -144,13 +144,41 @@ This file records important activities, progress, decisions, and updates made th
 - Brain-ingest evidence remains incomplete: one Task 1d note was confirmed as ingested; the Task 1b note was prepared but its submission was deferred. The requirement for at least 10 ingested notes remains open.
 - **Outstanding gaps:** Comprehensive automated tests, linting, type checks, end-to-end tests, and implementation-level API behavior remain unverified.
 
+---
+
+## 2026-11-28 — Task 2a: MCP Architecture, API and Diagrams Integration
+
+- **Author:** Boyina Saketh | **Reviewer:** Anish Nagubandi | **PR:** #22 (Merged)
+- **Activities:** Integrated docs/architecture.md, docs/api.md, and corrected architecture, dataflow, sequence, ER, and use-case diagrams under docs/diagrams/.
+- **Review Outcome:** Verified alignment across the nine tool schemas, stdio transport flow, provider abstraction, playlist approval boundary, diagram links, and distinction between proposed design and approved decisions.
+
+## 2026-11-28 — Task 2b: OAuth, Quota, Cache and Provider Design ADRs
+
+- **Author:** Yaswanth Kadire | **Reviewer:** Repalle Dhanush | **PR:** #24 (Merged)
+- **Activities:** Integrated OAuth scope selection, quota cost table, cache TTL/architecture, recorded provider protocol, and canonical OAuth/quota/cache boundary ADRs ( 03,  04,  06,  07,  09,  10,  13,  16).
+
+## 2026-11-28 — Task 2c: Content Intelligence Design ADRs
+
+- **Author:** Repalle Dhanush | **Reviewer:** Anish Nagubandi | **PR:** #26 (Merged)
+- **Activities:** Integrated content-intelligence ADRs covering result count boundaries ( 04), category semantics and temporal buckets ( 05), TF-IDF multi-signal similarity ( 07), and canonical metadata relevance and bounded channel discovery ( 14).
+- **Review Outcome:** Verified against FR-1–FR-4 thresholds, subject discovery rules, category semantics, result boundaries, and engagement denominator definitions.
+
+## 2026-11-28 — Task 2d (Issue #27): Data Models, Playlist ADRs and Skills Reconciliation
+
+- **Author:** Anish Nagubandi | **Reviewer:** Repalle Dhanush | **Branch:** docs/playlist-skills-design
+- **Activities:**
+  - Integrated docs/data_models.md, playlist safety and skills/CI ADRs ( 01,  05,  06,  08,  09,  10,  11,  12,  15,  17,  18, docs/adr/README.md), and scripts/validate_skills.py.
+  - Reconciled all five canonical Skills (rain-ingest, rain-query, rain-refine, local-check, ideo-to-playlist), added distilled note citations ([[second-brain-workflow]], [[para-structure]]) to skills/brain-ingest/SKILL.md, and removed the duplicate misspelled skills/local-ckeck/SKILL.md after verifying its contents matched skills/local-check/SKILL.md.
+  - Recorded Stage 2 integration metadata, review outcomes, and open items in rain/projects/stage2-integration-review.md.
+- **Validation Evidence:** alidate_skills.py, alidate_brain.py, and secret_scanner.py all passed with 0 errors.
+
 ## Future Updates
 
 Add new entries below this section whenever important project activities take place.
 
 Use this format:
 
-### YYYY-MM-DD — Activity Title
+### YYYY-MM-DD â€” Activity Title
 
 **Activities:**
 - 

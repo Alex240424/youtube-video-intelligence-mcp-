@@ -93,3 +93,6 @@ Explain how this topic supports the YouTube Video Intelligence MCP Server.
 ## Expected Output
 
 A concise, structured Markdown research note stored in `brain/inbox/`, with relevant requirement references, sources, and links to related notes.
+
+## Distilled Note Citation
+This skill cites and complies with [[second-brain-workflow]] and [[para-structure]].
