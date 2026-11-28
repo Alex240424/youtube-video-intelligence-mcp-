@@ -1,4 +1,4 @@
-
+﻿
 # Project Activity Log
 
 This file records important activities, progress, decisions, and updates made throughout the YouTube Video Intelligence MCP Server project.
@@ -143,6 +143,34 @@ This file records important activities, progress, decisions, and updates made th
 - The Second Brain validator reported 43 notes and zero broken links.
 - Brain-ingest evidence remains incomplete: one Task 1d note was confirmed as ingested; the Task 1b note was prepared but its submission was deferred. The requirement for at least 10 ingested notes remains open.
 - **Outstanding gaps:** Comprehensive automated tests, linting, type checks, end-to-end tests, and implementation-level API behavior remain unverified.
+
+---
+
+## 2026-11-28 — Task 2a: MCP Architecture, API and Diagrams Integration
+
+- **Author:** Boyina Saketh | **Reviewer:** Anish Nagubandi | **PR:** #22 (Merged)
+- **Activities:** Integrated `docs/architecture.md`, `docs/api.md`, and updated architecture, dataflow, sequence, ER, and use-case diagrams under `docs/diagrams/`.
+- **Review Outcome:** Reviewed alignment across tool schemas, stdio transport flow, provider abstraction, playlist approval boundary, diagram links, and distinction between proposed design and approved decisions.
+
+## 2026-11-28 — Task 2b: OAuth, Quota, Cache and Provider Design ADRs
+
+- **Author:** Yaswanth Kadire | **Reviewer:** Repalle Dhanush | **PR:** #24 (Merged)
+- **Activities:** Integrated OAuth scope selection, quota cost table, cache TTL/architecture, recorded provider protocol, and canonical OAuth/quota/cache boundary ADRs (`003`, `004`, `006`, `007`, `009`, `010`, `013`, `016`).
+
+## 2026-11-28 — Task 2c: Content Intelligence Design ADRs
+
+- **Author:** Repalle Dhanush | **Reviewer:** Anish Nagubandi | **PR:** #26 (Merged)
+- **Activities:** Integrated content-intelligence ADRs covering result count boundaries (`004`), category semantics and temporal buckets (`005`), TF-IDF multi-signal similarity (`007`), and canonical metadata relevance and bounded channel discovery (`014`).
+- **Review Outcome:** Reviewed against FR-1–FR-4 thresholds, subject discovery rules, category semantics, result boundaries, and engagement denominator definitions.
+
+## 2026-11-28 — Task 2d (Issue #27): Data Models, Playlist ADRs and Skills Reconciliation
+
+- **Author:** Anish Nagubandi | **Reviewer:** Repalle Dhanush | **Branch:** `docs/playlist-skills-design` (PR #28 open; review and merge pending)
+- **Activities:**
+  - Integrated `docs/data_models.md`, playlist/skills/evaluation ADRs (`001`, `005`, `006`, `008`, `009`, `010`, `011`, `012`, `015`, `017`, `018`, `docs/adr/README.md`), and `scripts/validate_skills.py`.
+  - Reconciled all five canonical Skills (`brain-ingest`, `brain-query`, `brain-refine`, `local-check`, `video-to-playlist`), added distilled note citations (`[[second-brain-workflow]]`, `[[para-structure]]`) to `skills/brain-ingest/SKILL.md`, replaced ``Stage 3 / Phase 5 runtime evidence` (deferred to Stage 3)` with `[[second-brain-workflow]]` in `skills/brain-query/SKILL.md` while keeping `[[canonical-mcp-resource-contract]]`, and removed duplicate `skills/local-ckeck/SKILL.md` after confirming its contents matched `skills/local-check/SKILL.md`.
+  - Recorded Stage 2 integration metadata, review outcomes, and unresolved items in `brain/projects/stage2-integration-review.md` and reconciled ADR-015, ADR-017, and ADR-018 with historical ADRs.
+- **Validation Evidence:** `validate_skills.py`, `validate_brain.py`, and `secret_scanner.py` passed locally; remote CI and reviewer approval remain pending.
 
 ## Future Updates
 

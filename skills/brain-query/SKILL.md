@@ -27,4 +27,4 @@ This skill cites and complies with [[agent-skills-format]] and [[mcp-spec-2024-1
 - If the client cannot read local files, request the relevant note attachments. The MCP skill resource is instructions, not unrestricted filesystem access.
 - Log novel insights or missing evidence; if read-only, return a proposed log entry instead of claiming it was written. For ADR/SRS drafts, label decisions requiring team review.
 
-[[canonical-mcp-resource-contract]] [[phase5-stage-evidence]]
+[[canonical-mcp-resource-contract]] [[second-brain-workflow]]
