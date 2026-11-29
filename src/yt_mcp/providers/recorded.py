@@ -260,5 +260,23 @@ class RecordedProvider:
         video_id: str,
     ) -> ProviderResult[None]:
         if playlist_id in self._created_playlists:
-            self._created_playlists[playlist_id]["items"].append(video_id)
-        return ProviderResult(value=None, calls=[CallRecord(method="playlistItems.insert", units=50)])
+            playlist = self._created_playlists[playlist_id]
+        else:
+            playlist = next(
+                (
+                    item
+                    for item in self._user_library.get("playlists", [])
+                    if item.get("id", item.get("playlist_id")) == playlist_id
+                ),
+                None,
+            )
+
+        if playlist is None:
+            raise ValueError(f"Playlist not found: {playlist_id}")
+
+        playlist.setdefault("items", []).append(video_id)
+
+        return ProviderResult(
+            value=None,
+            calls=[CallRecord(method="playlistItems.insert", units=50)],
+        )

@@ -28,7 +28,7 @@ def windows_user_api_key():
 from yt_mcp.config import get_config
 from yt_mcp.auth.token_store import TokenStore
 from yt_mcp.auth.refresh import refresh_access_token
-from yt_mcp.auth.scope_manager import READ_SCOPE, WRITE_SCOPE, get_required_scopes_for_tool
+from yt_mcp.auth.scope_manager import get_required_scopes_for_tool, has_sufficient_scopes
 from typing import Any, Optional, Sequence
 import httpx
 from yt_mcp.models.untrusted import UntrustedText
@@ -91,7 +91,7 @@ class YouTubeProvider:
         if not required:
             return
         self._ensure_access_token()
-        if not all(scope in self.scopes or (scope == READ_SCOPE and WRITE_SCOPE in self.scopes) for scope in required):
+        if not has_sufficient_scopes(self.scopes, required):
             raise RuntimeError('INSUFFICIENT_SCOPE: Required OAuth scope missing.')
 
     def _headers(self, requires_auth: bool = False) -> dict[str, str]:

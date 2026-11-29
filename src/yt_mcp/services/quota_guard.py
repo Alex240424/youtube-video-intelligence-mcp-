@@ -19,6 +19,13 @@ class Reservation:
     active: bool = True
 
 
+@dataclass(frozen=True)
+class _ReservationState:
+    user_ns: str
+    units: int
+    created_at: datetime
+
+
 class QuotaGuard:
     """Thread-safe Quota Guard and ledger managing daily quota budget (SPEC-L0-05)."""
 
@@ -38,7 +45,7 @@ class QuotaGuard:
         self.spent_today: int = 0
         self.by_tool: dict[str, int] = {}
         self.recent_calls: list[dict[str, Any]] = []
-        self._reservations: dict[str, Reservation] = {}
+        self._reservations: dict[str, _ReservationState] = {}
         self._res_counter: int = 0
         self._day = datetime.now(ZoneInfo("America/Los_Angeles")).date()
 
@@ -109,7 +116,11 @@ class QuotaGuard:
                 created_at=datetime.now(timezone.utc),
             )
 
-            self._reservations[res_id] = res
+            self._reservations[res_id] = _ReservationState(
+                user_ns=res.user_ns,
+                units=res.units,
+                created_at=res.created_at,
+            )
             return res
 
     def commit(
@@ -126,13 +137,19 @@ class QuotaGuard:
         with self._lock:
             stored = self._reservations.get(reservation.id)
 
-            if stored is not reservation or not reservation.active:
-                raise ValueError("Inactive or invalid reservation.")
+            if (
+                stored is None
+                or not reservation.active
+                or reservation.user_ns != stored.user_ns
+                or reservation.units != stored.units
+                or reservation.created_at != stored.created_at
+            ):
+                raise ValueError("Inactive, modified, or invalid reservation.")
 
-            if actual > reservation.units:
+            if actual > stored.units:
                 raise ValueError(
                     f"Actual usage ({actual}) exceeds reserved units "
-                    f"({reservation.units})."
+                    f"({stored.units})."
                 )
 
             reservation.active = False
@@ -147,7 +164,7 @@ class QuotaGuard:
                 "timestamp": datetime.now(timezone.utc).isoformat(),
                 "tool": tool_name,
                 "units": actual,
-                "user_ns": reservation.user_ns,
+                "user_ns": stored.user_ns,
             }
 
             self.recent_calls.append(rec)
@@ -159,9 +176,21 @@ class QuotaGuard:
     def release(self, reservation: Reservation) -> None:
         """Release unused reservation without committing spend."""
         with self._lock:
-            if reservation.id in self._reservations:
-                reservation.active = False
-                del self._reservations[reservation.id]
+            stored = self._reservations.get(reservation.id)
+
+            if stored is None:
+                return
+
+            if (
+                not reservation.active
+                or reservation.user_ns != stored.user_ns
+                or reservation.units != stored.units
+                or reservation.created_at != stored.created_at
+            ):
+                raise ValueError("Modified or invalid reservation.")
+
+            reservation.active = False
+            del self._reservations[reservation.id]
 
     def status(self, user_ns: str = "anon") -> dict[str, Any]:
         """Return status matching SPEC-L6-09."""

@@ -48,7 +48,11 @@ def refresh_access_token(record: TokenRecord, store: TokenStore | None = None) -
         new_record = TokenRecord(access_token=access, refresh_token=body.get('refresh_token') or disk_record.refresh_token,
                                  scopes=scopes, issued_at=datetime.now(timezone.utc), expires_in=expires,
                                  client_secrets_path=str(p), authorization_id=record.session_id())
-        store.save_token('anon', new_record)
+        if not store.save_token_if_unchanged('anon', disk_record, new_record):
+            raise RuntimeError(
+                'AUTH_EXPIRED: Authorization changed during refresh. '
+                'Restart the server.'
+            )
         return new_record
     except (OSError, ValueError, TypeError, KeyError, httpx.HTTPError):
         raise RuntimeError('AUTH_EXPIRED: Automatic refresh failed. Re-authorise the account.') from None

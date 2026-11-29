@@ -28,9 +28,20 @@ def get_required_scopes_for_tool(tool_name: str) -> list[str]:
 
 
 def has_sufficient_scopes(granted_scopes: Sequence[str], required_scopes: Sequence[str]) -> bool:
-    """Check if granted scopes satisfy required scopes."""
+    """Check whether granted OAuth scopes satisfy required scopes.
+
+    The YouTube force-ssl scope also satisfies readonly requirements.
+    A readonly scope does not satisfy write requirements.
+    """
     granted_set = set(granted_scopes)
-    for req in required_scopes:
-        if req not in granted_set:
-            return False
+
+    for required in required_scopes:
+        if required in granted_set:
+            continue
+
+        if required == READ_SCOPE and WRITE_SCOPE in granted_set:
+            continue
+
+        return False
+
     return True
