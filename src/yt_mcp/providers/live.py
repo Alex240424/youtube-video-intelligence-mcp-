@@ -442,11 +442,15 @@ class YouTubeProvider:
         vids = []
         raw_items = []
         for it in rows:
-            vid = it.get("contentDetails", {}).get("videoId")
-            dt = parse_timestamp(it.get("snippet", {}).get("publishedAt"))
+            snip = it.get("snippet", {})
+            vid = it.get("contentDetails", {}).get("videoId") or snip.get("resourceId", {}).get("videoId")
+            dt = parse_timestamp(snip.get("publishedAt"))
+            if not vid:
+                # No original identity is available; report incomplete coverage.
+                truncated = True
+                continue
             raw_items.append((vid, dt))
-            if vid:
-                vids.append(vid)
+            vids.append(vid)
 
         # Batch fetch video metadata
         vid_map = {}
@@ -457,7 +461,7 @@ class YouTubeProvider:
 
         for vid, dt in raw_items:
             v = vid_map.get(vid)
-            items.append(UserItem(kind=kind, video=v, channel=None, added_at=dt, source_playlist_id=playlist_id))
+            items.append(UserItem(kind=kind, video_id=vid, video=v, channel=None, added_at=dt, source_playlist_id=playlist_id))
 
         return ProviderResult(value=items, calls=calls, page_count=page_count, truncated=truncated)
 
