@@ -1,4 +1,4 @@
-﻿
+
 # Project Activity Log
 
 This file records important activities, progress, decisions, and updates made throughout the YouTube Video Intelligence MCP Server project.
