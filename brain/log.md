@@ -455,29 +455,25 @@ References: Issue #33, PR #34, ADR-004, ADR-005, ADR-007 and ADR-014.
 - Pull request: #36
 - Branch: feature/playlist-safety
 - Implementation commit: 4548780
-- Status: Implementation complete; awaiting Yashwanth review.
+- Status: Updated for Yashwanth review; all regression tests passing.
 
 ### Implementation changes
 
-#### Core planner (core/planner.py)
-- Implemented constrained candidate selection enforcing total duration tolerance, per-video min/max runtime bounds, candidate caps, topic/relevance filtering, and unknown-language policy.
+#### Proposal immutability & store locking (models/proposal.py, services/proposal_store.py, services/persistent_proposals.py)
+- Added deep freezing/thawing of nested proposal dicts and lists, model_copy/__deepcopy__ support, and thawed model_dump/model_dump_json serialization for SQLite persistence.
+- Enforced ordered video-ID canonical hash verification, strict non-empty confirmation token checks, write claim/release serialization, and legal status transition checks including proposed -> confirmed.
+- Preserved persistent SQLite receipts, partial-failure states, and restart recovery in PersistentProposalStore.
 
-#### Approval & proposal persistence (approval.py, services/proposal_store.py, services/persistent_proposals.py)
-- Implemented local terminal/desktop approval prompts and proposal preview formatting.
-- Implemented in-memory and SQLite-backed proposal storage with user-namespace isolation, expiry enforcement, ordered canonical content hashing, and write-outcome receipt tracking.
+#### Approval & services (approval.py, core/planner.py, services/planner.py, services/playlist_analysis.py)
+- Enforced mandatory local_approval() before writes, ordered claim_write() ahead of initial progress persistence, added strict input validation across planner and playlist analysis services, and reconciled behavior with skills/video-to-playlist/SKILL.md.
 
-#### Playlist planning & analysis services (services/planner.py, services/playlist_analysis.py)
-- Implemented constrained playlist planning (plan_playlist_service) defaulting privacy to private with constraint reports and quota estimates.
-- Implemented gated playlist creation (create_playlist_service) enforcing OAuth write scope, expiry, user namespace, exact confirmation_token, idempotent completed receipts, and structured partial-failure recovery records.
-- Implemented playlist analysis (analyze_playlist_service) across proposals and playlists.
-
-### Skill reconciliation & validation
-- Verified skills/video-to-playlist/SKILL.md UTF-8 encoding and alignment with PR #10 and Task 3d ADR safety/confirmation/recovery requirements.
-- Verified compilation, module imports, 9/9 offline functional/safety checks with RecordedProvider (PL_rec_0001), scripts/validate_skills.py, and scripts/validate_brain.py without live API or write calls.
+### Verification & testing
+- Added offline regression suite in tests/test_task3d_playlist_safety.py covering ordered hash integrity, exact confirmation and expiry, user_ns ownership, concurrent write protection, partial-write recovery, idempotency, and PersistentProposalStore restart behavior using RecordedProvider and FakeProvider.
+- Verified skills/video-to-playlist/SKILL.md against main (no unintended replacement), scripts/validate_skills.py, and scripts/validate_brain.py.
 
 ### Open items and limitations
 - Task 3e: Wire planner and analysis services into the MCP dispatcher and persistent quota hooks.
-- Task 3f: Add automated unit/regression tests for Task 3d workflows into tests/.
+- Task 3f: Expand automated test coverage across remaining workflows in tests/.
 
 References: Issue #35, PR #36, ADR-001, ADR-006, ADR-008, ADR-009, ADR-011, and ADR-015.
 

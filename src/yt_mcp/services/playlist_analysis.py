@@ -5,10 +5,9 @@ from __future__ import annotations
 from collections import Counter
 import statistics
 from typing import Any, Optional
-from yt_mcp.config import get_config
+from yt_mcp.models.proposal import thaw, write_receipt
+from yt_mcp.providers.base import CallRecord, Provider
 from yt_mcp.services.proposal_store import ProposalStore
-from yt_mcp.models.proposal import write_receipt
-from yt_mcp.providers.base import Provider, CallRecord
 
 
 def analyze_playlist_service(
@@ -19,11 +18,17 @@ def analyze_playlist_service(
     user_ns: str = "anon",
 ) -> tuple[dict[str, Any], list[CallRecord]]:
     """Analyze a playlist or proposal structure (SPEC-L5-07)."""
-    cfg = get_config()
+    if not isinstance(user_ns, str) or not user_ns.strip():
+        raise ValueError("INVALID_INPUT: user_ns must be a non-empty string.")
+    if proposal_id is not None and (not isinstance(proposal_id, str) or not proposal_id.strip()):
+        raise ValueError("INVALID_INPUT: proposal_id must be a non-empty string when provided.")
+    if playlist_id is not None and (not isinstance(playlist_id, str) or not playlist_id.strip()):
+        raise ValueError("INVALID_INPUT: playlist_id must be a non-empty string when provided.")
+
     all_calls: list[CallRecord] = []
     items: list[dict[str, Any]] = []
     truncated = False
-    receipt = {}
+    receipt: dict[str, Any] = {}
 
     if proposal_id:
         p = proposal_store.get(proposal_id, user_ns)
@@ -31,7 +36,9 @@ def analyze_playlist_service(
             raise ValueError(f"PROPOSAL_INVALID: Proposal '{proposal_id}' was not found.")
         if p.status in ("created", "partially_created"):
             receipt = {"write_receipt": write_receipt(p)}
-        items = [v for v in p.videos if p.status not in ("created", "partially_created") or v["id"] in p.created_items]
+        videos = thaw(p.videos)
+        created_set = set(thaw(p.created_items))
+        items = [v for v in videos if p.status not in ("created", "partially_created") or v["id"] in created_set]
     elif playlist_id:
         pl_items_res = provider.list_playlist_items(playlist_id, max_items=100)
         all_calls.extend(pl_items_res.calls)
@@ -72,7 +79,6 @@ def analyze_playlist_service(
     durations = [it["duration_seconds"] for it in items if it.get("duration_seconds")]
     unknown_dur_count = len(items) - len(durations)
 
-    # Channels
     ch_counts: Counter[str] = Counter()
     for it in items:
         ch = it.get("channel_title") or it.get("channel_id", "Unknown")
@@ -88,10 +94,8 @@ def analyze_playlist_service(
             "share": round(cnt / tot_videos, 3),
         })
 
-    # Languages
     langs = sorted(list(set(it.get("language") for it in items if it.get("language"))))
 
-    # Duration stats
     if durations:
         durations.sort()
         mean_d = round(statistics.mean(durations), 1)
