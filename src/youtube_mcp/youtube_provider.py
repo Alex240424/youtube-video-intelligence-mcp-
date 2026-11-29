@@ -18,6 +18,7 @@ from youtube_mcp.models import (
     Video,
 )
 from youtube_mcp.provider_interface import VideoDataProvider
+from youtube_mcp.quota_guard import QuotaGuard
 
 BASE_URL = "https://www.googleapis.com/youtube/v3"
 
@@ -29,9 +30,42 @@ class YouTubeProvider(VideoDataProvider):
         self,
         token_manager: Optional[TokenManager] = None,
         api_key: Optional[str] = None,
+        quota_guard: Optional[QuotaGuard] = None,
     ):
         self.token_manager = token_manager
         self.api_key = api_key
+        self.quota_guard = quota_guard
+
+    def set_quota_guard(self, quota_guard: QuotaGuard) -> None:
+        """Attach the registry's shared quota guard."""
+        self.quota_guard = quota_guard
+
+    def _quota_method(self, endpoint: str, method: str) -> str:
+        """Map an HTTP endpoint and method to its YouTube quota cost."""
+        if method == "POST":
+            mapping = {
+                "playlists": "playlists_insert",
+                "playlistItems": "playlist_items_insert",
+            }
+            if endpoint not in mapping:
+                raise ValueError(
+                    f"No quota mapping for write endpoint: {endpoint}"
+                )
+            return mapping[endpoint]
+
+        mapping = {
+            "videos": "videos_list",
+            "channels": "channels_list",
+            "search": "search_list",
+            "playlists": "playlists_list",
+            "playlistItems": "playlist_items_list",
+            "subscriptions": "subscriptions_list",
+        }
+        if endpoint not in mapping:
+            raise ValueError(
+                f"No quota mapping for read endpoint: {endpoint}"
+            )
+        return mapping[endpoint]
 
     def _execute_request(
         self,
@@ -66,6 +100,12 @@ class YouTubeProvider(VideoDataProvider):
             headers["Content-Type"] = "application/json"
 
         req = Request(url, data=data, headers=headers, method=method)
+
+        # Charge before sending the request. Failed HTTP responses can still
+        # consume YouTube quota, so charging after success would undercount.
+        if self.quota_guard is not None:
+            quota_method = self._quota_method(endpoint, method)
+            self.quota_guard.charge_attempt(quota_method)
 
         try:
             with urlopen(req, timeout=15) as resp:

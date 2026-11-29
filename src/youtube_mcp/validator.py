@@ -12,6 +12,17 @@ VIDEO_ID_REGEX = re.compile(r"^[a-zA-Z0-9_-]{11}$")
 CHANNEL_ID_REGEX = re.compile(r"^UC[a-zA-Z0-9_-]{22}$")
 HANDLE_REGEX = re.compile(r"^@?[a-zA-Z0-9_.-]{3,30}$")
 
+YOUTUBE_HOSTS = {
+    "youtube.com",
+    "www.youtube.com",
+    "m.youtube.com",
+    "music.youtube.com",
+}
+YOUTUBE_SHORT_HOSTS = {
+    "youtu.be",
+    "www.youtu.be",
+}
+
 
 def parse_video_ref(val: Any) -> str:
     """Validate and normalise video URL, short URL, or 11-char ID into an 11-char ID (FR-1.1)."""
@@ -41,8 +52,9 @@ def parse_video_ref(val: Any) -> str:
         parsed = None
 
     if parsed and parsed.netloc:
-        netloc = parsed.netloc.lower()
-        if "youtube.com" in netloc:
+        hostname = (parsed.hostname or "").lower()
+
+        if hostname in YOUTUBE_HOSTS:
             # Check query string (?v=...)
             qs = parse_qs(parsed.query)
             if "v" in qs and qs["v"]:
@@ -56,7 +68,7 @@ def parse_video_ref(val: Any) -> str:
                 if VIDEO_ID_REGEX.match(parts[1]):
                     return parts[1]
 
-        elif "youtu.be" in netloc:
+        elif hostname in YOUTUBE_SHORT_HOSTS:
             # Format: youtu.be/<video_id>
             parts = [p for p in parsed.path.split("/") if p]
             if parts and VIDEO_ID_REGEX.match(parts[0]):
@@ -102,7 +114,11 @@ def parse_channel_ref(val: Any) -> Tuple[str, str]:
     except Exception:
         parsed = None
 
-    if parsed and parsed.netloc and "youtube.com" in parsed.netloc.lower():
+    if (
+        parsed
+        and parsed.netloc
+        and (parsed.hostname or "").lower() in YOUTUBE_HOSTS
+    ):
         parts = [p for p in parsed.path.split("/") if p]
         if parts:
             if parts[0] == "channel" and len(parts) >= 2:

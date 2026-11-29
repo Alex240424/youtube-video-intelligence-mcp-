@@ -279,30 +279,100 @@ class MCPServer:
             },
         }
 
+
     def run_stdio(self) -> None:
-        """Run server over standard input and standard output. All logs go to stderr (SPEC-L6-11)."""
-        sys.stderr.write(f"[{SERVER_NAME}] Starting MCP Server v{SERVER_VERSION} (Protocol {PROTOCOL_VERSION}) on stdio...\n")
+        """Run server over standard input and standard output."""
+        sys.stderr.write(
+            f"[{SERVER_NAME}] Starting MCP Server "
+            f"v{SERVER_VERSION} (Protocol {PROTOCOL_VERSION}) on stdio...\n"
+        )
         sys.stderr.flush()
 
         for line in sys.stdin:
             line_str = line.strip()
+
             if not line_str:
                 continue
 
             try:
                 request = json.loads(line_str)
-                response = self.handle_jsonrpc(request)
-                if response is None:
-                    continue
-                sys.stdout.write(json.dumps(response) + "\n")
-                sys.stdout.flush()
-            except Exception as e:
-                err_resp = {
+            except json.JSONDecodeError:
+                error_response = {
                     "jsonrpc": "2.0",
                     "id": None,
-                    "error": {"code": -32700, "message": "Malformed request or internal processing error."},
+                    "error": {"code": -32700, "message": "Parse error"},
                 }
-                sys.stdout.write(json.dumps(err_resp) + "\n")
+                sys.stdout.write(json.dumps(error_response) + "\n")
+                sys.stdout.flush()
+                continue
+
+            # Reject invalid JSON-RPC envelopes before dispatch.
+            valid_id = (
+                isinstance(request, dict)
+                and "id" in request
+                and (
+                    request["id"] is None
+                    or (
+                        isinstance(request["id"], (str, int, float))
+                        and not isinstance(request["id"], bool)
+                    )
+                )
+            )
+
+            valid_request = (
+                isinstance(request, dict)
+                and request.get("jsonrpc") == "2.0"
+                and isinstance(request.get("method"), str)
+                and bool(request["method"])
+                and (
+                    "params" not in request
+                    or isinstance(request["params"], dict)
+                )
+                and (
+                    "id" not in request
+                    or valid_id
+                )
+            )
+
+            if not valid_request:
+                error_response = {
+                    "jsonrpc": "2.0",
+                    "id": request.get("id") if valid_id else None,
+                    "error": {
+                        "code": -32600,
+                        "message": "Invalid Request",
+                    },
+                }
+                sys.stdout.write(json.dumps(error_response) + "\n")
+                sys.stdout.flush()
+                continue
+
+            request_id = request.get("id")
+            has_id = "id" in request
+
+            try:
+                response = self.handle_jsonrpc(request)
+
+                if response is None:
+                    continue
+
+                sys.stdout.write(json.dumps(response) + "\n")
+                sys.stdout.flush()
+
+            except Exception:
+                # Notifications must not receive responses.
+                if not has_id:
+                    continue
+
+                error_response = {
+                    "jsonrpc": "2.0",
+                    "id": request_id,
+                    "error": {
+                        "code": -32603,
+                        "message": "Internal error",
+                    },
+                }
+                sys.stdout.write(json.dumps(error_response) + "\n")
                 sys.stdout.flush()
 
 

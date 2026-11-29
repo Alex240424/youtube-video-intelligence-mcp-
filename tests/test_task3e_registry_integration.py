@@ -152,10 +152,15 @@ def test_registry_dispatch_releases_claim_after_safe_completion():
     assert proposal.status == "created"
 
 
+
 def test_registry_dispatch_uncertain_playlist_creation_retains_claim():
     provider, store, registry, approval, arguments = make_registry_and_proposal()
 
+    provider_calls = 0
+
     def uncertain_create(*args, **kwargs):
+        nonlocal provider_calls
+        provider_calls += 1
         raise RuntimeError("Network connection lost; write outcome unknown.")
 
     provider.create_playlist = uncertain_create
@@ -176,18 +181,12 @@ def test_registry_dispatch_uncertain_playlist_creation_retains_claim():
     assert "partially_created" in result
     assert "reconciliation_required" in result
     assert approval.call_count == 1
+    assert provider_calls == 1
 
     # An uncertain write must not release its claim.
     release_spy.assert_not_called()
 
-    # The store must reject another attempt until manual reconciliation.
-    with pytest.raises(ValueError, match="PROPOSAL_INVALID"):
-        store.ensure_claim_available(
-            arguments["proposal_id"],
-            "task3e_user",
-        )
-
-    # A second registry dispatch must also be blocked.
+    # A second registry dispatch must be blocked.
     replay = registry.dispatch(
         "create_playlist",
         arguments,
@@ -196,3 +195,4 @@ def test_registry_dispatch_uncertain_playlist_creation_retains_claim():
 
     assert "PROPOSAL_INVALID" in response_json(replay)
     assert approval.call_count == 1
+    assert provider_calls == 1

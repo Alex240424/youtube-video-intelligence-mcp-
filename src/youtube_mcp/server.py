@@ -1,4 +1,5 @@
-"""MCP Server core implementing JSON-RPC 2.0 protocol over stdio and HTTP (Task T-25, IF-2..6)."""
+
+"""MCP Server core implementing JSON-RPC 2.0 protocol over stdio."""
 
 from __future__ import annotations
 
@@ -14,20 +15,21 @@ from youtube_mcp.quota_guard import QuotaGuard
 from youtube_mcp.recorded_provider import RecordedProvider
 from youtube_mcp.tools import ToolRegistry
 
+
 SERVER_NAME = "youtube-video-intelligence-mcp"
 SERVER_VERSION = "1.0.0"
 PROTOCOL_VERSION = "2024-11-05"
 
 
 class MCPServer:
-    """Model Context Protocol (MCP) server managing JSON-RPC 2.0 lifecycle and transports."""
+    """Model Context Protocol server managing JSON-RPC lifecycle and stdio."""
 
     def __init__(
         self,
         tool_registry: Optional[ToolRegistry] = None,
         provider: Optional[VideoDataProvider] = None,
     ):
-        if tool_registry:
+        if tool_registry is not None:
             self.registry = tool_registry
         else:
             p = provider or RecordedProvider()
@@ -36,11 +38,49 @@ class MCPServer:
             ps = ProposalStore()
             self.registry = ToolRegistry(p, q, c, ps)
 
-    def handle_jsonrpc(self, request: Dict[str, Any]) -> Dict[str, Any]:
-        """Dispatch incoming JSON-RPC 2.0 request and return structured response."""
-        req_id = request.get("id")
+    def handle_jsonrpc(
+        self,
+        request: Dict[str, Any],
+    ) -> Optional[Dict[str, Any]]:
+        """Dispatch a JSON-RPC request.
+
+        Notifications do not receive responses.
+        """
+
+        if not isinstance(request, dict):
+            return {
+                "jsonrpc": "2.0",
+                "id": None,
+                "error": {
+                    "code": -32600,
+                    "message": "Invalid Request",
+                },
+            }
+
+        # JSON-RPC notifications must never receive responses.
+        if "id" not in request:
+            return None
+
+        req_id = request["id"]
         method = request.get("method")
         params = request.get("params", {})
+
+        if not isinstance(params, dict):
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "error": {
+                    "code": -32602,
+                    "message": "Invalid params",
+                },
+            }
+
+        if method == "ping":
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "result": {},
+            }
 
         if method == "initialize":
             return {
@@ -71,9 +111,32 @@ class MCPServer:
         elif method == "tools/call":
             tool_name = params.get("name")
             arguments = params.get("arguments", {})
-            resp: ToolResponse = self.registry.dispatch(tool_name, arguments)
 
-            # Format in standard MCP tool call content shape
+            if not isinstance(tool_name, str) or not tool_name:
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "error": {
+                        "code": -32602,
+                        "message": "Invalid tool name",
+                    },
+                }
+
+            if not isinstance(arguments, dict):
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "error": {
+                        "code": -32602,
+                        "message": "Tool arguments must be an object",
+                    },
+                }
+
+            resp: ToolResponse = self.registry.dispatch(
+                tool_name,
+                arguments,
+            )
+
             return {
                 "jsonrpc": "2.0",
                 "id": req_id,
@@ -97,7 +160,10 @@ class MCPServer:
                         {
                             "uri": "resource://skills/video-to-playlist",
                             "name": "video-to-playlist",
-                            "description": "5-step workflow skill to curate, confirm, and analyze a YouTube playlist.",
+                            "description": (
+                                "5-step workflow skill to curate, "
+                                "confirm, and analyze a YouTube playlist."
+                            ),
                             "mimeType": "text/markdown",
                         }
                     ]
@@ -106,15 +172,28 @@ class MCPServer:
 
         elif method == "resources/read":
             uri = params.get("uri")
+
+            if not isinstance(uri, str):
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "error": {
+                        "code": -32602,
+                        "message": "Resource URI must be a string",
+                    },
+                }
+
             if uri == "resource://skills/video-to-playlist":
                 skill_content = (
                     "# video-to-playlist skill\n"
                     "1. Summarise the video using get_video_details.\n"
                     "2. Find similar videos using find_similar_videos.\n"
-                    "3. Propose a playlist using plan_playlist and STOP for user confirmation.\n"
+                    "3. Propose a playlist using plan_playlist and STOP "
+                    "for user confirmation.\n"
                     "4. If confirmed, call create_playlist.\n"
                     "5. Output closing analysis using analyze_playlist."
                 )
+
                 return {
                     "jsonrpc": "2.0",
                     "id": req_id,
@@ -146,7 +225,9 @@ class MCPServer:
                     "prompts": [
                         {
                             "name": "curate_playlist_from_video",
-                            "description": "Run the video-to-playlist curation workflow.",
+                            "description": (
+                                "Run the video-to-playlist curation workflow."
+                            ),
                             "arguments": [
                                 {
                                     "name": "video",
@@ -159,7 +240,45 @@ class MCPServer:
                 },
             }
 
-        # Unknown method
+        elif method == "prompts/get":
+            prompt_name = params.get("name")
+            arguments = params.get("arguments", {})
+
+            if (
+                prompt_name != "curate_playlist_from_video"
+                or not isinstance(arguments, dict)
+                or not isinstance(arguments.get("video"), str)
+                or not arguments["video"].strip()
+            ):
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "error": {
+                        "code": -32602,
+                        "message": "Invalid prompt arguments",
+                    },
+                }
+
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "result": {
+                    "messages": [
+                        {
+                            "role": "user",
+                            "content": {
+                                "type": "text",
+                                "text": (
+                                    "Run the video-to-playlist skill for "
+                                    "this seed reference: "
+                                    + json.dumps(arguments["video"])
+                                ),
+                            },
+                        }
+                    ]
+                },
+            }
+
         return {
             "jsonrpc": "2.0",
             "id": req_id,
@@ -170,27 +289,112 @@ class MCPServer:
         }
 
     def run_stdio(self) -> None:
-        """Run server over standard input and standard output."""
-        sys.stderr.write(f"[{SERVER_NAME}] Starting MCP Server on stdio...\n")
+        """Run the server over standard input and standard output."""
+
+        sys.stderr.write(
+            f"[{SERVER_NAME}] Starting MCP Server "
+            f"v{SERVER_VERSION} (Protocol {PROTOCOL_VERSION}) on stdio...\n"
+        )
         sys.stderr.flush()
 
         for line in sys.stdin:
             line_str = line.strip()
+
             if not line_str:
                 continue
 
+            # Parse JSON separately so only malformed JSON gets -32700.
             try:
                 request = json.loads(line_str)
-                response = self.handle_jsonrpc(request)
-                sys.stdout.write(json.dumps(response) + "\n")
-                sys.stdout.flush()
-            except Exception as e:
-                err_resp = {
+            except json.JSONDecodeError:
+                error_response = {
                     "jsonrpc": "2.0",
                     "id": None,
-                    "error": {"code": -32700, "message": f"Parse error: {e}"},
+                    "error": {
+                        "code": -32700,
+                        "message": "Parse error",
+                    },
                 }
-                sys.stdout.write(json.dumps(err_resp) + "\n")
+
+                sys.stdout.write(json.dumps(error_response) + "\n")
+                sys.stdout.flush()
+                continue
+
+            # Validate request ID.
+            valid_id = (
+                isinstance(request, dict)
+                and "id" in request
+                and (
+                    request["id"] is None
+                    or (
+                        isinstance(request["id"], (str, int, float))
+                        and not isinstance(request["id"], bool)
+                    )
+                )
+            )
+
+            # Validate the JSON-RPC envelope.
+            valid_request = (
+                isinstance(request, dict)
+                and request.get("jsonrpc") == "2.0"
+                and isinstance(request.get("method"), str)
+                and bool(request["method"])
+                and (
+                    "params" not in request
+                    or isinstance(request["params"], dict)
+                )
+                and (
+                    "id" not in request
+                    or valid_id
+                )
+            )
+
+            if not valid_request:
+                error_response = {
+                    "jsonrpc": "2.0",
+                    "id": (
+                        request.get("id")
+                        if valid_id
+                        else None
+                    ),
+                    "error": {
+                        "code": -32600,
+                        "message": "Invalid Request",
+                    },
+                }
+
+                sys.stdout.write(json.dumps(error_response) + "\n")
+                sys.stdout.flush()
+                continue
+
+            request_id = request.get("id")
+            has_id = "id" in request
+
+            try:
+                response = self.handle_jsonrpc(request)
+
+                # Suppress notification responses.
+                if response is None:
+                    continue
+
+                sys.stdout.write(json.dumps(response) + "\n")
+                sys.stdout.flush()
+
+            except Exception:
+                # Notifications never receive error responses either.
+                if not has_id:
+                    continue
+
+                error_response = {
+                    "jsonrpc": "2.0",
+                    "id": request_id,
+                    "error": {
+                        "code": -32603,
+                        "message": "Internal error",
+                    },
+                }
+
+                sys.stdout.write(json.dumps(error_response) + "\n")
                 sys.stdout.flush()
 
 

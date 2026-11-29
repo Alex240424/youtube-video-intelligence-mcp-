@@ -112,6 +112,7 @@ class ConstraintReport(BaseModel):
 
 class Proposal(BaseModel):
     """Two-step playlist creation proposal (DR-5)."""
+
     proposal_id: str
     created_at: float
     expires_at: float
@@ -120,7 +121,21 @@ class Proposal(BaseModel):
     total_seconds: int
     constraint_report: ConstraintReport
     content_hash: str
-    status: Literal["proposed", "confirmed", "created", "expired"] = "proposed"
+
+    status: Literal[
+        "proposed",
+        "confirmed",
+        "created",
+        "expired",
+        "partially_created",
+    ] = "proposed"
+
+    # Set once YouTube confirms playlist creation.
+    playlist_id: Optional[str] = None
+
+    # True when a playlist-creation request may have succeeded,
+    # but the provider response was uncertain.
+    playlist_creation_unknown: bool = False
 
 
 class SimilarityResult(BaseModel):

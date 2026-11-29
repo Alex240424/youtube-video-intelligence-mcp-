@@ -449,8 +449,9 @@ class ToolRegistry:
     def _handle_get_quota_status(self, args: dict[str, Any], user_ns: str) -> ToolResponse:
         st = self.quota_guard.status(user_ns)
         st["cache"] = {
-            "hits_today": getattr(self.provider, "hits_today", 0),
-            "hits_this_session": getattr(self.provider, "hits_today", 0),
+            "hits_this_session": getattr(
+                self.provider, "hits_this_session", 0
+            ),
             "scope": "current_server_process",
         }
         cfg = get_config()
