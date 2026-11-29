@@ -1,9 +1,9 @@
-
+﻿
 # Project Activity Log
 
 This file records important activities, progress, decisions, and updates made throughout the YouTube Video Intelligence MCP Server project.
 
-## 2026-11-25 — Initial Project Setup
+## 2026-11-25 â€” Initial Project Setup
 
 ### Repository Setup
 - Created the private GitHub repository: `youtube-video-intelligence-mcp`.
@@ -39,7 +39,7 @@ This file records important activities, progress, decisions, and updates made th
 
 ---
 
-## 2026-11-27 — Task 1a Documentation Review
+## 2026-11-27 â€” Task 1a Documentation Review
 
 **Activities:**
 - Created the channel-subject-discovery research note using FR-2 requirements from the original team SRS.
@@ -63,7 +63,7 @@ This file records important activities, progress, decisions, and updates made th
 - Obtain independent review from the assigned reviewer.
 
 ---
-## 2026-11-28 — Task 1b YouTube API OAuth and Quota Research
+## 2026-11-28 â€” Task 1b YouTube API OAuth and Quota Research
 
 **Activities:**
 - Reviewed the existing YouTube API OAuth and quota resource notes from the earlier merged work.
@@ -93,7 +93,7 @@ This file records important activities, progress, decisions, and updates made th
 
 ---
 
-## 2026-11-27 — Stage 1: Content Intelligence Research
+## 2026-11-27 â€” Stage 1: Content Intelligence Research
 
 **Contributor:** Repalle Dhanush
 
@@ -125,14 +125,14 @@ This file records important activities, progress, decisions, and updates made th
 
 ---
 
-## 2026-11-28 — Task 1d (Issue #17): Playlist Safety and Verification Review
+## 2026-11-28 â€” Task 1d (Issue #17): Playlist Safety and Verification Review
 - **Author:** Anish Nagubandi
 - **Branch:** `research/playlist-testing`
 - **Reviewed & Reconciled:** Reconciled `brain/resources/playlist-approval-invariant.md`, `brain/resources/playlist-duration-selection.md`, `brain/resources/prompt-injection.md`, and `brain/resources/write-outcome-recovery.md` against reference copies; reviewed `brain/resources/hash-bound-proposals.md`, `brain/resources/iso8601-durations.md`, `brain/resources/playlist-constraint-satisfaction.md`, `brain/resources/strict-preflight-validation.md`, and `brain/resources/untrusted-data-policy.md`.
 - **Ingested Note:** Added `brain/inbox/playlist-safety-and-verification-1d.md` via `brain-ingest` covering planner constraints, hash-bound proposal + local approval invariants, preflight/untrusted-data boundaries, and uncertain-write recovery.
 - **Pending Verification Items:** Keep `ADR-001` and exact-second dynamic programming implementation/tests marked pending until verified in code and tests; verify source/test backing for `UntrustedText`/sanitization/`RedactingFilter` and `PersistentProposalStore` claiming/retention behavior; treat the 30-day retention window as an engineering decision rather than an SRS requirement.
 
-## 2026-11-28 — Task 1e: Stage 1 Integration Review
+## 2026-11-28 â€” Task 1e: Stage 1 Integration Review
 
 - **Contributor:** Boyina Saketh
 - **Issue:** [#19](https://github.com/Alex240424/youtube-video-intelligence-mcp-/issues/19)
@@ -146,24 +146,24 @@ This file records important activities, progress, decisions, and updates made th
 
 ---
 
-## 2026-11-28 — Task 2a: MCP Architecture, API and Diagrams Integration
+## 2026-11-28 â€” Task 2a: MCP Architecture, API and Diagrams Integration
 
 - **Author:** Boyina Saketh | **Reviewer:** Anish Nagubandi | **PR:** #22 (Merged)
 - **Activities:** Integrated `docs/architecture.md`, `docs/api.md`, and updated architecture, dataflow, sequence, ER, and use-case diagrams under `docs/diagrams/`.
 - **Review Outcome:** Reviewed alignment across tool schemas, stdio transport flow, provider abstraction, playlist approval boundary, diagram links, and distinction between proposed design and approved decisions.
 
-## 2026-11-28 — Task 2b: OAuth, Quota, Cache and Provider Design ADRs
+## 2026-11-28 â€” Task 2b: OAuth, Quota, Cache and Provider Design ADRs
 
 - **Author:** Yaswanth Kadire | **Reviewer:** Repalle Dhanush | **PR:** #24 (Merged)
 - **Activities:** Integrated OAuth scope selection, quota cost table, cache TTL/architecture, recorded provider protocol, and canonical OAuth/quota/cache boundary ADRs (`003`, `004`, `006`, `007`, `009`, `010`, `013`, `016`).
 
-## 2026-11-28 — Task 2c: Content Intelligence Design ADRs
+## 2026-11-28 â€” Task 2c: Content Intelligence Design ADRs
 
 - **Author:** Repalle Dhanush | **Reviewer:** Anish Nagubandi | **PR:** #26 (Merged)
 - **Activities:** Integrated content-intelligence ADRs covering result count boundaries (`004`), category semantics and temporal buckets (`005`), TF-IDF multi-signal similarity (`007`), and canonical metadata relevance and bounded channel discovery (`014`).
-- **Review Outcome:** Reviewed against FR-1–FR-4 thresholds, subject discovery rules, category semantics, result boundaries, and engagement denominator definitions.
+- **Review Outcome:** Reviewed against FR-1â€“FR-4 thresholds, subject discovery rules, category semantics, result boundaries, and engagement denominator definitions.
 
-## 2026-11-28 — Task 2d (Issue #27): Data Models, Playlist ADRs and Skills Reconciliation
+## 2026-11-28 â€” Task 2d (Issue #27): Data Models, Playlist ADRs and Skills Reconciliation
 
 - **Author:** Anish Nagubandi | **Reviewer:** Repalle Dhanush | **Branch:** `docs/playlist-skills-design` (PR #28 open; review and merge pending)
 - **Activities:**
@@ -172,7 +172,7 @@ This file records important activities, progress, decisions, and updates made th
   - Recorded Stage 2 integration metadata, review outcomes, and unresolved items in `brain/projects/stage2-integration-review.md` and reconciled ADR-015, ADR-017, and ADR-018 with historical ADRs.
 - **Validation Evidence:** `validate_skills.py`, `validate_brain.py`, and `secret_scanner.py` passed locally; remote CI and reviewer approval remain pending.
 
-## 2026-11-28 — Task 3a: MCP Foundation
+## 2026-11-28 â€” Task 3a: MCP Foundation
 
 - **Contributor:** Boyina Saketh
 - **Issue:** #29
@@ -447,13 +447,72 @@ This modification was outside the official repository.
 
 References: Issue #33, PR #34, ADR-004, ADR-005, ADR-007 and ADR-014.
 
+## 2026-11-29 - Task 3d: Playlist Planning, Approval and Write Recovery
+
+- Author: Anish
+- Reviewer: Yashwanth
+- Issue: #35
+- Pull request: #36
+- Branch: feature/playlist-safety
+- Implementation commit: 4548780
+- Status: Updated for Yashwanth review; all regression tests passing.
+
+### Implementation changes
+
+#### Proposal immutability & store locking (models/proposal.py, services/proposal_store.py, services/persistent_proposals.py)
+- Added deep freezing/thawing of nested proposal dicts and lists, model_copy/__deepcopy__ support, and thawed model_dump/model_dump_json serialization for SQLite persistence.
+- Enforced ordered video-ID canonical hash verification, strict non-empty confirmation token checks, write claim/release serialization, and legal status transition checks including proposed -> confirmed.
+- Preserved persistent SQLite receipts, partial-failure states, and restart recovery in PersistentProposalStore, and added get_proposal_store()/default_proposals_db_path() (YT_MCP_PROPOSALS_DB) as the durable store initialization path.
+
+#### Approval & services (approval.py, core/planner.py, services/planner.py, services/playlist_analysis.py, .github/workflows/ci.yml)
+- Enforced mandatory local_approval() before writes, ordered claim_write() ahead of initial progress persistence, added strict input validation across planner and playlist analysis services, and reconciled behavior with skills/video-to-playlist/SKILL.md.
+- Documented the integration boundary: services accept a ProposalStore instance (and can resolve get_proposal_store() via default_store), while MCP dispatcher registration and persistent quota hooks belong to Task 3e.
+- Added the task3d-safety job to .github/workflows/ci.yml to run Task 3d regression tests and skill/brain validators in CI.
+
+### Verification & testing
+- Added offline regression suite in tests/test_task3d_playlist_safety.py covering ordered hash integrity, exact confirmation and expiry, user_ns ownership, concurrent write protection, partial-write recovery, idempotency, factory-backed restart recovery, and PersistentProposalStore restart behavior using RecordedProvider and FakeProvider.
+- Verified skills/video-to-playlist/SKILL.md against main (no unintended replacement), scripts/validate_skills.py, and scripts/validate_brain.py.
+
+### Open items and limitations
+- Task 3e: Wire planner and analysis services into the MCP dispatcher and persistent quota hooks.
+- Task 3f: Expand automated test coverage across remaining workflows in tests/.
+
+References: Issue #35, PR #36, ADR-001, ADR-006, ADR-008, ADR-009, ADR-011, and ADR-015.
+
+### Review Update — 2026-11-29
+
+**Activities:**
+- Completed the second review of PR #36 after the author's fixes.
+- Reviewed commit `0e186fd` addressing the creation-service default-store fallback.
+- Verified that planning, creation, and idempotent replay use the default persistent store when `proposal_store=None`.
+- Verified removal of the duplicate fallback assignment.
+- Pulled the latest changes and independently ran the complete local pytest suite.
+
+**Decisions:**
+- Accepted the persistent SQLite store factory approach for Task 3d.
+- Accepted the factory-backed restart recovery regression test.
+- Kept MCP dispatcher integration and persistent quota hooks as Task 3e follow-up work.
+- GitHub Actions execution of the Task 3d regression tests remains a follow-up because the workflow update was not included in the PR.
+
+**Progress:**
+- Latest reviewed commit: `0e186fd`.
+- All 7 Task 3d regression tests passed locally.
+- Working tree clean after updating to the latest PR commit.
+- PR #36 reviewed and ready for final checks and merge.
+
+**Next Steps:**
+- Verify final GitHub PR checks and unresolved review comments.
+- Approve and merge PR #36 into `main`.
+- Update the project log with the merge commit and final status.
+
+---
 ## Future Updates
 
 Add new entries above this section whenever important project activities take place.
 
 Use this format:
 
-### YYYY-MM-DD — Activity Title
+### YYYY-MM-DD â€” Activity Title
 
 **Activities:**
 -
@@ -466,3 +525,4 @@ Use this format:
 
 **Next Steps:**
 -
+
