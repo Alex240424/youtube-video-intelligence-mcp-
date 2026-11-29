@@ -1,0 +1,78 @@
+{
+  "likes": [
+    {
+      "kind": "liked",
+      "item_id": "synth_vid01",
+      "title": "Quantum Mechanics and Wavefunctions Explained",
+      "channel_id": "UC0000000000000000000001",
+      "category_id": "28",
+      "duration_seconds": 900,
+      "added_at": "2024-01-12T12:00:00Z"
+    },
+    {
+      "kind": "liked",
+      "item_id": "synth_vid02",
+      "title": "Schrodinger Equation and Potential Wells",
+      "channel_id": "UC0000000000000000000001",
+      "category_id": "28",
+      "duration_seconds": 1200,
+      "added_at": "2024-01-18T15:30:00Z"
+    },
+    {
+      "item_id": "synth_vid06",
+      "added_at": "2024-02-02T10:00:00Z"
+    },
+    {
+      "item_id": "synth_vid07",
+      "added_at": "2024-02-02T10:00:00Z"
+    },
+    {
+      "item_id": "synth_vid08",
+      "added_at": "2024-02-02T10:00:00Z"
+    },
+    {
+      "item_id": "synth_vid09",
+      "added_at": "2024-02-02T10:00:00Z"
+    },
+    {
+      "item_id": "synth_vid10",
+      "added_at": "2024-02-02T10:00:00Z"
+    },
+    {
+      "item_id": "synth_vid11",
+      "added_at": "2024-02-02T10:00:00Z"
+    },
+    {
+      "item_id": "synth_vid12",
+      "added_at": "2024-02-02T10:00:00Z"
+    }
+  ],
+  "subscriptions": [
+    {
+      "channel_id": "UC0000000000000000000001",
+      "title": "Synthetic Education",
+      "description": "Educational videos on mathematics, physics, and science.",
+      "handle": "@syntheticedu",
+      "topic_keywords": [
+        "physics",
+        "math",
+        "quantum"
+      ],
+      "country": "US",
+      "subscriber_count": 500000,
+      "video_count": 120,
+      "added_at": "2024-01-01T00:00:00Z"
+    }
+  ],
+  "playlists": [
+    {
+      "playlist_id": "PL_synth_quantum_studies",
+      "title": "Quantum Studies",
+      "description": "Curated videos on quantum mechanics.",
+      "items": [
+        "synth_vid01",
+        "synth_vid03"
+      ]
+    }
+  ]
+}
