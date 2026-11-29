@@ -306,7 +306,7 @@ def test_factory_backed_service_restart_recovery(tmp_path, monkeypatch):
 
     plan, _ = plan_playlist_service(
         provider,
-        get_proposal_store(),
+        None,
         topic="quantum",
         total_duration_seconds=1800,
         max_video_seconds=1200,
@@ -317,7 +317,7 @@ def test_factory_backed_service_restart_recovery(tmp_path, monkeypatch):
     with patch("yt_mcp.services.planner.local_approval", return_value=True):
         res1, _ = create_playlist_service(
             provider,
-            get_proposal_store(),
+            None,
             proposal_id=plan["proposal_id"],
             confirmation_token=plan["content_hash"],
             user_ns="u_restart",
@@ -328,7 +328,7 @@ def test_factory_backed_service_restart_recovery(tmp_path, monkeypatch):
     with patch("yt_mcp.services.planner.local_approval", return_value=True):
         res2, _ = create_playlist_service(
             provider,
-            get_proposal_store(),
+            None,
             proposal_id=plan["proposal_id"],
             confirmation_token=plan["content_hash"],
             user_ns="u_restart",

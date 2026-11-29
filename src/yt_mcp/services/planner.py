@@ -56,7 +56,6 @@ def plan_playlist_service(
     if language is not None and (not isinstance(language, str) or not language.strip()):
         raise ValueError("INVALID_INPUT: language must be a non-empty string when provided.")
 
-    proposal_store = proposal_store or default_store or get_proposal_store()
     cfg = get_config()
     all_calls: list[CallRecord] = []
 
@@ -227,6 +226,7 @@ def create_playlist_service(
     if not isinstance(confirmation_token, str) or not confirmation_token.strip():
         raise ValueError("PROPOSAL_INVALID: Missing or empty confirmation token.")
 
+    proposal_store = proposal_store or default_store or get_proposal_store()
     cfg = get_config()
     all_calls: list[CallRecord] = []
 
