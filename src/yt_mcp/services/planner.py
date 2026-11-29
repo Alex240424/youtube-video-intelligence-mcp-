@@ -1,9 +1,10 @@
+
 """Playlist planner and creation services conforming to SPEC-L5-06, SPEC-L6-07, and R-1."""
 
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
-from typing import Any, Optional, Sequence
+from typing import Any, Callable, Optional, Sequence
 import uuid
 from yt_mcp.approval import local_approval
 from yt_mcp.config import get_config
@@ -217,6 +218,7 @@ def create_playlist_service(
     write_scope_present: bool = False,
     now: datetime | None = None,
     default_store: ProposalStore | None = None,
+    approval: Callable[[Proposal], bool] | None = None,
 ) -> tuple[dict[str, Any], list[CallRecord]]:
     """Execute playlist creation write phase (SPEC-L5-06 Write Phase)."""
     if not isinstance(proposal_id, str) or not proposal_id.strip():
@@ -254,7 +256,8 @@ def create_playlist_service(
         raise ValueError("INSUFFICIENT_SCOPE: Missing required write scope (https://www.googleapis.com/auth/youtube.force-ssl). Run: yt-mcp auth --write")
 
     if proposal.status == "proposed":
-        if not local_approval(proposal):
+        approval_callback = approval if approval is not None else local_approval
+        if not approval_callback(proposal):
             raise ValueError("APPROVAL_DENIED: Local approval was declined, timed out, or unavailable.")
         proposal = proposal_store.update_status(proposal_id, "confirmed")
 
