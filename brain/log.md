@@ -447,6 +447,40 @@ This modification was outside the official repository.
 
 References: Issue #33, PR #34, ADR-004, ADR-005, ADR-007 and ADR-014.
 
+## 2026-11-29 - Task 3d: Playlist Planning, Approval and Write Recovery
+
+- Author: Anish
+- Reviewer: Yashwanth
+- Issue: #35
+- Pull request: #36
+- Branch: feature/playlist-safety
+- Implementation commit: 4548780
+- Status: Implementation complete; awaiting Yashwanth review.
+
+### Implementation changes
+
+#### Core planner (core/planner.py)
+- Implemented constrained candidate selection enforcing total duration tolerance, per-video min/max runtime bounds, candidate caps, topic/relevance filtering, and unknown-language policy.
+
+#### Approval & proposal persistence (approval.py, services/proposal_store.py, services/persistent_proposals.py)
+- Implemented local terminal/desktop approval prompts and proposal preview formatting.
+- Implemented in-memory and SQLite-backed proposal storage with user-namespace isolation, expiry enforcement, ordered canonical content hashing, and write-outcome receipt tracking.
+
+#### Playlist planning & analysis services (services/planner.py, services/playlist_analysis.py)
+- Implemented constrained playlist planning (plan_playlist_service) defaulting privacy to private with constraint reports and quota estimates.
+- Implemented gated playlist creation (create_playlist_service) enforcing OAuth write scope, expiry, user namespace, exact confirmation_token, idempotent completed receipts, and structured partial-failure recovery records.
+- Implemented playlist analysis (analyze_playlist_service) across proposals and playlists.
+
+### Skill reconciliation & validation
+- Verified skills/video-to-playlist/SKILL.md UTF-8 encoding and alignment with PR #10 and Task 3d ADR safety/confirmation/recovery requirements.
+- Verified compilation, module imports, 9/9 offline functional/safety checks with RecordedProvider (PL_rec_0001), scripts/validate_skills.py, and scripts/validate_brain.py without live API or write calls.
+
+### Open items and limitations
+- Task 3e: Wire planner and analysis services into the MCP dispatcher and persistent quota hooks.
+- Task 3f: Add automated unit/regression tests for Task 3d workflows into tests/.
+
+References: Issue #35, PR #36, ADR-001, ADR-006, ADR-008, ADR-009, ADR-011, and ADR-015.
+
 ## Future Updates
 
 Add new entries above this section whenever important project activities take place.
