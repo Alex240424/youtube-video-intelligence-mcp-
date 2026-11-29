@@ -1,0 +1,72 @@
+[
+  {
+    "video_id": "synth_vid01",
+    "title": "Quantum Mechanics and Wavefunctions Explained",
+    "description": "Comprehensive educational lecture introducing wave mechanics and quantum state vectors.",
+    "tags": ["quantum", "physics", "education", "science"],
+    "category_id": "28",
+    "category_name": "Science & Technology",
+    "channel_id": "UC0000000000000000000001",
+    "channel_title": "Synthetic Education",
+    "published_at": "2024-01-10T10:00:00Z",
+    "duration_seconds": 900,
+    "language": "en",
+    "privacy_status": "public"
+  },
+  {
+    "video_id": "synth_vid02",
+    "title": "Schrodinger Equation and Potential Wells",
+    "description": "Detailed mathematical analysis of the one-dimensional infinite potential well.",
+    "tags": ["quantum", "physics", "schrodinger", "math"],
+    "category_id": "28",
+    "category_name": "Science & Technology",
+    "channel_id": "UC0000000000000000000001",
+    "channel_title": "Synthetic Education",
+    "published_at": "2024-01-15T14:30:00Z",
+    "duration_seconds": 1200,
+    "language": "en",
+    "privacy_status": "public"
+  },
+  {
+    "video_id": "synth_vid03",
+    "title": "Linear Algebra for Quantum Computing",
+    "description": "Inner products, unitary matrices, and tensor products for quantum computing algorithms.",
+    "tags": ["quantum", "linear algebra", "matrices", "computing"],
+    "category_id": "28",
+    "category_name": "Science & Technology",
+    "channel_id": "UC0000000000000000000002",
+    "channel_title": "Quantum Lab",
+    "published_at": "2024-01-20T09:15:00Z",
+    "duration_seconds": 1050,
+    "language": "en",
+    "privacy_status": "public"
+  },
+  {
+    "video_id": "synth_vid04",
+    "title": "Quantum Teleportation and Entanglement",
+    "description": "Understanding Bell states, EPR paradox, and quantum teleportation protocols.",
+    "tags": ["quantum", "entanglement", "physics"],
+    "category_id": "28",
+    "category_name": "Science & Technology",
+    "channel_id": "UC0000000000000000000002",
+    "channel_title": "Quantum Lab",
+    "published_at": "2024-01-25T16:00:00Z",
+    "duration_seconds": 850,
+    "language": "en",
+    "privacy_status": "public"
+  },
+  {
+    "video_id": "synth_vid05",
+    "title": "Baking Sourdough Bread at Home",
+    "description": "Flour, water, salt, and wild yeast. A complete step-by-step baking tutorial.",
+    "tags": ["baking", "bread", "sourdough", "food"],
+    "category_id": "26",
+    "category_name": "Howto & Style",
+    "channel_id": "UC0000000000000000000003",
+    "channel_title": "The Daily Baker",
+    "published_at": "2024-02-01T11:00:00Z",
+    "duration_seconds": 1500,
+    "language": "en",
+    "privacy_status": "public"
+  }
+]

@@ -1,0 +1,169 @@
+"""Token storage, redaction filter, and auth manager conforming to SPEC-L3-02, SPEC-L3-03, SPEC-L3-04."""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone, timedelta
+import json
+import logging
+import os
+from pathlib import Path
+import re
+import tempfile
+from typing import Any, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, Field
+from yt_mcp.auth.scope_manager import READ_SCOPE, WRITE_SCOPE
+
+TOKEN_PATTERN = re.compile(r"(ya29\.[a-zA-Z0-9_\-]+|1//[a-zA-Z0-9_\-]+|AIza[a-zA-Z0-9_\-]+)")
+
+
+class RedactingFilter(logging.Filter):
+    """Logging filter that redacts access tokens, refresh tokens, and API keys (SPEC-L3-04)."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        if isinstance(record.msg, str):
+            record.msg = TOKEN_PATTERN.sub("[REDACTED_SECRET]", record.msg)
+        if record.args:
+            if isinstance(record.args, dict):
+                record.args = {
+                    k: (TOKEN_PATTERN.sub("[REDACTED_SECRET]", v) if isinstance(v, str) else v)
+                    for k, v in record.args.items()
+                }
+            elif isinstance(record.args, tuple):
+                record.args = tuple(
+                    TOKEN_PATTERN.sub("[REDACTED_SECRET]", a) if isinstance(a, str) else a
+                    for a in record.args
+                )
+        return True
+
+
+class TokenRecord(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    access_token: str = Field(repr=False)
+    refresh_token: Optional[str] = Field(default=None, repr=False)
+    scopes: List[str] = Field(default_factory=list)
+    issued_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    expires_in: int = 3600
+    client_secrets_path: Optional[str] = Field(default=None, repr=False)
+    authorization_id: Optional[str] = Field(default=None, repr=False)
+
+    def session_id(self) -> str:
+        # Legacy records receive a stable local namespace without exposing token material.
+        import hashlib
+        return self.authorization_id or hashlib.sha256((self.refresh_token or self.access_token).encode()).hexdigest()
+
+    def is_expired(self, now: datetime | None = None) -> bool:
+        if now is None:
+            now = datetime.now(timezone.utc)
+        age = (now - self.issued_at).total_seconds()
+        return age >= self.expires_in
+
+    def public_timing(self, now: datetime | None = None) -> dict[str, Any]:
+        """Diagnostic timestamps only; never include credential identifiers."""
+        now = now or datetime.now(timezone.utc)
+        expires = self.issued_at + timedelta(seconds=self.expires_in)
+        return {"issued_at": self.issued_at.isoformat(), "expires_at": expires.isoformat(),
+                "remaining_seconds": max(0, int((expires-now).total_seconds())),
+                "refresh_token_available": bool(self.refresh_token),
+                "locally_expired": self.is_expired(now)}
+
+    def age_days(self, now: datetime | None = None) -> float:
+        if now is None:
+            now = datetime.now(timezone.utc)
+        return (now - self.issued_at).total_seconds() / 86400.0
+
+
+class TokenStore:
+    """Secure per-user token storage outside repository tree (SPEC-L3-02)."""
+
+    def __init__(self, storage_path: Path | str | None = None):
+        if storage_path is None:
+            # Use home or appdata directory
+            base_dir = Path.home() / ".config" / "yt_mcp"
+            try:
+                base_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
+                if os.name == "posix":
+                    os.chmod(base_dir, 0o700)
+            except OSError:
+                raise RuntimeError("Cannot create secure token directory")
+            storage_path = base_dir / "tokens.json"
+            if os.name == "posix" and storage_path.exists():
+                os.chmod(storage_path, 0o600)
+
+        self.storage_path = Path(storage_path)
+        self._tokens: dict[str, TokenRecord] = {}
+        self._load()
+
+    def _load(self) -> None:
+        if self.storage_path.is_file():
+            try:
+                with open(self.storage_path, "r", encoding="utf-8") as f:
+                    raw = json.load(f)
+                    for ns, t in raw.items():
+                        pub = datetime.fromisoformat(t["issued_at"])
+                        self._tokens[ns] = TokenRecord(
+                            access_token=t["access_token"],
+                            refresh_token=t.get("refresh_token"),
+                            scopes=t.get("scopes", []),
+                            issued_at=pub,
+                            expires_in=t.get("expires_in", 3600),
+                            client_secrets_path=t.get("client_secrets_path"),
+                            authorization_id=t.get("authorization_id"),
+                        )
+            except Exception:
+                pass
+
+    def _save(self) -> None:
+        data = {}
+        for ns, t in self._tokens.items():
+            data[ns] = {
+                "access_token": t.access_token,
+                "refresh_token": t.refresh_token,
+                "scopes": t.scopes,
+                "issued_at": t.issued_at.isoformat(),
+                "expires_in": t.expires_in,
+                "client_secrets_path": t.client_secrets_path,
+                "authorization_id": t.authorization_id,
+            }
+        try:
+            self.storage_path.parent.mkdir(parents=True, exist_ok=True)
+            fd, temp_name = tempfile.mkstemp(prefix=".tokens-", dir=self.storage_path.parent)
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as f:
+                    json.dump(data, f, indent=2)
+                    f.flush()
+                    os.fsync(f.fileno())
+                os.replace(temp_name, self.storage_path)
+                if os.name == "posix":
+                    os.chmod(self.storage_path, 0o600)
+            finally:
+                if os.path.exists(temp_name):
+                    os.unlink(temp_name)
+        except OSError:
+            raise RuntimeError("Could not save token securely")
+
+    def get_token(self, user_ns: str) -> Optional[TokenRecord]:
+        return self._tokens.get(user_ns)
+
+    def save_token(self, user_ns: str, token: TokenRecord) -> None:
+        previous = self._tokens.get(user_ns)
+        self._tokens[user_ns] = token
+        try:
+            self._save()
+        except Exception:
+            if previous is None:
+                self._tokens.pop(user_ns, None)
+            else:
+                self._tokens[user_ns] = previous
+            raise
+
+    def revoke_token(self, user_ns: str) -> None:
+        if user_ns not in self._tokens:
+            return
+
+        previous = self._tokens.pop(user_ns)
+        try:
+            self._save()
+        except Exception:
+            self._tokens[user_ns] = previous
+            raise
