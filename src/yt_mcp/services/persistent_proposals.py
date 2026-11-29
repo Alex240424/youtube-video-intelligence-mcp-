@@ -160,3 +160,19 @@ class PersistentProposalStore(ProposalStore):
             )
             db.execute("UPDATE proposals SET payload=? WHERE id=?", (updated.model_dump_json(), proposal_id))
             return updated.model_copy(deep=True)
+
+
+DEFAULT_PROPOSALS_DB_ENV = "YT_MCP_PROPOSALS_DB"
+
+
+def default_proposals_db_path() -> Path:
+    env_path = os.environ.get(DEFAULT_PROPOSALS_DB_ENV, "").strip()
+    if env_path:
+        return Path(env_path).expanduser()
+    return Path.home() / ".yt_mcp" / "proposals.sqlite3"
+
+
+def get_proposal_store(db_path: str | Path | None = None) -> PersistentProposalStore:
+    """Return a durable SQLite proposal store for application execution and restart recovery."""
+    target = Path(db_path).expanduser() if db_path is not None else default_proposals_db_path()
+    return PersistentProposalStore(target)

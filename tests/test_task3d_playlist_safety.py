@@ -10,7 +10,7 @@ import pytest
 from yt_mcp.models.proposal import compute_proposal_hash, thaw
 from yt_mcp.providers.fake import FakeProvider
 from yt_mcp.providers.recorded import RecordedProvider
-from yt_mcp.services.persistent_proposals import PersistentProposalStore
+from yt_mcp.services.persistent_proposals import PersistentProposalStore, get_proposal_store
 from yt_mcp.services.planner import create_playlist_service, plan_playlist_service
 from yt_mcp.services.playlist_analysis import analyze_playlist_service
 from yt_mcp.services.proposal_store import ProposalStore
@@ -297,3 +297,43 @@ def test_planner_and_analysis_input_validation():
         plan_playlist_service(provider=provider, proposal_store=store, topic="python", total_duration_seconds=0, max_video_seconds=300)
     with pytest.raises(ValueError, match="INVALID_INPUT"):
         analyze_playlist_service(provider=provider, proposal_store=store)
+
+
+def test_factory_backed_service_restart_recovery(tmp_path, monkeypatch):
+    db_file = tmp_path / "app_proposals.sqlite3"
+    monkeypatch.setenv("YT_MCP_PROPOSALS_DB", str(db_file))
+    provider = RecordedProvider(RICH_FIXTURE_DIR)
+
+    plan, _ = plan_playlist_service(
+        provider,
+        get_proposal_store(),
+        topic="quantum",
+        total_duration_seconds=1800,
+        max_video_seconds=1200,
+        language="en",
+        user_ns="u_restart",
+    )
+
+    with patch("yt_mcp.services.planner.local_approval", return_value=True):
+        res1, _ = create_playlist_service(
+            provider,
+            get_proposal_store(),
+            proposal_id=plan["proposal_id"],
+            confirmation_token=plan["content_hash"],
+            user_ns="u_restart",
+            write_scope_present=True,
+        )
+    assert res1["status"] == "created"
+
+    with patch("yt_mcp.services.planner.local_approval", return_value=True):
+        res2, _ = create_playlist_service(
+            provider,
+            get_proposal_store(),
+            proposal_id=plan["proposal_id"],
+            confirmation_token=plan["content_hash"],
+            user_ns="u_restart",
+            write_scope_present=True,
+        )
+    assert res2["status"] == "created"
+    assert res2.get("idempotent") is True
+    assert res2["playlist_id"] == res1["playlist_id"]

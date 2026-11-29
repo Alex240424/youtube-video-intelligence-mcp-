@@ -13,6 +13,7 @@ from yt_mcp.core.text import build_video_document, learning_roadmap, title_topic
 from yt_mcp.models.proposal import Proposal, compute_proposal_hash, thaw
 from yt_mcp.models.video import Video
 from yt_mcp.providers.base import CallRecord, Provider
+from yt_mcp.services.persistent_proposals import get_proposal_store
 from yt_mcp.services.proposal_store import ProposalStore
 
 
@@ -33,10 +34,15 @@ def plan_playlist_service(
     candidate_video_ids: Sequence[str] | None = None,
     user_ns: str = "anon",
     min_video_seconds: int | None = None,
+    default_store: ProposalStore | None = None,
 ) -> tuple[dict[str, Any], list[CallRecord]]:
-    """Plan a constraint-respecting playlist proposal (SPEC-L5-06 Plan Phase)."""
+    """Plan a constraint-respecting playlist proposal (SPEC-L5-06 Plan Phase).
+
+    Uses PersistentProposalStore via get_proposal_store() when proposal_store is None.
+    """
     if not isinstance(topic, str) or not topic.strip():
         raise ValueError("INVALID_INPUT: topic must be a non-empty string.")
+    proposal_store = proposal_store or default_store or get_proposal_store()
     if not isinstance(user_ns, str) or not user_ns.strip():
         raise ValueError("INVALID_INPUT: user_ns must be a non-empty string.")
     if not _is_strict_int(total_duration_seconds) or total_duration_seconds <= 0:
@@ -50,6 +56,7 @@ def plan_playlist_service(
     if language is not None and (not isinstance(language, str) or not language.strip()):
         raise ValueError("INVALID_INPUT: language must be a non-empty string when provided.")
 
+    proposal_store = proposal_store or default_store or get_proposal_store()
     cfg = get_config()
     all_calls: list[CallRecord] = []
 
@@ -210,6 +217,7 @@ def create_playlist_service(
     user_ns: str = "anon",
     write_scope_present: bool = False,
     now: datetime | None = None,
+    default_store: ProposalStore | None = None,
 ) -> tuple[dict[str, Any], list[CallRecord]]:
     """Execute playlist creation write phase (SPEC-L5-06 Write Phase)."""
     if not isinstance(proposal_id, str) or not proposal_id.strip():

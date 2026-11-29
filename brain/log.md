@@ -462,13 +462,15 @@ References: Issue #33, PR #34, ADR-004, ADR-005, ADR-007 and ADR-014.
 #### Proposal immutability & store locking (models/proposal.py, services/proposal_store.py, services/persistent_proposals.py)
 - Added deep freezing/thawing of nested proposal dicts and lists, model_copy/__deepcopy__ support, and thawed model_dump/model_dump_json serialization for SQLite persistence.
 - Enforced ordered video-ID canonical hash verification, strict non-empty confirmation token checks, write claim/release serialization, and legal status transition checks including proposed -> confirmed.
-- Preserved persistent SQLite receipts, partial-failure states, and restart recovery in PersistentProposalStore.
+- Preserved persistent SQLite receipts, partial-failure states, and restart recovery in PersistentProposalStore, and added get_proposal_store()/default_proposals_db_path() (YT_MCP_PROPOSALS_DB) as the durable store initialization path.
 
-#### Approval & services (approval.py, core/planner.py, services/planner.py, services/playlist_analysis.py)
+#### Approval & services (approval.py, core/planner.py, services/planner.py, services/playlist_analysis.py, .github/workflows/ci.yml)
 - Enforced mandatory local_approval() before writes, ordered claim_write() ahead of initial progress persistence, added strict input validation across planner and playlist analysis services, and reconciled behavior with skills/video-to-playlist/SKILL.md.
+- Documented the integration boundary: services accept a ProposalStore instance (and can resolve get_proposal_store() via default_store), while MCP dispatcher registration and persistent quota hooks belong to Task 3e.
+- Added the task3d-safety job to .github/workflows/ci.yml to run Task 3d regression tests and skill/brain validators in CI.
 
 ### Verification & testing
-- Added offline regression suite in tests/test_task3d_playlist_safety.py covering ordered hash integrity, exact confirmation and expiry, user_ns ownership, concurrent write protection, partial-write recovery, idempotency, and PersistentProposalStore restart behavior using RecordedProvider and FakeProvider.
+- Added offline regression suite in tests/test_task3d_playlist_safety.py covering ordered hash integrity, exact confirmation and expiry, user_ns ownership, concurrent write protection, partial-write recovery, idempotency, factory-backed restart recovery, and PersistentProposalStore restart behavior using RecordedProvider and FakeProvider.
 - Verified skills/video-to-playlist/SKILL.md against main (no unintended replacement), scripts/validate_skills.py, and scripts/validate_brain.py.
 
 ### Open items and limitations

@@ -7,6 +7,7 @@ import statistics
 from typing import Any, Optional
 from yt_mcp.models.proposal import thaw, write_receipt
 from yt_mcp.providers.base import CallRecord, Provider
+from yt_mcp.services.persistent_proposals import get_proposal_store
 from yt_mcp.services.proposal_store import ProposalStore
 
 
@@ -16,8 +17,10 @@ def analyze_playlist_service(
     proposal_id: Optional[str] = None,
     playlist_id: Optional[str] = None,
     user_ns: str = "anon",
+    default_store: ProposalStore | None = None,
 ) -> tuple[dict[str, Any], list[CallRecord]]:
     """Analyze a playlist or proposal structure (SPEC-L5-07)."""
+    proposal_store = proposal_store or default_store or get_proposal_store()
     if not isinstance(user_ns, str) or not user_ns.strip():
         raise ValueError("INVALID_INPUT: user_ns must be a non-empty string.")
     if proposal_id is not None and (not isinstance(proposal_id, str) or not proposal_id.strip()):
