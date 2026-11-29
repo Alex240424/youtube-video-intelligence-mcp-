@@ -217,25 +217,102 @@ This file records important activities, progress, decisions, and updates made th
 - Run relevant validation checks after the review updates.
 - Push the updates to PR #30 and request final reviewer approval.
 
-## Future Updates
+## 2026-11-29 - Task 3b: Providers, Authentication and Quota Accounting
 
-Add new entries below this section whenever important project activities take place.
+- Implementation author: Yaswanth
+- Independent reviewer: Dhanush
+- Issue: #31
+- Pull request: #32
+- Branch: feature/youtube-provider
+- Reviewed implementation commit: 14f0624
+- Main integration commit: ea71d91
+- Status: Approved and merged.
 
-Use this format:
+### Activities
 
-### YYYY-MM-DD — Activity Title
+#### Authentication
 
-**Activities:**
-- 
+- Integrated OAuth CLI, token storage, token refresh and scope management.
+- Supported explicit read and write authorization scopes.
+- Implemented local token persistence and authorization session tracking.
+- Added cross-process token-store locking and conditional token updates.
 
-**Decisions:**
-- 
+#### Providers
 
-**Progress:**
-- 
+- Integrated provider interfaces and live, recorded, fake and cached providers.
+- Implemented YouTube metadata retrieval, bounded retries and error handling.
+- Added synthetic fixtures for offline development and verification.
+- Implemented caching and simulated playlist operations.
 
-**Next Steps:**
-- 
+#### Quota accounting
+
+- Integrated in-memory quota reservations, commits and releases.
+- Added persistent SQLite-based quota accounting.
+- Implemented reservation integrity checks and local budget tracking.
+- Distinguished local application credits from actual Google API quotas.
+
+### Independent review findings
+
+Four implementation defects were identified during the initial review:
+
+1. Stale OAuth refresh responses could overwrite newer authorization.
+2. Modified reservation values could compromise quota accounting.
+3. OAuth scope validation was inconsistent between components.
+4. RecordedProvider accepted invalid playlist insertion targets.
+
+Yaswanth corrected these findings before final approval.
+
+### Decisions
+
+- Use conditional token persistence with cross-process locking to prevent
+  stale refresh results from replacing newer authorization records.
+- Maintain immutable internal reservation state for quota integrity.
+- Centralize OAuth scope validation.
+- Reject invalid simulated playlist insertion targets.
+- Use synthetic fixtures and mocked HTTP for offline verification.
+
+### Local validation and regression evidence
+
+Independent verification was performed by Dhanush on Windows using
+Python 3.12 and an isolated Git worktree at commit 14f0624.
+
+- Python compilation: PASS.
+- Provider and quota service imports: PASS.
+- Stale OAuth refresh rejection: PASS.
+- Normal OAuth refresh: PASS.
+- Quota reservation integrity: PASS.
+- OAuth scope consistency: PASS.
+- Invalid playlist insertion rejection: PASS.
+- Valid simulated playlist insertion: PASS.
+- Final targeted regression checks: 6/6 PASS.
+- Remote privacy CI: PASS.
+
+No real credentials, live YouTube requests or external playlist writes
+were used during the regression verification.
+
+### Progress
+
+- Task 3b implementation submitted through PR #32.
+- Initial independent review identified four implementation defects.
+- All four defects were corrected and passed targeted regression checks.
+- PR #32 received one independent approval and was merged.
+- The integrated implementation was synchronized into main.
+
+### Open Items / Next Steps
+
+- Task 3e: Complete dispatcher integration, authorization enforcement
+  and persistent quota-hook wiring.
+- Task 3f: Integrate targeted regression tests into the permanent
+  automated test suite and perform comprehensive runtime verification.
+- Task 4a: Perform broader security, concurrency and quota verification.
+- Actual live YouTube API behavior remains outside the scope of these
+  offline regression tests.
+- Simultaneous multi-process lock contention was not established by the
+  mocked stale-refresh regression test.
+- Remote CI at this stage covered privacy checks rather than the complete
+  runtime test suite.
+
+References: Issue #31, PR #32 and the independent review evidence.
 
 ## 2026-11-29 - Task 3c: Content Intelligence Implementation
 
@@ -369,3 +446,23 @@ This modification was outside the official repository.
   regression suite.
 
 References: Issue #33, PR #34, ADR-004, ADR-005, ADR-007 and ADR-014.
+
+## Future Updates
+
+Add new entries above this section whenever important project activities take place.
+
+Use this format:
+
+### YYYY-MM-DD — Activity Title
+
+**Activities:**
+-
+
+**Decisions:**
+-
+
+**Progress:**
+-
+
+**Next Steps:**
+-
