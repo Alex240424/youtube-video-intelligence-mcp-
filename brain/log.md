@@ -172,6 +172,51 @@ This file records important activities, progress, decisions, and updates made th
   - Recorded Stage 2 integration metadata, review outcomes, and unresolved items in `brain/projects/stage2-integration-review.md` and reconciled ADR-015, ADR-017, and ADR-018 with historical ADRs.
 - **Validation Evidence:** `validate_skills.py`, `validate_brain.py`, and `secret_scanner.py` passed locally; remote CI and reviewer approval remain pending.
 
+## 2026-11-28 — Task 3a: MCP Foundation
+
+- **Contributor:** Boyina Saketh
+- **Issue:** #29
+- **Pull Request:** #30
+- **Branch:** `feature/mcp-foundation`
+
+### Activities
+- Integrated the foundation configuration in `config.toml` and the Pydantic configuration models and loader in `src/yt_mcp/config/config.py`.
+- Implemented shared domain models under `src/yt_mcp/models/`, including Video, Channel, UserItem, Playlist, Proposal, and response envelope models.
+- Integrated the proposal state machine, including proposal status and transition-related logic.
+- Implemented `src/yt_mcp/core/duration.py` for ISO 8601 duration parsing and handling missing or zero durations as unknown.
+- Implemented `src/yt_mcp/core/identifiers.py` for validating and parsing YouTube video and channel references.
+- Updated `pyproject.toml` for the `src` package layout and project dependencies.
+- Reviewed shared models and configuration against the authoritative SRS and project design documentation.
+
+### Validation Evidence
+- Editable project installation completed successfully.
+- Configuration loading verified with the expected recorded provider, quota budget, and similarity settings.
+- Python source compilation passed using `python -m compileall -q src`.
+- Imports for models, configuration, identifiers, and duration utilities passed.
+- `pip check` reported no broken requirements.
+- Manual checks passed for malformed identifiers, zero-duration normalization, privacy defaults, UserItem associations, and YouTube hostname validation.
+- Task 3a configured workflow checks passed.
+- Initial pull request CI checks passed.
+- Persistent automated model tests have not yet been added as part of this task.
+
+### Decisions
+- Kept domain models immutable using Pydantic `frozen=True`.
+- Distinguished Google API quota costs from internal application-level quota weights.
+- Represented unavailable metadata explicitly rather than assuming known or public values.
+- Avoided imposing unverified format restrictions on uploads playlist IDs.
+
+### Progress
+- Task 3a implementation completed and submitted through PR #30.
+- Initial configured checks and CI passed.
+- Reviewer feedback received; requested updates are being addressed.
+- Final reviewer approval and merge are pending.
+
+### Open Items / Next Steps
+- Remove remaining ASCII control characters in `UntrustedText.sanitize()` while preserving whitespace normalization.
+- Verify that `src/yt_mcp/core/` contains no I/O or network imports, in accordance with ADR-012 and ADR-013.
+- Run relevant validation checks after the review updates.
+- Push the updates to PR #30 and request final reviewer approval.
+
 ## Future Updates
 
 Add new entries below this section whenever important project activities take place.

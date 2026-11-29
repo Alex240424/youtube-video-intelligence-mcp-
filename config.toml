@@ -1,0 +1,111 @@
+# YouTube Video Intelligence MCP Configuration (SDD v1.0 Appendix B)
+# All values are defaults and validated at startup (SPEC-L0-06)
+
+[quota]
+daily_budget = 10000
+timezone = "America/Los_Angeles"
+
+# Weighted application-budget credits; keep previous local ledger compatible.
+# Search uses a conservative 100-credit weight, not Google's current search cost.
+[quota.costs]
+list = 1
+search = 100
+insert = 50
+
+[quota.google_reference]
+general_daily_units = 10000
+search_calls_daily = 100
+list = 1
+search = 1
+insert = 50
+verified_on = "2026-11-26"
+source = "https://developers.google.com/youtube/data/determine_quota_cost"
+
+[similarity]
+duration_cap = 1.3862943611198906 # ln(4)
+max_searches = 2
+max_candidates = 100
+min_text_similarity = 0.12
+
+[similarity.weights]
+text = 0.75
+category = 0.075
+channel = 0.025
+duration = 0.075
+language = 0.075
+
+[channels]
+sample_uploads = 15
+seed_upload_window = 150
+seed_sample_uploads = 45
+candidate_upload_window = 50
+max_searches = 4
+min_text_similarity = 0.12
+candidate_sampling = 20
+min_upload_overlap = 0.25
+
+[channels.weights]
+text = 0.75
+topics = 0.10
+duration = 0.025
+language = 0.05
+country = 0.025
+size = 0.05
+
+[recommend]
+min_items = 10
+
+[recommend.weights]
+text = 0.60
+channel = 0.15
+category = 0.10
+duration = 0.15
+
+[library]
+max_likes = 100
+max_subscriptions = 100
+max_playlists = 10
+max_playlist_items = 100
+
+[engagement]
+top_n = 10
+duration_buckets_minutes = [4, 10, 20, 40, 60]
+
+[planner]
+total_tolerance = 0.10
+max_candidates = 60
+min_relevance = 0.25
+min_topic_coverage = 0.6666666666666666
+min_video_seconds = 60
+proposal_ttl_seconds = 1800
+default_privacy = "private"
+unknown_language_policy = "exclude"
+
+[results]
+default = 10
+max = 25
+
+[retry]
+max_attempts = 3
+base_delay_ms = 500
+max_total_seconds = 20
+
+[breaker]
+failures = 3
+open_seconds = 30
+
+[http]
+connect_timeout_s = 5
+read_timeout_s = 15
+
+[cache]
+public_ttl_seconds = 86400
+private_ttl_seconds = 900
+search_ttl_seconds = 21600
+
+[auth]
+testing_mode = true
+testing_expiry_warning_days = 6
+
+[server]
+provider = "recorded"
