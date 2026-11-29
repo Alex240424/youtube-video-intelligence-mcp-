@@ -1,4 +1,4 @@
-﻿
+
 # Project Activity Log
 
 This file records important activities, progress, decisions, and updates made throughout the YouTube Video Intelligence MCP Server project.
@@ -217,22 +217,252 @@ This file records important activities, progress, decisions, and updates made th
 - Run relevant validation checks after the review updates.
 - Push the updates to PR #30 and request final reviewer approval.
 
+## 2026-11-29 - Task 3b: Providers, Authentication and Quota Accounting
+
+- Implementation author: Yaswanth
+- Independent reviewer: Dhanush
+- Issue: #31
+- Pull request: #32
+- Branch: feature/youtube-provider
+- Reviewed implementation commit: 14f0624
+- Main integration commit: ea71d91
+- Status: Approved and merged.
+
+### Activities
+
+#### Authentication
+
+- Integrated OAuth CLI, token storage, token refresh and scope management.
+- Supported explicit read and write authorization scopes.
+- Implemented local token persistence and authorization session tracking.
+- Added cross-process token-store locking and conditional token updates.
+
+#### Providers
+
+- Integrated provider interfaces and live, recorded, fake and cached providers.
+- Implemented YouTube metadata retrieval, bounded retries and error handling.
+- Added synthetic fixtures for offline development and verification.
+- Implemented caching and simulated playlist operations.
+
+#### Quota accounting
+
+- Integrated in-memory quota reservations, commits and releases.
+- Added persistent SQLite-based quota accounting.
+- Implemented reservation integrity checks and local budget tracking.
+- Distinguished local application credits from actual Google API quotas.
+
+### Independent review findings
+
+Four implementation defects were identified during the initial review:
+
+1. Stale OAuth refresh responses could overwrite newer authorization.
+2. Modified reservation values could compromise quota accounting.
+3. OAuth scope validation was inconsistent between components.
+4. RecordedProvider accepted invalid playlist insertion targets.
+
+Yaswanth corrected these findings before final approval.
+
+### Decisions
+
+- Use conditional token persistence with cross-process locking to prevent
+  stale refresh results from replacing newer authorization records.
+- Maintain immutable internal reservation state for quota integrity.
+- Centralize OAuth scope validation.
+- Reject invalid simulated playlist insertion targets.
+- Use synthetic fixtures and mocked HTTP for offline verification.
+
+### Local validation and regression evidence
+
+Independent verification was performed by Dhanush on Windows using
+Python 3.12 and an isolated Git worktree at commit 14f0624.
+
+- Python compilation: PASS.
+- Provider and quota service imports: PASS.
+- Stale OAuth refresh rejection: PASS.
+- Normal OAuth refresh: PASS.
+- Quota reservation integrity: PASS.
+- OAuth scope consistency: PASS.
+- Invalid playlist insertion rejection: PASS.
+- Valid simulated playlist insertion: PASS.
+- Final targeted regression checks: 6/6 PASS.
+- Remote privacy CI: PASS.
+
+No real credentials, live YouTube requests or external playlist writes
+were used during the regression verification.
+
+### Progress
+
+- Task 3b implementation submitted through PR #32.
+- Initial independent review identified four implementation defects.
+- All four defects were corrected and passed targeted regression checks.
+- PR #32 received one independent approval and was merged.
+- The integrated implementation was synchronized into main.
+
+### Open Items / Next Steps
+
+- Task 3e: Complete dispatcher integration, authorization enforcement
+  and persistent quota-hook wiring.
+- Task 3f: Integrate targeted regression tests into the permanent
+  automated test suite and perform comprehensive runtime verification.
+- Task 4a: Perform broader security, concurrency and quota verification.
+- Actual live YouTube API behavior remains outside the scope of these
+  offline regression tests.
+- Simultaneous multi-process lock contention was not established by the
+  mocked stale-refresh regression test.
+- Remote CI at this stage covered privacy checks rather than the complete
+  runtime test suite.
+
+References: Issue #31, PR #32 and the independent review evidence.
+
+## 2026-11-29 - Task 3c: Content Intelligence Implementation
+
+- Author: Dhanush
+- Issue: #33
+- Pull request: #34
+- Branch: feature/content-intelligence
+- Implementation commit: e41c7b3
+- Reviewer: Anish
+- Status: Implementation complete; independent review in progress.
+
+### Implementation changes
+
+#### Core utilities (core/)
+
+- similarity.py: Implemented smoothed TF-IDF vectors, cosine similarity,
+  weighted multi-signal scoring and missing-signal normalization.
+- channel_subjects.py: Implemented subject classification using independent
+  upload-title evidence and subject-diverse discovery queries.
+- text.py: Implemented text normalization, stop-word filtering, promotional
+  content removal, anchor extraction and bounded query construction.
+- engagement.py: Implemented channel/category distributions, duration
+  statistics, temporal buckets and period comparisons.
+
+#### Domain model (models/user_item.py)
+
+- Added support for unavailable video and channel metadata while preserving
+  the original identifiers.
+- Retained strict validation of valid item associations.
+- Preserved compatibility with existing valid model constructors.
+
+#### Providers (providers/)
+
+- recorded.py: Preserved unavailable library and playlist entries instead
+  of silently dropping their identifiers.
+- live.py: Preserved identifiers when associated library metadata is
+  unavailable and flagged incomplete coverage when identifiers are missing.
+- Cross-task corrections were coordinated with Saketh and Yaswanth.
+
+#### Intelligence services (services/)
+
+- similar_videos.py (FR-1): Implemented bounded candidate discovery,
+  relevance filtering and weighted similarity ranking.
+- similar_channels.py (FR-2): Implemented subject-diverse discovery,
+  independent upload sampling and channel relevance ranking.
+- recommendation.py (FR-3): Implemented library-based preference profiling,
+  cold-start validation and known-video exclusion without watch history.
+- engagement.py (FR-4): Implemented scope-based analytics, date-range
+  validation, period comparisons and unavailable-video handling.
+- Added strict result-count, scope, bucket and period validation before
+  provider access.
+
+### Integration defects resolved
+
+During offline testing, three integration defects were reproduced:
+
+1. Recommendation failed when liked-video metadata was unavailable.
+2. Engagement analysis failed when liked-video metadata was unavailable.
+3. RecordedProvider silently dropped unavailable playlist entries.
+
+The coordinated model, provider and service corrections resolved these
+defects in the targeted regression tests. Known unavailable video IDs
+remain excluded from recommendations, and unavailable metadata does not
+incorrectly satisfy the recommendation cold-start threshold.
+
+### Local validation and regression evidence
+
+Environment: Windows, Python 3.12, synthetic recorded fixtures and
+mocked HTTP responses.
+
+- Python compilation: PASS.
+- All four intelligence service imports: PASS.
+- Task 3c configured workflow checks: PASS.
+- Reference privacy scanner (limited scope): PASS.
+- 24 invalid result-count cases: PASS.
+- 10 invalid engagement argument cases: PASS.
+- Invalid arguments rejected before provider access: PASS.
+- Six unavailable-metadata regression groups: PASS.
+- Seven invalid model association cases: PASS.
+- Known-video exclusion: PASS.
+- Cold-start threshold integrity: PASS.
+- Engagement period comparisons: PASS.
+- Exact duration bucket boundaries: PASS.
+- ISO week-year boundary: PASS.
+- Mocked live-provider metadata handling: PASS.
+- Remote privacy CI for implementation commit e41c7b3: PASS.
+
+### Offline functional results
+
+| Functionality | Basic fixtures | Rich fixtures |
+|---|---|---|
+| Similar videos | 1 result | 0 results |
+| Similar channels | 1 result | 1 result |
+| Recommendations | Expected cold-start rejection | 4 results |
+| Engagement analysis | 5 entries | 12 entries |
+
+Observed simulated local quota credits:
+
+- Similar videos: 203.
+- Similar channels: 208 for limit 1; 410 for limit 25.
+- Successful recommendation workflow: 108.
+- Engagement analysis: 5.
+
+These are local accounting credits, not actual Google API quota usage.
+
+No real credentials, external network requests or real playlist writes
+were used during the regression tests.
+
+### Development workflow correction
+
+Identified and corrected the local automation kit's command parsing
+issue involving semicolons inside quoted Python import commands.
+All 19 task check definitions parsed successfully after the correction.
+This modification was outside the official repository.
+
+### Open items and limitations
+
+- Task 3e: Complete MCP dispatcher integration, authorization enforcement
+  and persistent quota-hook wiring.
+- Task 3f: Integrate focused regression tests into the permanent automated
+  test suite and perform comprehensive runtime verification.
+- The local regression scripts (task3c_validation.py and
+  task3c_metadata_fix.py) are currently outside the repository.
+- Stage 4: Evaluate ranking accuracy, retrieval coverage and performance
+  using broader independently reviewed evaluation samples.
+- Zero similar-video results for the tested rich-fixture seed are permitted
+  by the relevance policy but warrant broader retrieval evaluation.
+- Live-provider checks used mocked HTTP; actual YouTube API behavior has
+  not been verified by these tests.
+- Current remote CI verifies privacy checks, not the complete runtime
+  regression suite.
+
+References: Issue #33, PR #34, ADR-004, ADR-005, ADR-007 and ADR-014.
+
 ## Future Updates
 
-Add new entries below this section whenever important project activities take place.
+Add new entries above this section whenever important project activities take place.
 
 Use this format:
 
 ### YYYY-MM-DD — Activity Title
 
 **Activities:**
-- 
+-
 
 **Decisions:**
-- 
+-
 
 **Progress:**
-- 
+-
 
 **Next Steps:**
-- 
+-
