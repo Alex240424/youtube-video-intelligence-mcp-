@@ -6,6 +6,8 @@ import traceback
 from collections import Counter
 from typing import Any, Callable, Dict, List, Optional
 
+from jsonschema import Draft202012Validator
+
 from youtube_mcp.cache import MemoryCache
 from youtube_mcp.engagement import analyze_user_engagement, compare_engagement_periods
 from youtube_mcp.models import (
@@ -96,7 +98,7 @@ class ToolRegistry:
 
     def get_tool_definitions(self) -> List[Dict[str, Any]]:
         """Return MCP tools list with JSON Schema definitions (IF-3)."""
-        return [
+        definitions = [
             {
                 "name": "get_video_details",
                 "description": "Fetch normalized metadata, tags, duration, and channel details for a video.",
@@ -253,6 +255,84 @@ class ToolRegistry:
             },
         ]
 
+        # Keep the advertised schemas and runtime validation rules aligned.
+        # JSON Schema otherwise permits unknown object properties by default.
+        for definition in definitions:
+            schema = definition.get("inputSchema", {})
+            schema.setdefault("additionalProperties", False)
+
+        return definitions
+
+    def _validate_arguments(
+        self,
+        tool_name: str,
+        arguments: Any,
+    ) -> Optional[Dict[str, Any]]:
+        """Validate tool arguments against the advertised Draft 2020-12 schema."""
+        definition = next(
+            (
+                item
+                for item in self.get_tool_definitions()
+                if item["name"] == tool_name
+            ),
+            None,
+        )
+
+        if definition is None:
+            return {
+                "code": ErrorCode.VALIDATION_ERROR.value,
+                "message": "Tool schema not found.",
+                "retryable": False,
+                "details": {"field": "arguments"},
+            }
+
+        schema = definition["inputSchema"]
+        error = next(
+            Draft202012Validator(schema).iter_errors(arguments),
+            None,
+        )
+
+        if error is None:
+            return None
+
+        path = list(error.absolute_path)
+
+        if error.validator == "required" and isinstance(error.instance, dict):
+            missing = next(
+                (
+                    field
+                    for field in error.schema.get("required", [])
+                    if field not in error.instance
+                ),
+                None,
+            )
+            if missing is not None:
+                path.append(missing)
+
+        elif (
+            error.validator == "additionalProperties"
+            and isinstance(error.instance, dict)
+        ):
+            allowed = error.schema.get("properties", {})
+            unexpected = [
+                key for key in error.instance if key not in allowed
+            ]
+            if unexpected:
+                path.append(sorted(unexpected, key=str)[0])
+
+        field = ".".join(map(str, path)) or "arguments"
+
+        return {
+            "code": ErrorCode.VALIDATION_ERROR.value,
+            "message": f"Invalid parameter ({error.validator}).",
+            "retryable": False,
+            "details": {
+                "field": field,
+                "validator": error.validator,
+            },
+        }
+
+
     def dispatch(self, tool_name: str, arguments: Dict[str, Any]) -> ToolResponse:
         """Route tool invocation with validation, quota estimation, and error mapping."""
         handler_name = f"_handle_{tool_name}"
@@ -270,6 +350,14 @@ class ToolRegistry:
             )
 
         try:
+            validation_error = self._validate_arguments(tool_name, arguments)
+            if validation_error is not None:
+                return ToolResponse(
+                    ok=False,
+                    error=validation_error,
+                    quota=self.quota_guard.get_status(),
+                )
+
             data = handler(arguments)
             return ToolResponse(
                 ok=True,

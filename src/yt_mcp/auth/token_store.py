@@ -139,23 +139,44 @@ class TokenStore:
         self._load()
 
     def _load(self) -> None:
-        if self.storage_path.is_file():
-            try:
-                with open(self.storage_path, "r", encoding="utf-8") as f:
-                    raw = json.load(f)
-                    for ns, t in raw.items():
-                        pub = datetime.fromisoformat(t["issued_at"])
-                        self._tokens[ns] = TokenRecord(
-                            access_token=t["access_token"],
-                            refresh_token=t.get("refresh_token"),
-                            scopes=t.get("scopes", []),
-                            issued_at=pub,
-                            expires_in=t.get("expires_in", 3600),
-                            client_secrets_path=t.get("client_secrets_path"),
-                            authorization_id=t.get("authorization_id"),
-                        )
-            except Exception:
-                pass
+        """Load token records without silently accepting corrupted state."""
+        if not self.storage_path.is_file():
+            return
+
+        loaded_tokens: dict[str, TokenRecord] = {}
+
+        try:
+            with open(self.storage_path, "r", encoding="utf-8") as f:
+                raw = json.load(f)
+
+            if not isinstance(raw, dict):
+                raise ValueError("Token store must contain a JSON object.")
+
+            for ns, t in raw.items():
+                if not isinstance(ns, str) or not isinstance(t, dict):
+                    raise ValueError("Invalid token record structure.")
+
+                pub = datetime.fromisoformat(t["issued_at"])
+
+                loaded_tokens[ns] = TokenRecord(
+                    access_token=t["access_token"],
+                    refresh_token=t.get("refresh_token"),
+                    scopes=t.get("scopes", []),
+                    issued_at=pub,
+                    expires_in=t.get("expires_in", 3600),
+                    client_secrets_path=t.get("client_secrets_path"),
+                    authorization_id=t.get("authorization_id"),
+                )
+
+        except Exception:
+            self._tokens = {}
+            raise RuntimeError(
+                "Token store could not be loaded because the file is "
+                "unreadable or contains invalid data. Check the local "
+                "token file and re-authorize if necessary."
+            ) from None
+
+        self._tokens = loaded_tokens
 
     def _save(self) -> None:
         data = {}

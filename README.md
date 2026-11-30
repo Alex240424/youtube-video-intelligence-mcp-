@@ -1,4 +1,3 @@
-
 # YouTube Video Intelligence MCP Server
 
 An AI-assisted YouTube video discovery, analysis, recommendation and playlist management system built using the Model Context Protocol (MCP).
@@ -46,7 +45,8 @@ Playlist creation requires explicit user confirmation.
 │   ├── index.md
 │   └── log.md
 ├── docs/
-│   └── Software_Requirements_Specification.pdf
+│   ├── Software_Requirements_Specification.pdf
+│   └── implementation-boundaries.md
 ├── skills/
 ├── src/
 ├── tests/
@@ -73,6 +73,7 @@ Playlist creation requires explicit user confirmation.
 ## Documentation
 
 - [Software Requirements Specification](docs/Software_Requirements_Specification.pdf)
+- [Implementation Boundaries](docs/implementation-boundaries.md)
 - [Team Development Rules](AGENTS.md)
 - [Second Brain Knowledge Hub](brain/index.md)
 
