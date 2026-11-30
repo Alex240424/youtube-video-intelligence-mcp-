@@ -43,3 +43,46 @@ The following records use audit IDs, not fabricated GitHub issue/PR numbers. All
 | AUD-10 ranking evaluation | phase6 ranking on Linux and Windows; historical live labels | Human review, broader sampling, sparse FR-1 retrieval |
 
 All GitHub issue and reviewed PR references are pending actual repository inspection. Historical commit descriptions above are not independently verified SHA references.
+
+## Stage 3 integration regression corrections
+
+Discovered during independent Task 4a review on 2026-11-30.
+The findings concern the integrated implementation preceding PR #43,
+rather than changes introduced by that evaluation PR.
+
+| ID | Regression | Severity | Corrective action |
+|---|---|---|---|
+| R01 | Stale OAuth refresh overwrites newer authorization | High | Cross-process locking and conditional persistence |
+| R02 | Mutable reservation expands available budget | High | Independent internal reservation state |
+| R03 | Commit exceeds reserved credits | High | Validate actual spend against reservation |
+| R04 | OAuth scope helper inconsistency | Medium | Restore read/write scope hierarchy |
+| R05 | Invalid recorded playlist insertion accepted | Medium | Validate simulated insertion targets |
+| R06 | Unavailable metadata identifiers missing | Medium | Preserve video and channel identifiers |
+| R07 | Invalid UserItem kind accepted | Medium | Restore kind and association validation |
+
+Additional protections restored:
+- Persistent quota reservation identity validation.
+- Available and distinct preference counting for recommendations.
+- Exclusion of previously known videos with unavailable metadata.
+- Direct service argument validation.
+
+### Corrective verification
+
+- Regression suite: `tests/test_stage3_restored_regressions.py`.
+- All 25 targeted regression cases passed.
+- Complete Windows pytest suite: 261 passed, 1 skipped,
+  68 subtests passed.
+- Ruff, mock concurrency, secret scanner, local-check,
+  Brain validation, Skills validation and Phase 5 checks passed.
+- Existing tests retained; one analytics fixture updated to supply
+  an unavailable item's identifier.
+
+Status: corrected and locally verified on `fix/stage3-regressions`.
+Official integration and remote CI verification remain pending
+at the time of this entry.
+
+Related reviewed work: PR #32, PR #34 and PR #43.
+
+Verification used synthetic fixtures and mocked HTTP.
+Real multi-user deployment, exhaustive security coverage and live
+fault injection were not established by these tests.

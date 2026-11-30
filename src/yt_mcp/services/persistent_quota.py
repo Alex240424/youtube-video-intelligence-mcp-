@@ -77,7 +77,7 @@ class PersistentQuotaGuard:
             return max(0, self.daily_budget-spent-held)
 
     def reserve(self, user_ns, units):
-        if units < 0:
+        if type(units) is not int or units < 0:
             raise ValueError('Reservation must be nonnegative')
         with self._transaction() as db:
             self._purge(db)
@@ -91,18 +91,27 @@ class PersistentQuotaGuard:
 
     def charge_attempt(self, reservation, units, tool, action=None):
         """Record a conservative attempt charge before network I/O."""
+        if type(units) is not int or units < 0:
+            raise ValueError('Attempt units must be a nonnegative integer')
         with self._transaction() as db:
             row = db.execute('SELECT day,user_ns,units,charged FROM reservations WHERE id=?', (reservation.id,)).fetchone()
-            if not row or not reservation.active or row[0] != self._day() or units < 0 or row[3]+units > row[2]:
+            if not self._matches(row, reservation) or row[0] != self._day() or row[3]+units > row[2]:
                 raise RuntimeError('BUDGET_INSUFFICIENT: Reservation expired or exhausted; start a new request.')
             db.execute('UPDATE reservations SET charged=charged+? WHERE id=?', (units, reservation.id))
             db.execute('INSERT INTO charges(day,timestamp,tool,units,user_ns,action) VALUES (?,?,?,?,?,?)', (row[0], self._clock().isoformat(), tool, units, row[1], action))
 
+    @staticmethod
+    def _matches(row, reservation):
+        return bool(row and reservation.active and row[1] == reservation.user_ns
+                    and type(reservation.units) is int and row[2] == reservation.units)
+
     def commit(self, reservation, actual, tool_name='unknown'):
+        if type(actual) is not int or actual < 0:
+            raise ValueError('Actual units must be a nonnegative integer')
         with self._transaction() as db:
             row = db.execute('SELECT day,user_ns,units,charged FROM reservations WHERE id=?', (reservation.id,)).fetchone()
-            if not row or not reservation.active:
-                raise ValueError('Inactive reservation')
+            if not self._matches(row, reservation):
+                raise ValueError('Inactive or modified reservation')
             if actual != row[3]:
                 # Only the durable per-attempt ledger is authoritative for live calls.
                 raise RuntimeError('Quota attempt/commit mismatch; reservation held conservatively.')
@@ -111,6 +120,11 @@ class PersistentQuotaGuard:
 
     def release(self, reservation):
         with self._transaction() as db:
+            row = db.execute('SELECT day,user_ns,units,charged FROM reservations WHERE id=?', (reservation.id,)).fetchone()
+            if row is None:
+                return
+            if not self._matches(row, reservation):
+                raise ValueError('Modified reservation')
             db.execute('DELETE FROM reservations WHERE id=?', (reservation.id,))
         reservation.active = False
 

@@ -18,6 +18,8 @@ def recommend_videos_service(
 ) -> tuple[dict[str, Any], list[CallRecord]]:
     """Execute personalized recommendations without watch history (SPEC-L5-04, FR-3)."""
     cfg = get_config()
+    if type(max_results) is not int or not 1 <= max_results <= min(25, cfg.results.max):
+        raise ValueError("INVALID_INPUT: 'max_results' must be an integer between 1 and the configured maximum (at most 25).")
     all_calls: list[CallRecord] = []
 
     # 1. Gather user library data
@@ -38,9 +40,14 @@ def recommend_videos_service(
     known_ids: set[str] = set()
 
     for item in liked_items:
+        if item.video_id is not None:
+            known_ids.add(item.video_id)
         if item.video:
             known_videos[item.video.id] = item.video
             known_ids.add(item.video.id)
+
+    # Only distinct subscriptions with metadata contribute preference evidence.
+    known_channels = {item.channel.id: item.channel for item in sub_items if item.channel is not None}
 
     playlist_count = 0
     playlist_truncated = bool(pl_res.truncated or len(playlists) > cfg.library.max_playlists)
@@ -56,7 +63,7 @@ def recommend_videos_service(
             all_calls.extend(result.calls)
             known_videos.update({v.id: v for v in result.value})
     # Check minimum threshold
-    total_gathered = len(known_videos) + len(sub_items)
+    total_gathered = len(known_videos) + len(known_channels)
     if total_gathered < cfg.recommend.min_items:
         counts = {"likes": len(liked_items), "subscriptions": len(sub_items), "playlist_items": playlist_count, "unique_available_videos": len(known_videos)}
         raise ValueError(
@@ -65,7 +72,7 @@ def recommend_videos_service(
 
     # 2. Build taste profile centroid
     video_docs = [build_video_document(v.title, v.tags, v.description) for v in known_videos.values()]
-    video_docs.extend(Counter(tokenize(f"{i.channel.title} {i.channel.description}")) for i in sub_items if i.channel)
+    video_docs.extend(Counter(tokenize(f"{ch.title} {ch.description}")) for ch in known_channels.values())
     all_vecs = compute_tfidf_vectors(video_docs)
 
     centroid: dict[str, float] = {}
@@ -88,9 +95,8 @@ def recommend_videos_service(
         if v.duration_seconds and v.duration_seconds > 0:
             durations.append(v.duration_seconds)
 
-    for item in sub_items:
-        if item.channel:
-            ch_counts[item.channel.id] += 1
+    for ch in known_channels.values():
+        ch_counts[ch.id] += 1
 
     # Typical duration range (25th to 75th percentile)
     if durations:
