@@ -392,6 +392,14 @@ class ToolRegistry:
         text = data.get("message") or f"Playlist {data.get('status')} at {data.get('playlist_url')} with {len(data.get('created_items', []))} items."
         if data.get('status') == 'not_created':
             return error_response(ErrorCode(data['error_code']), data['message'], retryable=False, quota=quota)
+        if data.get('status') == 'pre_creation_failed':
+            raw_code = data.get('playlist_creation_error') or data.get('error_code') or 'INVALID_INPUT'
+            try:
+                code = ErrorCode(raw_code)
+            except ValueError:
+                code = ErrorCode.INVALID_INPUT
+            return error_response(code, data['message'], retryable=True, quota=quota, details=data,
+                next_step='Retry create_playlist with the same proposal_id and confirmation_token.')
         if data.get('status') == 'partially_created':
             code = ErrorCode(data.get('playlist_creation_error') or 'PARTIAL_FAILURE')
             return error_response(code, data['message'], retryable=False, quota=quota, details=data,

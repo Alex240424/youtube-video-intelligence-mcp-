@@ -62,7 +62,7 @@ class ProposalStore:
         if p.status == "created" and allow_created:
             return p.model_copy(deep=True)
 
-        if p.status not in ("proposed", "partially_created"):
+        if p.status not in ("proposed", "partially_created", "pre_creation_failed"):
             raise ValueError(f"PROPOSAL_INVALID: Proposal is in terminal or invalid state '{p.status}'.")
 
         if p.is_expired(now):

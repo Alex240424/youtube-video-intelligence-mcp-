@@ -44,6 +44,9 @@ jobs:
       - name: Run Local-Check Suite (Build, Tests, Server Start, Read-Only Fetch) (SK-2, SDLC 3)
         run: python scripts/local_check.py
 
+      - name: Run Pytest Suite (module-level and integration tests)
+        run: python -m pytest -q
+
       - name: Recorded skill workflow evaluation
         run: python scripts/phase5_verify.py
 

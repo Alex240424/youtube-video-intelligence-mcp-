@@ -87,7 +87,7 @@ class PersistentProposalStore(ProposalStore):
             raise ValueError('PROPOSAL_INVALID: Proposal integrity or confirmation token mismatch.')
         if p.status == 'created' and allow_created:
             return p
-        if p.status not in ('proposed','partially_created') or p.is_expired(now):
+        if p.status not in ('proposed','partially_created','pre_creation_failed') or p.is_expired(now):
             raise ValueError('PROPOSAL_INVALID: Proposal is expired or has invalid status.')
         return p
 
@@ -97,7 +97,8 @@ class PersistentProposalStore(ProposalStore):
     def ensure_claim_available(self, proposal_id, user_ns):
         with self._tx() as db:
             row = db.execute('SELECT payload,claimed FROM proposals WHERE id=? AND user_ns=?',(proposal_id,user_ns)).fetchone()
-            if row and (row[1] or Proposal.model_validate_json(row[0]).status == 'partially_created') and Proposal.model_validate_json(row[0]).status != 'created':
+            _p_ensure = Proposal.model_validate_json(row[0]) if row else None
+            if row and (row[1] or (_p_ensure is not None and (_p_ensure.status == 'partially_created' or _p_ensure.playlist_creation_unknown))) and (_p_ensure is None or _p_ensure.status != 'created'):
                 raise ValueError('PROPOSAL_INVALID: A write is in progress or has an uncertain outcome. Inspect the actual YouTube account before starting a new proposal.')
 
     def claim_write(self, proposal_id, user_ns, confirmation_token):

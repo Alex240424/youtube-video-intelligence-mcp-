@@ -52,7 +52,8 @@ class Proposal(BaseModel):
         """Validate legal transitions according to SPEC-L1-04."""
         valid_transitions = {
             "proposed": {"confirmed", "expired"},
-            "confirmed": {"created", "partially_created"},
+            "confirmed": {"created", "partially_created", "pre_creation_failed"},
+            "pre_creation_failed": {"created", "partially_created", "pre_creation_failed", "expired"},
             "partially_created": {"created", "partially_created"},
             "created": set(),  # terminal
             "expired": set(),  # terminal
@@ -69,4 +70,4 @@ def write_receipt(p: Proposal) -> dict[str, Any]:
             "playlist_creation_unknown": p.playlist_creation_unknown or (legacy_partial and not p.playlist_id),
             "playlist_creation_error": p.playlist_creation_error,
             "legacy_outcome_note": "Old partial receipt cannot distinguish failed, unattempted and unknown items." if legacy_partial else None,
-            "reconciliation_required": p.status != "created"}
+            "reconciliation_required": p.status in ("partially_created",) or p.playlist_creation_unknown}

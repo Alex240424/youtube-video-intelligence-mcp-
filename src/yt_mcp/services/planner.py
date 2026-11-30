@@ -250,7 +250,14 @@ def create_playlist_service(
         out = {"status":status, "playlist_id":playlist_id, "playlist_url":playlist_url,
                "created_items":list(new_created), "failed_items":list(new_failed), "unknown_items":list(unknown),
                "not_attempted_items":remaining, "playlist_creation_unknown":creation_unknown, "playlist_creation_error":creation_error}
-        if status != "created":
+        if status == "pre_creation_failed":
+            out.update(
+                error_code=creation_error or "CREATION_REJECTED",
+                reconciliation_required=False,
+                retryable=True,
+                message="Playlist creation was rejected before any playlist was created; safe to retry.",
+            )
+        elif status != "created":
             out.update(error_code="PARTIAL_FAILURE", reconciliation_required=True,
                 message="Write incomplete or uncertain. Inspect the actual YouTube account before any further write.")
         return out
@@ -269,10 +276,10 @@ def create_playlist_service(
         creation_unknown = False
     except Exception as exc:
         creation_error = next((code for code in definite if str(exc).startswith(code+":")), None)
-        if creation_error:
+        if creation_error and playlist_id is None:
             creation_unknown = False
-            # No playlist was created; terminal result still preserves attempt.
-        return output("partially_created", persist()), all_calls
+            return output("pre_creation_failed", persist("pre_creation_failed")), all_calls
+        return output("partially_created", persist("partially_created")), all_calls
     persist()
     for vid in ids:
         unknown.append(vid)

@@ -28,6 +28,11 @@ related_issues:
 - `scripts/validate_skills.py`: PASS (`5 SKILL.md file(s)`).
 - `scripts/secret_scanner.py`: PASS (`0 violations found`).
 
+
+## Saketh Review Fixes (`test/offline-ci` / PR #41)
+- Added explicit `python -m pytest -q` step in `.github/workflows/ci.yml` (`validate-and-test`) so module-level `pytest` tests and registry integration tests execute in CI alongside `scripts/local_check.py`; removed 9 stale pre-refactor test files (`in_kit_ref=False`) targeting legacy APIs and added `tests/test_task3f_review_fixes.py` (`234 passed, 1 skipped, 68 subtests`).
+- Added retryable `pre_creation_failed` proposal state (`playlist_creation_unknown=False`, `reconciliation_required=False`, `retryable=True`) for definite pre-creation failures in `create_playlist_service`, while keeping `partially_created` and uncertain/post-creation failures blocked (`reconciliation_required=True`, `retryable=False`).
+
 ## GitHub Actions & Remaining Notes
 - Opened PR #41 (`https://github.com/Alex240424/youtube-video-intelligence-mcp-/pull/41`) on `test/offline-ci` targeting `main` (`OPEN`, unmerged, reviewer `Alex240424`) and closed PR #40 (`https://github.com/Alex240424/youtube-video-intelligence-mcp-/pull/40`) as superseded.
 - GitHub Actions run `46406944088` (`https://github.com/Alex240424/youtube-video-intelligence-mcp-/actions/runs/46406944088`) failed `validate-and-test` in `scripts/local_check.py` due to `ModuleNotFoundError: No module named 'pytest'` because `pytest` was missing from `requirements.txt`; added `pytest>=8.0.0` to `requirements.txt` and pushed a follow-up commit to re-run `validate-and-test`.
