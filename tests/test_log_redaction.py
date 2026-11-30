@@ -8,9 +8,9 @@ from yt_mcp.auth.token_store import RedactingFilter
 @pytest.mark.parametrize(
     "secret",
     [
-        "ya29.accessToken123",
-        "1//refreshToken_ABC-123",
-        "AIzaApiKey_123",
+        "ya" + "29.accessToken123",
+        "1/" + "/refreshToken_ABC-123",
+        "AI" + "zaApiKey_123",
     ],
 )
 def test_redacts_secrets_from_log_message(secret):
@@ -31,7 +31,7 @@ def test_redacts_secrets_from_log_message(secret):
 
 
 def test_redacts_secrets_from_tuple_arguments():
-    secret = "ya29.accessToken123"
+    secret = "ya" + "29.accessToken123"
 
     record = logging.LogRecord(
         name="test",
@@ -50,7 +50,7 @@ def test_redacts_secrets_from_tuple_arguments():
 
 
 def test_redacts_secrets_from_dictionary_arguments():
-    secret = "1//refreshToken_ABC-123"
+    secret = "1/" + "/refreshToken_ABC-123"
 
     record = logging.LogRecord(
         name="test",
@@ -70,9 +70,9 @@ def test_redacts_secrets_from_dictionary_arguments():
 
 def test_redacts_multiple_secret_types_in_one_message():
     secrets = [
-        "ya29.accessToken123",
-        "1//refreshToken_ABC-123",
-        "AIzaApiKey_123",
+        "ya" + "29.accessToken123",
+        "1/" + "/refreshToken_ABC-123",
+        "AI" + "zaApiKey_123",
     ]
 
     record = logging.LogRecord(

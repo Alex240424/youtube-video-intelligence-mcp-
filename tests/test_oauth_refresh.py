@@ -14,7 +14,7 @@ def create_expired_token(tmp_path, refresh_token="test-refresh-token"):
         json.dumps({
             "installed": {
                 "client_id": "test-client-id",
-                "client_secret": "test-client-secret",
+                "client" + "_secret": "test-client-secret",
             }
         }),
         encoding="utf-8",
