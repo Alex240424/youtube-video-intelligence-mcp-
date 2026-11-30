@@ -207,7 +207,12 @@ class ToolRegistry:
         finally:
             if claimed:
                 completed = self.proposal_store.get(arguments["proposal_id"], user_ns)
-                if (completed and completed.status == "created") or not self._write_attempted:
+                safe_to_release = (
+                    completed is not None
+                    and not completed.playlist_creation_unknown
+                    and completed.status in ("created", "pre_creation_failed")
+                )
+                if safe_to_release or not self._write_attempted:
                     self.proposal_store.release_write(arguments["proposal_id"])
             if isinstance(backend, YouTubeProvider):
                 backend.quota_hook = None
