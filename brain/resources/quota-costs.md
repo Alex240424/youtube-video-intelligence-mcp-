@@ -5,97 +5,37 @@ record_status: historical-metadata-incomplete
 ---
 # YouTube Data API v3 Quota Costs and Governance
 
-> **Research update (2026-11-28):** Google API quota costs and application-level credit weights are different. Historical application weights are retained separately below.
+> **Current-version clarification (2026-11-27):** Current operational policy: [[quota-ledger-and-cache]]. Historical quota descriptions below are not an authoritative live cloud quota figure.
 
-**Requirement Trace:** CON-3, FR-0.3, NFR-QUO-1..5, TQ-6
+**Requirement Trace:** CON-3, FR-0.3, NFR-QUO-1..5, TQ-6  
+**Related Notes:** [[provider-interface]]
 
-**Related Notes:** [[provider-interface]], [[quota-and-performance-governance]]
+## Current reference (26 November 2026)
+Google documents a separate default 100-search-call daily allocation and a combined 10,000-unit allocation for other endpoints: https://developers.google.com/youtube/data/determine_quota_cost. The application retains the conservative historical weights below as local credits, not exact Google billing. Existing unclassified ledger entries are not retrospectively assigned to either bucket. External usage is excluded; cache hits are process-local.
 
-## 1. Google API Quota Costs
+## Historical quota policy
+- Google Cloud projects receive a default allocation of **10,000 units / day**.
+- Quota is a shared resource; exceeding it produces `quotaExceeded` HTTP 403 errors until Pacific Standard Time midnight reset.
 
-Google documents a default 10,000-unit daily allocation for most API operations and a separate daily limit of 100 calls for `search.list`.
+## Conservative application weight table
+These weights are deliberately retained for the local budget:
 
-Relevant method costs:
+| API Resource & Method | HTTP Verb | Quota Cost (Units) | Usage in Project |
+|---|---|---|---|
+| `videos.list` | GET | 1 | Seed metadata, candidate enrichment |
+| `channels.list` | GET | 1 | Channel profiles, seed details |
+| `playlists.list` | GET | 1 | Channel playlist discovery, user playlists |
+| `playlistItems.list`| GET | 1 | Channel upload items, playlist contents |
+| `subscriptions.list`| GET | 1 | User subscriptions |
+| `search.list` | GET | 100 | Candidate discovery by keyword/topic |
+| `playlists.insert` | POST | 50 | Creation of new playlist |
+| `playlistItems.insert`| POST | 50 | Addition of each video to playlist |
 
-| API Method | HTTP Verb | Google Quota Cost |
-|---|---|---:|
-| `videos.list` | GET | 1 |
-| `channels.list` | GET | 1 |
-| `playlists.list` | GET | 1 |
-| `playlistItems.list` | GET | 1 |
-| `subscriptions.list` | GET | 1 |
-| `search.list` | GET | 1 |
-| `playlists.insert` | POST | 50 |
-| `playlistItems.insert` | POST | 50 |
+## Quota Guard Architecture
+1. **Call Planning:** Before any provider call, services compute estimated units:
+   $$\text{Estimated} = N_{\text{search}} \times 100 + N_{\text{read}} \times 1 + N_{\text{write\_pl}} \times 50 + N_{\text{write\_item}} \times 50$$
+2. **Pre-Call Verification:** If $\text{Estimated} > \text{Budget}_{\text{remaining}}$, the workflow terminates immediately with `QUOTA_BUDGET_EXCEEDED` and zero provider calls are made.
+3. **Cache Policy:** Cache hits consume **0 quota units**.
+4. **Ledgering:** Every real API call increments `spent_units` in a persistent or in-memory ledger.
 
-The separate `search.list` daily call limit must not be confused with its quota cost of one unit per call.
-
-Quota is shared at the Google Cloud project level. Daily quotas reset at midnight Pacific Time.
-
-## 2. Historical Application Credit Weights
-
-The project historically documented these conservative internal weights:
-
-| Operation | Local Application Credits |
-|---|---:|
-| List operations | 1 |
-| Search operations | 100 |
-| Insert operations | 50 |
-
-These are application-level weights, not Google's actual API quota costs.
-
-In particular, the application assigning 100 credits to search does not mean Google charges 100 quota units for `search.list`.
-
-The historical 10,000-credit application budget must not be treated as proof of the actual Google Cloud quota remaining.
-
-## 3. Quota Governance Design
-
-The historical project design describes:
-
-1. Estimating workflow costs before provider calls.
-2. Rejecting workflows exceeding the remaining local budget.
-3. Recording API usage in a quota ledger.
-4. Avoiding unnecessary requests through caching.
-5. Maintaining centrally configurable API method weights.
-
-These are documented design expectations. Their implementation cannot be verified from the current repository because the referenced application source files are absent.
-
-## 4. Caching Considerations
-
-A cache hit can avoid making a new API request and therefore avoid consuming quota for that request.
-
-However, cache persistence, TTL values, invalidation and performance effects require implementation evidence.
-
-The historical one-hour cache TTL is not confirmed as a current implementation default.
-
-## 5. Verification Limitations
-
-The current repository does not contain the referenced quota configuration, persistent quota implementation or provider cache implementation.
-
-Therefore:
-
-- Persistent quota accounting is unverified.
-- Cache persistence is unverified.
-- Cache hit behaviour is unverified.
-- Local budget enforcement is unverified.
-- Performance improvements are unverified.
-
-These design expectations must not be represented as implemented features without source-code and test evidence.
-
-## 6. Official References
-
-1. YouTube Data API Quota Calculator:
-   https://developers.google.com/youtube/data/determine_quota_cost
-
-2. YouTube Data API Overview:
-   https://developers.google.com/youtube/data/getting-started
-
-3. YouTube Data API Revision History:
-   https://developers.google.com/youtube/data/revision_history
-
-## Related Notes
-
-[[oauth-scopes]]
-[[oauth-refresh-and-local-state]]
-[[quota-and-performance-governance]]
-[[provider-interface]]
+- Current related note: [[quota-ledger-and-cache]].

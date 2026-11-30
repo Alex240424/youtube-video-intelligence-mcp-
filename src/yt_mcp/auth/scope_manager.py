@@ -22,26 +22,13 @@ TOOL_REQUIRED_SCOPES: dict[str, list[str]] = {
 
 def get_required_scopes_for_tool(tool_name: str) -> list[str]:
     """Return the exact minimal scopes required by a tool (SPEC-L3-01)."""
-    if tool_name not in TOOL_REQUIRED_SCOPES:
-        raise ValueError(f"Unknown tool: {tool_name}")
-    return TOOL_REQUIRED_SCOPES[tool_name].copy()
+    return TOOL_REQUIRED_SCOPES.get(tool_name, [])
 
 
 def has_sufficient_scopes(granted_scopes: Sequence[str], required_scopes: Sequence[str]) -> bool:
-    """Check whether granted OAuth scopes satisfy required scopes.
-
-    The YouTube force-ssl scope also satisfies readonly requirements.
-    A readonly scope does not satisfy write requirements.
-    """
+    """Check if granted scopes satisfy required scopes."""
     granted_set = set(granted_scopes)
-
-    for required in required_scopes:
-        if required in granted_set:
-            continue
-
-        if required == READ_SCOPE and WRITE_SCOPE in granted_set:
-            continue
-
-        return False
-
+    for req in required_scopes:
+        if req not in granted_set:
+            return False
     return True

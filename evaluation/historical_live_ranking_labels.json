@@ -1,0 +1,164 @@
+{
+  "source": "Historical live outputs only; labels are AI-assisted manual judgments, pending independent human review. Returned-list-only sample, no exhaustive candidate labels or recall claim.",
+  "cases": [
+    {
+      "kind": "video",
+      "seed": "aircAruvnKk",
+      "seed_title": "But what is a neural network? | Deep learning chapter 1",
+      "version": "1.3.1",
+      "source": "User-reported Phase 5 Claude live similar-video output, 2026-11-27; not independently retrieved",
+      "k": 5,
+      "results": [
+        {
+          "id": "jmmW0F0biz0",
+          "title": "Neural Networks Explained in 5 minutes",
+          "relevant": true,
+          "rationale": "Explicit neural network explainer"
+        },
+        {
+          "id": "IHZwWFHWa-w",
+          "title": "Gradient descent, how neural networks learn | Ch. 2",
+          "relevant": true,
+          "rationale": "Direct neural-network learning method"
+        },
+        {
+          "id": "kQl45ophSVQ",
+          "title": "Neural Networks explained in 60 seconds!",
+          "relevant": true,
+          "rationale": "Explicit neural network explainer"
+        },
+        {
+          "id": "mlk0rddP3L4",
+          "title": "How Neural Networks work in Machine Learning?",
+          "relevant": true,
+          "rationale": "Explicit neural network topic"
+        },
+        {
+          "id": "6M5VXKLf4D4",
+          "title": "Deep Learning | What is Deep Learning?",
+          "relevant": true,
+          "rationale": "Neural-network-related introductory deep learning"
+        }
+      ]
+    },
+    {
+      "kind": "channel",
+      "seed": "UCYO_jab_esuFRV4b17AJtAw",
+      "seed_title": "3Blue1Brown",
+      "version": "1.3.0",
+      "source": "fr2_v13_report.json (user-supplied live public metadata report)",
+      "k": 5,
+      "results": [
+        {
+          "id": "UCeYlekMuoY9mXkK9OYGeo0g",
+          "title": "41 days",
+          "score": 0.3097,
+          "relevant": true,
+          "rationale": "Calculus and real analysis",
+          "upload_examples": [
+            "Real analysis || Riemann integration || Problems in limit form",
+            "Real analysis || Riemann integration || Fundamental theorem of Integral Calculas"
+          ]
+        },
+        {
+          "id": "UCXWlx4Od8Ijm6Jm_VRn-Ciw",
+          "title": "rx_math",
+          "score": 0.2749,
+          "relevant": true,
+          "rationale": "Mathematical problems and calculus",
+          "upload_examples": [
+            "This Polynomial Gives ALL the Primes",
+            "Does a Function Equal its Taylor Series?"
+          ]
+        },
+        {
+          "id": "UCr7lmzIk63PZnBw3bezl-Mg",
+          "title": "The Math Sorcerer",
+          "score": 0.2637,
+          "relevant": true,
+          "rationale": "Mathematics education",
+          "upload_examples": [
+            "The Strange Thing About Mathematics",
+            "If You Are Struggling With Mathematics Remember This"
+          ]
+        },
+        {
+          "id": "UCNtOZ1eR5LUzu5DS_dGrxdw",
+          "title": "ThatMathThing",
+          "score": 0.2446,
+          "relevant": true,
+          "rationale": "Linear algebra, Fourier transforms and geometry",
+          "upload_examples": [
+            "Is ChatGPT good at math now?",
+            "How does matrix multiplication work"
+          ]
+        },
+        {
+          "id": "UC8butISFwT-Wl7EV0hUK0BQ",
+          "title": "freeCodeCamp.org",
+          "score": 0.2416,
+          "relevant": false,
+          "rationale": "Broad programming, only partial topical overlap; two reported classification errors",
+          "upload_examples": [
+            "Inside an AI Factory – Power, Cooling, and GPUs Explained",
+            "Python Algorithmic Trading Course – Massive, SnapTrade & Alpaca Integrations"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "channel",
+      "seed": "UC8butISFwT-Wl7EV0hUK0BQ",
+      "seed_title": "freeCodeCamp.org",
+      "version": "1.3.0",
+      "source": "fr2_programming_report.json (user-supplied live public metadata report)",
+      "k": 5,
+      "results": [
+        {
+          "id": "UCeINoEwlYCgkXNaLHBLfRlg",
+          "title": "Code With Sundram",
+          "score": 0.4654,
+          "relevant": true,
+          "rationale": "Programming and web development projects",
+          "upload_examples": [
+            "🌸 I Created a Beautiful Flower Using Python 🐍🔥 | CodeWithSundramYT #shorts",
+            "I Built a Modern Admin Dashboard Using HTML, CSS & JavaScript 🚀🔥 | @CodeWithSundramYT #shorts"
+          ]
+        },
+        {
+          "id": "UCWv7vMbMWH4-V0ZXdmDpPBA",
+          "title": "Programming with Mosh",
+          "score": 0.3634,
+          "relevant": true,
+          "rationale": "Programming and software-development tutorials",
+          "upload_examples": [
+            "Top Programming Languages to Learn in 2026 #ai #technology #codeprep #programming #coding #tech",
+            "Python Projects for Beginners – Master Problem-Solving! 🚀"
+          ]
+        },
+        {
+          "id": "UCB6dvaWu0N8uVq2yKsZ5s5g",
+          "title": "SuperSimpleDev",
+          "score": 0.3629,
+          "relevant": true,
+          "rationale": "Programming and web-development courses",
+          "upload_examples": [
+            "Git Tutorial for AI Coding (Super Simple)",
+            "JavaScript Tutorial Full Course - Beginner to Pro"
+          ]
+        },
+        {
+          "id": "UCMhDdEHfm-WYRRDcJCU-ohA",
+          "title": "Learn with Maktum",
+          "score": 0.2806,
+          "relevant": true,
+          "rationale": "Algorithms and computer systems education",
+          "upload_examples": [
+            "Operating System - Complete | One Shot | KREIS Computer Teacher Prep",
+            "Round Robin - CPU Scheduling Algorithm | Process Management | KREIS Computer Teacher Prep"
+          ]
+        }
+      ]
+    }
+  ]
+}

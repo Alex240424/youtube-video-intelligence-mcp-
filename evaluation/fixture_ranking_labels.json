@@ -1,0 +1,293 @@
+{
+  "source": "tests/fixtures/rich, AI-assisted metadata labels before evaluation; pending human review",
+  "cases": [
+    {
+      "kind": "video",
+      "seed": "synth_vid01",
+      "k": 5,
+      "rationale": "Quantum physics and quantum computing foundations; pure matrix drills and baking excluded.",
+      "labels": [
+        {
+          "id": "synth_vid02",
+          "title": "Schrodinger Equation and Potential Wells",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid03",
+          "title": "Linear Algebra for Quantum Computing",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid04",
+          "title": "Quantum Teleportation and Entanglement",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid05",
+          "title": "Baking Sourdough Bread at Home",
+          "relevant": false
+        },
+        {
+          "id": "synth_vid06",
+          "title": "Quantum States and Measurement",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid07",
+          "title": "Matrix Algebra Practice",
+          "relevant": false
+        },
+        {
+          "id": "synth_vid08",
+          "title": "Complex Numbers in Quantum Physics",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid09",
+          "title": "Quantum Probability and amplitudes",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid10",
+          "title": "Quantum Gates and Circuits",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid11",
+          "title": "Quantum Harmonic Oscillator",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid12",
+          "title": "Eigenvectors and Eigenvalues",
+          "relevant": false
+        },
+        {
+          "id": "synth_vid13",
+          "title": "Quantum Fourier Transform",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid14",
+          "title": "Quantum algorithms practice",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid15",
+          "title": "Quantum error correction",
+          "relevant": true
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "seed": "synth_vid03",
+      "k": 5,
+      "rationale": "Quantum computation or mathematical prerequisites including matrix algebra and eigenvectors; baking excluded.",
+      "labels": [
+        {
+          "id": "synth_vid01",
+          "title": "Quantum Mechanics and Wavefunctions Explained",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid02",
+          "title": "Schrodinger Equation and Potential Wells",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid04",
+          "title": "Quantum Teleportation and Entanglement",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid05",
+          "title": "Baking Sourdough Bread at Home",
+          "relevant": false
+        },
+        {
+          "id": "synth_vid06",
+          "title": "Quantum States and Measurement",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid07",
+          "title": "Matrix Algebra Practice",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid08",
+          "title": "Complex Numbers in Quantum Physics",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid09",
+          "title": "Quantum Probability and amplitudes",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid10",
+          "title": "Quantum Gates and Circuits",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid11",
+          "title": "Quantum Harmonic Oscillator",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid12",
+          "title": "Eigenvectors and Eigenvalues",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid13",
+          "title": "Quantum Fourier Transform",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid14",
+          "title": "Quantum algorithms practice",
+          "relevant": true
+        },
+        {
+          "id": "synth_vid15",
+          "title": "Quantum error correction",
+          "relevant": true
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "seed": "synth_vid05",
+      "k": 5,
+      "rationale": "Bread/baking only; every other video is mathematical or quantum educational content.",
+      "labels": [
+        {
+          "id": "synth_vid01",
+          "title": "Quantum Mechanics and Wavefunctions Explained",
+          "relevant": false
+        },
+        {
+          "id": "synth_vid02",
+          "title": "Schrodinger Equation and Potential Wells",
+          "relevant": false
+        },
+        {
+          "id": "synth_vid03",
+          "title": "Linear Algebra for Quantum Computing",
+          "relevant": false
+        },
+        {
+          "id": "synth_vid04",
+          "title": "Quantum Teleportation and Entanglement",
+          "relevant": false
+        },
+        {
+          "id": "synth_vid06",
+          "title": "Quantum States and Measurement",
+          "relevant": false
+        },
+        {
+          "id": "synth_vid07",
+          "title": "Matrix Algebra Practice",
+          "relevant": false
+        },
+        {
+          "id": "synth_vid08",
+          "title": "Complex Numbers in Quantum Physics",
+          "relevant": false
+        },
+        {
+          "id": "synth_vid09",
+          "title": "Quantum Probability and amplitudes",
+          "relevant": false
+        },
+        {
+          "id": "synth_vid10",
+          "title": "Quantum Gates and Circuits",
+          "relevant": false
+        },
+        {
+          "id": "synth_vid11",
+          "title": "Quantum Harmonic Oscillator",
+          "relevant": false
+        },
+        {
+          "id": "synth_vid12",
+          "title": "Eigenvectors and Eigenvalues",
+          "relevant": false
+        },
+        {
+          "id": "synth_vid13",
+          "title": "Quantum Fourier Transform",
+          "relevant": false
+        },
+        {
+          "id": "synth_vid14",
+          "title": "Quantum algorithms practice",
+          "relevant": false
+        },
+        {
+          "id": "synth_vid15",
+          "title": "Quantum error correction",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "kind": "channel",
+      "seed": "UC_synth_educational",
+      "k": 5,
+      "rationale": "Same broad mathematics/quantum educational domain; baking is dissimilar.",
+      "labels": [
+        {
+          "id": "UC_synth_quantum_lab",
+          "title": "Quantum Lab",
+          "relevant": true
+        },
+        {
+          "id": "UC_synth_baker",
+          "title": "The Daily Baker",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "kind": "channel",
+      "seed": "UC_synth_quantum_lab",
+      "k": 5,
+      "rationale": "Same broad mathematics/quantum educational domain; baking is dissimilar.",
+      "labels": [
+        {
+          "id": "UC_synth_educational",
+          "title": "Synthetic Education",
+          "relevant": true
+        },
+        {
+          "id": "UC_synth_baker",
+          "title": "The Daily Baker",
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "kind": "channel",
+      "seed": "UC_synth_baker",
+      "k": 5,
+      "rationale": "Same broad mathematics/quantum educational domain; baking is dissimilar.",
+      "labels": [
+        {
+          "id": "UC_synth_educational",
+          "title": "Synthetic Education",
+          "relevant": false
+        },
+        {
+          "id": "UC_synth_quantum_lab",
+          "title": "Quantum Lab",
+          "relevant": false
+        }
+      ]
+    }
+  ]
+}

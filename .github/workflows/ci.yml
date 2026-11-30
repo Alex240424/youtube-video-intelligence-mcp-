@@ -1,16 +1,55 @@
-name: Stage 1-2 CI (documentation foundation)
+name: PR CI (Offline Fixtures)
+
 on:
-  pull_request:
   push:
-    branches: [main]
+    branches: [ main, master ]
+  pull_request:
+
 permissions:
   contents: read
+
 jobs:
-  privacy-check:
+  validate-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      YT_PROVIDER: recorded
+      PYTHONPATH: src
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/secret_scanner.py
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt ruff
+
+      - name: Lint (syntax and undefined names)
+        run: ruff check --select E9,F63,F7,F82 src/yt_mcp scripts tests
+
+      - name: Run Secret & Personal Data Scanner (NFR-SEC-2, NFR-SEC-5)
+        run: python scripts/secret_scanner.py
+
+      - name: Run Agent Skills Frontmatter Validation (SK-1.1, SDLC 4)
+        run: python scripts/validate_skills.py
+
+      - name: Run Second Brain Validation (SB-1..6, SDLC 4)
+        run: python scripts/validate_brain.py
+
+      - name: Run Local-Check Suite (Build, Tests, Server Start, Read-Only Fetch) (SK-2, SDLC 3)
+        run: python scripts/local_check.py
+
+      - name: Run Pytest Suite (module-level and integration tests)
+        run: python -m pytest -q
+
+      - name: Recorded skill workflow evaluation
+        run: python scripts/phase5_verify.py
+
+      - name: Scratch Brain refinement evaluation
+        run: python scripts/phase5_refine_scratch.py
+

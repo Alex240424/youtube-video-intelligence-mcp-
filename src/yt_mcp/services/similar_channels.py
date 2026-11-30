@@ -119,10 +119,7 @@ def find_similar_channels_service(
     max_results: int = 10,
 ) -> tuple[dict[str, Any], list[CallRecord]]:
     """Bounded, topic-diverse discovery with independent upload evidence."""
-    config = get_config()
-    if type(max_results) is not int or not 1 <= max_results <= min(25, config.results.max):
-        raise ValueError("INVALID_INPUT: 'max_results' must be an integer between 1 and the configured maximum (at most 25).")
-    cfg = config.channels
+    cfg = get_config().channels
     calls: list[CallRecord] = []
     ref_type, ref_val = parse_provider_channel_ref(provider, channel_ref)
     resolved = provider.get_channels(**{ "id": {"ids": [ref_val]}, "handle": {"handle": ref_val}, "username": {"username": ref_val}}[ref_type])

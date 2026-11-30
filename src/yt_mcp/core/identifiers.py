@@ -20,12 +20,12 @@ ALLOWED_VIDEO_HOSTS = {
 
 def parse_video_ref(text: str) -> str:
     """Parse a video reference (raw ID or URL) into an 11-char video ID (SPEC-L4-01).
-
+    
     Raises ValueError with field='video' if invalid.
     """
     if not text:
         raise ValueError("Video reference cannot be empty")
-
+    
     text = text.strip()
     if VIDEO_ID_REGEX.match(text):
         return text
@@ -72,7 +72,7 @@ def parse_video_ref(text: str) -> str:
 
 def parse_channel_ref(text: str) -> tuple[str, str]:
     """Parse a channel reference into (type, value) where type in ('id', 'handle', 'username').
-
+    
     Raises ValueError if invalid or if legacy /c/ URL is provided.
     """
     if not text:
@@ -96,7 +96,7 @@ def parse_channel_ref(text: str) -> tuple[str, str]:
     if parsed.scheme not in ("http", "https") or parsed.username or parsed.password:
         raise ValueError("Use an official HTTP(S) YouTube URL.")
     host = (parsed.hostname or "").lower()
-    if host not in ALLOWED_VIDEO_HOSTS:
+    if host and host not in ALLOWED_VIDEO_HOSTS:
         raise ValueError(f"Invalid host '{parsed.hostname}'. Must be an official YouTube domain.")
 
     parts = parsed.path.strip("/").split("/")

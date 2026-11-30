@@ -12,7 +12,7 @@ DURATION_REGEX = re.compile(
 
 def parse_duration(iso: str | None) -> int | None:
     """Parse ISO 8601 duration string into integer seconds.
-
+    
     Returns None for missing, empty, unknown, PT0S, P0D, or malformed strings.
     Never raises an exception (SPEC-L4-02).
     """

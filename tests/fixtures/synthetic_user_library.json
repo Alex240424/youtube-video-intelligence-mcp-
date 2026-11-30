@@ -4,7 +4,7 @@
       "kind": "liked",
       "item_id": "synth_vid01",
       "title": "Quantum Mechanics and Wavefunctions Explained",
-      "channel_id": "UC0000000000000000000001",
+      "channel_id": "UC_synth_educational",
       "category_id": "28",
       "duration_seconds": 900,
       "added_at": "2024-01-12T12:00:00Z"
@@ -13,7 +13,7 @@
       "kind": "liked",
       "item_id": "synth_vid02",
       "title": "Schrodinger Equation and Potential Wells",
-      "channel_id": "UC0000000000000000000001",
+      "channel_id": "UC_synth_educational",
       "category_id": "28",
       "duration_seconds": 1200,
       "added_at": "2024-01-18T15:30:00Z"
@@ -21,10 +21,10 @@
   ],
   "subscriptions": [
     {
-      "channel_id": "UC0000000000000000000001",
+      "channel_id": "UC_synth_educational",
       "title": "Synthetic Education",
       "description": "Educational videos on mathematics, physics, and science.",
-      "handle": "@syntheticedu",
+      "handle": "syntheticedu",
       "topic_keywords": [
         "physics",
         "math",

@@ -2,62 +2,23 @@
 title: reliability-and-evaluation-gates
 date: 2026-11-27
 authors: [ChatGPT]
-tags: [technical-research, reliability, evaluation]
-record_status: historical-evidence-unverified
+tags: [technical-research, phase5]
 ---
 
-# Bounded Reliability and Evaluation Gates
+# Bounded reliability and evaluation gates
 
-**Requirement trace:** NFR-REL, NFR-PERF, NFR-SCAL, NFR-ACC, SK-3.5
-
+**Requirement trace:** NFR-REL, NFR-PERF, NFR-SCAL, NFR-ACC, TR-5, TR-6, TR-7, SK-3.5, TQ-7  
+**Sources:** config.toml [retry], [breaker], [http]; src/yt_mcp/providers/live.py; tests/test_phase4_compliance.py; docs/specifications/Youtube_MCP_SRS(6).pdf sections 4.3, 6–9; docs/v1_3_1_phase4_report.md  
 **Review:** AI-authored; team review and issue/PR references pending.
 
 ## Summary
+The live provider has bounded read retries, a process-local circuit breaker and HTTP phase timeouts. Retry scheduling defaults to 20 seconds, not a hard end-to-end deadline; writes are not automatically retried. The revised SRS requires performance, concurrency and labeled ranking evaluation plus recorded skill evaluations.
 
-The project's documented reliability direction includes:
+## Verification and limitations
+Offline tests and Windows local-check are established. Real per-tool latency, multi-authorized-user isolation, ranking evaluation and actual reviewed GitHub PRs remain open. Do not claim instructor sign-off.
 
-- Bounded retries for eligible read operations.
-- Circuit-breaker protection.
-- HTTP timeout controls.
-- Avoiding automatic retries of uncertain write operations.
-- Performance, concurrency and ranking evaluation.
-- Recorded skill evaluations.
+## Related knowledge
+[[local-check]] [[index]]
 
-These are documented design and evaluation topics, not verified implementation claims.
-
-## Verification Status
-
-The source files and test reports previously referenced by this note were not found in the current repository checkout.
-
-Consequently, the following remain unverified:
-
-- Live-provider retry and circuit-breaker implementation.
-- HTTP timeout configuration.
-- Offline test results.
-- Per-tool latency and performance measurements.
-- Multi-user isolation and quota-race test results.
-- Ranking evaluation results.
-- Phase 6 benchmark measurements and reported observations.
-
-Previously recorded benchmark and evaluation figures must be treated as historical, unverified claims until their original evidence is restored and reviewed.
-
-## Evaluation Gates
-
-Before claiming reliability or evaluation completion, verify:
-
-1. Relevant source implementation and configuration.
-2. Automated tests and their actual results.
-3. Performance measurements with reproducible evidence.
-4. Concurrency and quota-isolation tests.
-5. Ranking evaluation against labeled data.
-6. Skill evaluation records and independent review.
-
-## Related Knowledge
-
-- [[local-check]]
-- [[write-outcome-recovery]]
-- [[playlist-approval-invariant]]
-
-## Limitations
-
-This note does not establish that the listed reliability mechanisms are implemented, tested, or approved. Do not claim instructor sign-off or completed evaluation without supporting evidence.
+## Phase 6 evidence (2026-11-27)
+420 recorded benchmark calls across seven workflows; cold/warm raw measurements and provisional targets in evaluation/. Two mock-authorized sessions passed isolation and durable quota race checks; actual multi-user deployment remains partial. Labeled fixtures and historical live outputs were evaluated separately: sparse fixture FR-1 retrieval despite relevant labels, historical live FR-1 5/5 and FR-2 8/9 returned relevant. See docs/phase6_evaluation_report.md. No claim of live timing or agreed targets yet.

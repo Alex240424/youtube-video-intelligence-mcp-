@@ -19,9 +19,9 @@ def refresh_access_token(record: TokenRecord, store: TokenStore | None = None) -
         raise RuntimeError('AUTH_EXPIRED: Authorization changed. Restart the server.')
     if disk_record and not disk_record.is_expired():
         return disk_record
-    if not disk_record.refresh_token:
+    if not record.refresh_token:
         raise RuntimeError('AUTH_EXPIRED: No refresh token is available. Re-authorise the account.')
-    path = disk_record.client_secrets_path or os.environ.get('YT_OAUTH_CLIENT_SECRETS')
+    path = record.client_secrets_path or os.environ.get('YT_OAUTH_CLIENT_SECRETS')
     if not path:
         raise RuntimeError('AUTH_EXPIRED: Re-authorise once to enable automatic refresh.')
     try:
@@ -32,7 +32,7 @@ def refresh_access_token(record: TokenRecord, store: TokenStore | None = None) -
         response = httpx.post(
             'https://oauth2.googleapis.com/token',
             data={'client_id': client['client_id'], 'client_secret': client['client_secret'],
-                  'refresh_token': disk_record.refresh_token, 'grant_type': 'refresh_token'},
+                  'refresh_token': record.refresh_token, 'grant_type': 'refresh_token'},
             timeout=15.0, follow_redirects=False,
         )
         if response.status_code != 200:
@@ -42,20 +42,13 @@ def refresh_access_token(record: TokenRecord, store: TokenStore | None = None) -
         expires = int(body['expires_in'])
         if not isinstance(access, str) or not access or expires <= 0:
             raise ValueError('Invalid token response')
-        scope_value = body.get('scope')
-        if scope_value is not None and not isinstance(scope_value, str):
-            raise ValueError('Invalid scope in token response')
-        scopes = scope_value.split() if scope_value else list(record.scopes)
+        scopes = body['scope'].split() if body.get('scope') else list(record.scopes)
         if not set(scopes).issubset(set(record.scopes)):
             raise ValueError('Unexpected scope expansion')
-        new_record = TokenRecord(access_token=access, refresh_token=body.get('refresh_token') or disk_record.refresh_token,
+        new_record = TokenRecord(access_token=access, refresh_token=body.get('refresh_token') or record.refresh_token,
                                  scopes=scopes, issued_at=datetime.now(timezone.utc), expires_in=expires,
                                  client_secrets_path=str(p), authorization_id=record.session_id())
-        if not store.save_token_if_unchanged('anon', disk_record, new_record):
-            raise RuntimeError(
-                'AUTH_EXPIRED: Authorization changed during refresh. '
-                'Restart the server.'
-            )
+        store.save_token('anon', new_record)
         return new_record
     except (OSError, ValueError, TypeError, KeyError, httpx.HTTPError):
         raise RuntimeError('AUTH_EXPIRED: Automatic refresh failed. Re-authorise the account.') from None

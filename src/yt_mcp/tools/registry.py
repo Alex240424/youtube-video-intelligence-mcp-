@@ -1,4 +1,3 @@
-
 """Tool registry and adapters conforming to Layer 6 (SPEC-L6-01 to SPEC-L6-09)."""
 
 from __future__ import annotations
@@ -80,6 +79,8 @@ class ToolRegistry:
         self._spent = self._hits = 0
         self._active_tool = tool_name
         self._reservation = None
+        self._write_attempted = False
+        claimed = False
         backend = getattr(self.provider, 'provider', self.provider)
         try:
             err = next(Draft202012Validator(definition['inputSchema']).iter_errors(arguments), None)
@@ -89,16 +90,14 @@ class ToolRegistry:
                     missing = next((k for k in err.schema.get('required', []) if k not in err.instance), None)
                     if missing:
                         field = '.'.join([*map(str, err.absolute_path), missing])
-                if err.validator == 'additionalProperties' and isinstance(err.instance, dict):
+                if err.validator == 'additionalProperties'  and isinstance(err.instance, dict):
                     extra = sorted(set(err.instance) - set(err.schema.get('properties', {})))
                     if extra:
                         field = '.'.join([*map(str, err.absolute_path), extra[0]])
                 return error_response(ErrorCode.INVALID_INPUT, f'Invalid parameter ({err.validator}).', field=field, quota=QuotaInfo(remaining=self.quota_guard.remaining))
-
             for field in ('max_results', 'total_duration_seconds', 'min_video_seconds', 'max_video_seconds'):
                 if field in arguments and type(arguments[field]) is not int:
                     return error_response(ErrorCode.INVALID_INPUT, 'Expected an integer.', field=field, quota=QuotaInfo(remaining=self.quota_guard.remaining))
-
             if 'proposal_id' in arguments:
                 try:
                     parsed_id = UUID(arguments['proposal_id'])
@@ -106,107 +105,74 @@ class ToolRegistry:
                         raise ValueError()
                 except ValueError:
                     return error_response(ErrorCode.INVALID_INPUT, 'Expected a canonical UUID4 proposal ID.', field='proposal_id', quota=QuotaInfo(remaining=self.quota_guard.remaining))
-
             if 'confirmation_token' in arguments and not re.fullmatch(r'[a-f0-9]{64}', arguments['confirmation_token']):
                 return error_response(ErrorCode.PROPOSAL_INVALID, 'Invalid confirmation token format.', field='confirmation_token', quota=QuotaInfo(remaining=self.quota_guard.remaining))
-
             if 'language' in arguments and not re.fullmatch(r'[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*', arguments['language']):
                 return error_response(ErrorCode.INVALID_INPUT, 'Invalid language tag.', field='language', quota=QuotaInfo(remaining=self.quota_guard.remaining))
-
             if 'period_b' in arguments and 'period_a' not in arguments:
                 return error_response(ErrorCode.INVALID_INPUT, 'period_b requires period_a.', field='period_a', quota=QuotaInfo(remaining=self.quota_guard.remaining))
-
             if tool_name == 'analyze_playlist' and bool(arguments.get('proposal_id')) == bool(arguments.get('playlist_id')):
                 return error_response(ErrorCode.INVALID_INPUT, 'Supply exactly one playlist_id or proposal_id.', field='arguments', quota=QuotaInfo(remaining=self.quota_guard.remaining))
-
             for key in ('period_a', 'period_b'):
                 if key in arguments:
                     period = arguments[key]
                     try:
-                        dates = [datetime.fromisoformat(period[k].replace('Z', '+00:00')) for k in ('start', 'end') if k in period]
-                        if len(dates) == 2 and dates[0].replace(tzinfo=dates[0].tzinfo or timezone.utc) >= dates[1].replace(tzinfo=dates[1].tzinfo or timezone.utc):
+                        dates = [datetime.fromisoformat(period[k].replace('Z', '+00:00')) for k in ('start','end') if k in period]
+                        if len(dates)==2 and dates[0].replace(tzinfo=dates[0].tzinfo or timezone.utc) >= dates[1].replace(tzinfo=dates[1].tzinfo or timezone.utc):
                             raise ValueError()
                     except ValueError:
                         return error_response(ErrorCode.INVALID_INPUT, 'Invalid date range', field=key, quota=QuotaInfo(remaining=self.quota_guard.remaining))
-
             for field, parser in (("video", parse_video_ref), ("channel", lambda ref: parse_provider_channel_ref(self.provider, ref))):
                 if field in arguments:
                     try:
                         parser(arguments[field])
                     except ValueError:
                         return error_response(ErrorCode.INVALID_INPUT, f"Invalid YouTube {field} reference.", field=field, quota=QuotaInfo(remaining=self.quota_guard.remaining))
-
             if tool_name == 'plan_playlist':
                 for i, vid in enumerate(arguments.get('candidate_video_ids', [])):
                     if not VIDEO_ID_REGEX.fullmatch(vid) and not (isinstance(backend, RecordedProvider) and vid in backend._videos):
                         return error_response(ErrorCode.INVALID_INPUT, 'Invalid candidate video ID.', field=f'candidate_video_ids.{i}', quota=QuotaInfo(remaining=self.quota_guard.remaining))
-
             if tool_name == 'analyze_playlist' and 'playlist_id' in arguments:
                 if not re.fullmatch(r'(?:WL|LL|(?:PL|UU|LL|RD|FL|OL|UL|PU|UUL|UUM|UUS|UUP|UUA)[A-Za-z0-9_-]{1,148})', arguments['playlist_id']):
                     return error_response(ErrorCode.INVALID_INPUT, 'Invalid playlist ID.', field='playlist_id', quota=QuotaInfo(remaining=self.quota_guard.remaining))
-
             if tool_name == 'plan_playlist':
                 if not topic_tokens(arguments['topic']):
                     return error_response(ErrorCode.INVALID_INPUT, 'Topic needs at least one meaningful subject term.', field='topic', quota=QuotaInfo(remaining=self.quota_guard.remaining))
                 if arguments.get('min_video_seconds', get_config().planner.min_video_seconds) > arguments['max_video_seconds']:
                     return error_response(ErrorCode.INVALID_INPUT, 'Minimum video length exceeds maximum.', field='min_video_seconds', quota=QuotaInfo(remaining=self.quota_guard.remaining))
-
             cfg = get_config()
             costs = self.quota_guard.costs
             l, q, w = costs['list'], costs['search'], costs['insert']
             attempts = cfg.retry.max_attempts if isinstance(backend, YouTubeProvider) else 1
-            library_lists = 30 + (cfg.library.max_likes + 49) // 50 + cfg.library.max_playlists * (10 + (cfg.library.max_playlist_items + 49) // 50)
-
-            estimates = {
-                'get_video_details': l,
-                'find_similar_videos': cfg.similarity.max_searches * q + (11 + (cfg.similarity.max_candidates + 49) // 50) * l,
-                'find_similar_channels': cfg.channels.max_searches * q + (12 + 3 * cfg.channels.max_searches + 11 * cfg.channels.candidate_sampling) * l,
-                'recommend_videos': q + (library_lists + 32) * l,
-                'analyze_engagement': library_lists * l,
-                'plan_playlist': 2 * q + (cfg.planner.max_candidates + 49) // 50 * l,
-                'analyze_playlist': 12 * l if arguments.get('playlist_id') else 0,
-                'get_quota_status': 0,
-            }
-
+            library_lists = 30 + (cfg.library.max_likes+49)//50 + cfg.library.max_playlists*(10+(cfg.library.max_playlist_items+49)//50)
+            estimates = {'get_video_details': l, 'find_similar_videos': cfg.similarity.max_searches*q + (11 + (cfg.similarity.max_candidates+49)//50)*l,
+                         'find_similar_channels': cfg.channels.max_searches*q+(12+3*cfg.channels.max_searches+11*cfg.channels.candidate_sampling)*l, 'recommend_videos': q+(library_lists+32)*l,
+                         'analyze_engagement': library_lists*l, 'plan_playlist': 2*q+(cfg.planner.max_candidates+49)//50*l,
+                         'analyze_playlist': 12*l if arguments.get('playlist_id') else 0, 'get_quota_status': 0}
             if tool_name == 'create_playlist':
-                p = self.proposal_store.get_and_validate(
-                    arguments['proposal_id'],
-                    user_ns,
-                    arguments['confirmation_token'],
-                    allow_created=True,
-                )
+                p = self.proposal_store.get_and_validate(arguments['proposal_id'], user_ns, arguments['confirmation_token'], allow_created=True)
                 if p.status == 'partially_created' or p.playlist_creation_unknown:
-                    return error_response(
-                        ErrorCode.PROPOSAL_INVALID,
-                        'Previous write requires manual reconciliation.',
-                        details=write_receipt(p),
-                        quota=QuotaInfo(remaining=self.quota_guard.remaining),
-                    )
+                    return error_response(ErrorCode.PROPOSAL_INVALID, 'Previous write requires manual reconciliation.',
+                        details=write_receipt(p), quota=QuotaInfo(remaining=self.quota_guard.remaining))
                 if hasattr(self.proposal_store, "ensure_claim_available"):
                     self.proposal_store.ensure_claim_available(p.id, user_ns)
-                estimates[tool_name] = 0 if p.status == 'created' else l * attempts + w * (1 + len(p.videos))
-
-            reserve_units = estimates[tool_name] if tool_name == 'create_playlist' else estimates[tool_name] * attempts
+                estimates[tool_name] = 0 if p.status == 'created' else l*attempts + w*(1+len(p.videos))
+            reserve_units = estimates[tool_name] if tool_name == 'create_playlist' else estimates[tool_name]*attempts
             self._reservation = self.quota_guard.reserve(user_ns, reserve_units)
-
             if isinstance(backend, YouTubeProvider):
                 backend.require_tool_auth(tool_name)
-
             # Record each actual HTTP attempt, including failures and retries.
             if isinstance(backend, YouTubeProvider):
                 backend.quota_hook = self._charge_http
-
             if tool_name == 'create_playlist' and p.status != 'created':
-                if not p.videos or not all(
-                    x.get('met', True)
-                    for x in p.constraint_report.values()
-                    if isinstance(x, dict)
-                ):
+                if not p.videos or not all(x.get('met', True) for x in p.constraint_report.values() if isinstance(x, dict)):
                     raise ValueError('CONSTRAINTS_UNSATISFIABLE: revise the proposal before creation.')
-
+                if not self.approval(p.model_copy(deep=True)):
+                    raise ValueError('PROPOSAL_INVALID: Independent user approval required.')
+                if hasattr(self.proposal_store, 'claim_write'):
+                    claimed = self.proposal_store.claim_write(p.id,user_ns,arguments['confirmation_token'])
             response = handler(arguments, user_ns)
             return response.model_copy(update={'quota': QuotaInfo(spent=self._spent, remaining=self._projected_remaining(), cache_hits=self._hits)})
-
         except ValueError as ve:
             err_str = str(ve)
             code = ErrorCode.INVALID_INPUT
@@ -219,7 +185,6 @@ class ToolRegistry:
                 message=err_str,
                 quota=QuotaInfo(spent=self._spent, remaining=self._projected_remaining()),
             )
-
         except RuntimeError as exc:
             err_str = str(exc)
             code = ErrorCode.INTERNAL_ERROR
@@ -232,8 +197,7 @@ class ToolRegistry:
                 message=err_str,
                 quota=QuotaInfo(spent=self._spent, remaining=self._projected_remaining()),
             )
-
-        except Exception:
+        except Exception as e:
             return error_response(
                 code=ErrorCode.INTERNAL_ERROR,
                 message=f"Internal error executing tool '{tool_name}'.",
@@ -241,6 +205,15 @@ class ToolRegistry:
             )
 
         finally:
+            if claimed:
+                completed = self.proposal_store.get(arguments["proposal_id"], user_ns)
+                safe_to_release = (
+                    completed is not None
+                    and not completed.playlist_creation_unknown
+                    and completed.status in ("created", "pre_creation_failed")
+                )
+                if safe_to_release or not self._write_attempted:
+                    self.proposal_store.release_write(arguments["proposal_id"])
             if isinstance(backend, YouTubeProvider):
                 backend.quota_hook = None
             if self._reservation is not None:
@@ -259,6 +232,8 @@ class ToolRegistry:
         if hasattr(self.quota_guard, "charge_attempt"):
             self.quota_guard.charge_attempt(self._reservation, units, self._active_tool, action=action)
         self._spent += units
+        if action == "insert":
+            self._write_attempted = True
 
     def _build_quota_info(self, calls: list[CallRecord], tool_name: str, user_ns: str) -> QuotaInfo:
         actual_spent = sum(c.units for c in calls if not c.cache_hit)
@@ -417,12 +392,19 @@ class ToolRegistry:
             confirmation_token=token,
             user_ns=user_ns,
             write_scope_present=True,  # live scope verified at dispatch boundary
-            approval=self.approval,
         )
         quota = self._build_quota_info(calls, "create_playlist", user_ns)
         text = data.get("message") or f"Playlist {data.get('status')} at {data.get('playlist_url')} with {len(data.get('created_items', []))} items."
         if data.get('status') == 'not_created':
             return error_response(ErrorCode(data['error_code']), data['message'], retryable=False, quota=quota)
+        if data.get('status') == 'pre_creation_failed':
+            raw_code = data.get('playlist_creation_error') or data.get('error_code') or 'INVALID_INPUT'
+            try:
+                code = ErrorCode(raw_code)
+            except ValueError:
+                code = ErrorCode.INVALID_INPUT
+            return error_response(code, data['message'], retryable=True, quota=quota, details=data,
+                next_step='Retry create_playlist with the same proposal_id and confirmation_token.')
         if data.get('status') == 'partially_created':
             code = ErrorCode(data.get('playlist_creation_error') or 'PARTIAL_FAILURE')
             return error_response(code, data['message'], retryable=False, quota=quota, details=data,
@@ -449,9 +431,8 @@ class ToolRegistry:
     def _handle_get_quota_status(self, args: dict[str, Any], user_ns: str) -> ToolResponse:
         st = self.quota_guard.status(user_ns)
         st["cache"] = {
-            "hits_this_session": getattr(
-                self.provider, "hits_this_session", 0
-            ),
+            "hits_today": getattr(self.provider, "hits_today", 0),
+            "hits_this_session": getattr(self.provider, "hits_today", 0),
             "scope": "current_server_process",
         }
         cfg = get_config()

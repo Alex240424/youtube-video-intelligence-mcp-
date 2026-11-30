@@ -46,10 +46,10 @@ class FakeProvider:
             if isinstance(item, ProviderResult):
                 return item
             return ProviderResult(value=item, calls=[CallRecord(method=method, units=units)])
-
+        
         if self.strict:
             raise UnscriptedCall(f"Unscripted call to FakeProvider.{method} with params {params}")
-
+        
         return ProviderResult(value=default_val, calls=[CallRecord(method=method, units=units)])
 
     def get_videos(self, ids: Sequence[str]) -> ProviderResult[list[Video]]:

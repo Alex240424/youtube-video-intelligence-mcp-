@@ -76,135 +76,42 @@ class PersistentQuotaGuard:
             spent, held = self._totals(db, self._day())
             return max(0, self.daily_budget-spent-held)
 
-
     def reserve(self, user_ns, units):
-        if isinstance(units, bool) or not isinstance(units, int) or units < 0:
-            raise ValueError("Reservation units must be a non-negative integer.")
-
+        if units < 0:
+            raise ValueError('Reservation must be nonnegative')
         with self._transaction() as db:
             self._purge(db)
             day = self._day()
             spent, held = self._totals(db, day)
-
-            if units > self.daily_budget - spent - held:
-                raise RuntimeError(
-                    "BUDGET_INSUFFICIENT: Required workflow exceeds "
-                    "remaining local daily budget."
-                )
-
-            r = Reservation(
-                uuid.uuid4().hex,
-                user_ns,
-                units,
-                self._clock()
-            )
-
-            db.execute(
-                "INSERT INTO reservations(id, day, user_ns, units) "
-                "VALUES (?, ?, ?, ?)",
-                (r.id, day, user_ns, units)
-            )
+            if units > self.daily_budget-spent-held:
+                raise RuntimeError('BUDGET_INSUFFICIENT: Required workflow exceeds remaining local daily budget.')
+            r = Reservation(uuid.uuid4().hex, user_ns, units, self._clock())
+            db.execute('INSERT INTO reservations(id, day, user_ns, units) VALUES (?, ?, ?, ?)', (r.id, day, user_ns, units))
             return r
 
     def charge_attempt(self, reservation, units, tool, action=None):
         """Record a conservative attempt charge before network I/O."""
-
-        if isinstance(units, bool) or not isinstance(units, int) or units < 0:
-            raise ValueError("Attempt units must be a non-negative integer.")
-
         with self._transaction() as db:
-            row = db.execute(
-                "SELECT day, user_ns, units, charged "
-                "FROM reservations WHERE id=?",
-                (reservation.id,)
-            ).fetchone()
+            row = db.execute('SELECT day,user_ns,units,charged FROM reservations WHERE id=?', (reservation.id,)).fetchone()
+            if not row or not reservation.active or row[0] != self._day() or units < 0 or row[3]+units > row[2]:
+                raise RuntimeError('BUDGET_INSUFFICIENT: Reservation expired or exhausted; start a new request.')
+            db.execute('UPDATE reservations SET charged=charged+? WHERE id=?', (units, reservation.id))
+            db.execute('INSERT INTO charges(day,timestamp,tool,units,user_ns,action) VALUES (?,?,?,?,?,?)', (row[0], self._clock().isoformat(), tool, units, row[1], action))
 
-            if (
-                not row
-                or not reservation.active
-                or row[1] != reservation.user_ns
-                or row[2] != reservation.units
-                or row[0] != self._day()
-                or row[3] + units > row[2]
-            ):
-                raise RuntimeError(
-                    "BUDGET_INSUFFICIENT: Reservation expired, invalid "
-                    "or exhausted; start a new request."
-                )
-
-            db.execute(
-                "UPDATE reservations SET charged=charged+? WHERE id=?",
-                (units, reservation.id)
-            )
-
-            db.execute(
-                "INSERT INTO charges(day,timestamp,tool,units,user_ns,action) "
-                "VALUES (?,?,?,?,?,?)",
-                (
-                    row[0],
-                    self._clock().isoformat(),
-                    tool,
-                    units,
-                    row[1],
-                    action
-                )
-            )
-
-    def commit(self, reservation, actual, tool_name="unknown"):
-        if isinstance(actual, bool) or not isinstance(actual, int) or actual < 0:
-            raise ValueError("Actual units must be a non-negative integer.")
-
+    def commit(self, reservation, actual, tool_name='unknown'):
         with self._transaction() as db:
-            row = db.execute(
-                "SELECT day, user_ns, units, charged "
-                "FROM reservations WHERE id=?",
-                (reservation.id,)
-            ).fetchone()
-
-            if (
-                not row
-                or not reservation.active
-                or row[1] != reservation.user_ns
-                or row[2] != reservation.units
-            ):
-                raise ValueError("Inactive or invalid reservation.")
-
-            if row[0] != self._day():
-                raise RuntimeError("Reservation has expired.")
-
+            row = db.execute('SELECT day,user_ns,units,charged FROM reservations WHERE id=?', (reservation.id,)).fetchone()
+            if not row or not reservation.active:
+                raise ValueError('Inactive reservation')
             if actual != row[3]:
-                raise RuntimeError(
-                    "Quota attempt/commit mismatch; "
-                    "reservation held conservatively."
-                )
-
-            db.execute(
-                "DELETE FROM reservations WHERE id=?",
-                (reservation.id,)
-            )
-
+                # Only the durable per-attempt ledger is authoritative for live calls.
+                raise RuntimeError('Quota attempt/commit mismatch; reservation held conservatively.')
+            db.execute('DELETE FROM reservations WHERE id=?', (reservation.id,))
         reservation.active = False
 
     def release(self, reservation):
         with self._transaction() as db:
-            row = db.execute(
-                "SELECT user_ns, units FROM reservations WHERE id=?",
-                (reservation.id,)
-            ).fetchone()
-
-            if (
-                not row
-                or not reservation.active
-                or row[0] != reservation.user_ns
-                or row[1] != reservation.units
-            ):
-                raise ValueError("Inactive or invalid reservation.")
-
-            db.execute(
-                "DELETE FROM reservations WHERE id=?",
-                (reservation.id,)
-            )
-
+            db.execute('DELETE FROM reservations WHERE id=?', (reservation.id,))
         reservation.active = False
 
     def projected_remaining(self, reservation, spent):
