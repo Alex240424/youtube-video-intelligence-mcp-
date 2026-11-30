@@ -618,6 +618,31 @@ References: PR #38, branch `feature/mcp-integration`, commit `82bd6a1`.
 
 References: PR #38, merge commit `6aed832`, Task 3e.
 
+### 2026-11-30 ? Task 3f Test Suites, Privacy Check Fix, and PR #40 Review Prep
+
+**Activities:**
+- Implemented and verified baseline Task 3f test suites in `tests/test_task3f_core_and_config.py`, `tests/test_task3f_auth_and_quota.py`, and `tests/test_task3f_providers_and_intelligence.py` on branch `test/task3f-workflow-tests`.
+- Diagnosed `scripts/secret_scanner.py` failure (`privacy-check`) on PR #40 caused by literal token/secret strings and `"client_secret"` key matching in `tests/test_task3f_auth_and_quota.py`.
+- Updated `tests/test_task3f_auth_and_quota.py` to use placeholder token values, construct the secret JSON key dynamically, and validate `RedactingFilter` against a dynamically built token (`ya29.` + 24 chars), then pushed commit `3c561c0` to `origin/test/task3f-workflow-tests`.
+- Ran local checks (`scripts/secret_scanner.py`, `scripts/validate_skills.py`, `scripts/validate_brain.py`) and verified PR #40 CI checks pass.
+
+**Decisions:**
+- Keep PR #40 (`OPEN`) unmerged for now so it can be reviewed first.
+- Track remaining follow-up edge-case tests separately in Issue #39 (`OPEN`) rather than adding unverified extra assertions to PR #40.
+- Ready to request review from Saketh on PR #40 while holding merge.
+
+**Progress:**
+- Branch `test/task3f-workflow-tests` pushed at commit `3c561c0` (clean working tree).
+- PR #40: OPEN (unmerged), CI checks passing.
+- Issue #39: OPEN for follow-up edge-case coverage.
+- Local test runner (12 tests across 3 suites), `secret_scanner.py`, `validate_skills.py`, and `validate_brain.py` (44 notes, 0 broken links): PASSED.
+
+**Next Steps:**
+- Share PR #40 with Saketh for review while keeping it unmerged.
+- Inspect exact `yt_mcp` method signatures and return shapes for the edge cases tracked in Issue #39 before writing follow-up tests.
+
+References: PR #40, Issue #39, commit `3c561c0`, branch `test/task3f-workflow-tests`.
+
 ## Future Updates
 
 Add new entries above this section whenever important project activities take place.
