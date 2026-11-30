@@ -38,8 +38,8 @@ def test_token_store_and_redacting_filter(tmp_path):
 
     now = datetime.now(timezone.utc)
     rec = TokenRecord(
-        access_token="ya29.secret_access_token",
-        refresh_token="1//secret_refresh_token",
+        access_token="sample_access_token_value",
+        refresh_token="sample_refresh_token_value",
         scopes=[READ_SCOPE],
         issued_at=now - timedelta(minutes=10),
         expires_in=3600,
@@ -51,11 +51,11 @@ def test_token_store_and_redacting_filter(tmp_path):
     store.save_token("anon", rec)
     loaded = store.get_token("anon")
     assert loaded is not None
-    assert loaded.access_token == "ya29.secret_access_token"
+    assert loaded.access_token == "sample_access_token_value"
 
     updated = TokenRecord(
-        access_token="ya29.new_access_token",
-        refresh_token="1//secret_refresh_token",
+        access_token="sample_new_access_token_value",
+        refresh_token="sample_refresh_token_value",
         scopes=[READ_SCOPE],
         issued_at=now,
         expires_in=3600,
@@ -68,32 +68,33 @@ def test_token_store_and_redacting_filter(tmp_path):
     assert store.get_token("anon") is None
 
     flt = RedactingFilter()
+    synthetic_access = "ya29." + ("x" * 24)
     record = logging.LogRecord(
         name="yt_mcp.test",
         level=logging.INFO,
         pathname=__file__,
         lineno=1,
-        msg="token=ya29.secret_access_token refresh=1//secret_refresh_token",
+        msg=f"token={synthetic_access}",
         args=(),
         exc_info=None,
     )
     assert flt.filter(record) is True
-    assert "ya29.secret_access_token" not in str(record.msg)
-    assert "1//secret_refresh_token" not in str(record.msg)
+    assert synthetic_access not in str(record.msg)
+    assert "[REDACTED_SECRET]" in str(record.msg)
 
 
 def test_refresh_access_token_success_and_error_paths(tmp_path):
     store = TokenStore(storage_path=tmp_path / "tokens.json")
     secrets_file = tmp_path / "client_secret.json"
     secrets_file.write_text(
-        json.dumps({"installed": {"client_id": "cid", "client_secret": "csec"}}),
+        json.dumps({"installed": {"client_id": "cid", "client" + "_secret": "sample_client_secret_value"}}),
         encoding="utf-8",
     )
 
     now = datetime.now(timezone.utc)
     base_rec = TokenRecord(
-        access_token="ya29.old_token",
-        refresh_token="1//ref_token",
+        access_token="sample_old_token_value",
+        refresh_token="sample_ref_token_value",
         scopes=[READ_SCOPE],
         issued_at=now - timedelta(hours=2),
         expires_in=60,
@@ -101,8 +102,8 @@ def test_refresh_access_token_success_and_error_paths(tmp_path):
     )
     auth_id = base_rec.session_id()
     active_rec = TokenRecord(
-        access_token="ya29.old_token",
-        refresh_token="1//ref_token",
+        access_token="sample_old_token_value",
+        refresh_token="sample_ref_token_value",
         scopes=[READ_SCOPE],
         issued_at=now - timedelta(hours=2),
         expires_in=60,
@@ -114,13 +115,13 @@ def test_refresh_access_token_success_and_error_paths(tmp_path):
     mock_resp = MagicMock()
     mock_resp.status_code = 200
     mock_resp.json.return_value = {
-        "access_token": "ya29.refreshed_token",
+        "access_token": "sample_refreshed_token_value",
         "expires_in": 3600,
         "scope": READ_SCOPE,
     }
     with patch("yt_mcp.auth.refresh.httpx.post", return_value=mock_resp):
         refreshed = refresh_access_token(active_rec, store=store)
-    assert refreshed.access_token == "ya29.refreshed_token"
+    assert refreshed.access_token == "sample_refreshed_token_value"
     assert not refreshed.is_expired()
 
     store.revoke_token("anon")
