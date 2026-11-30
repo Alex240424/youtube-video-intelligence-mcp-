@@ -4,6 +4,7 @@ date: 2026-11-30
 branch: test/offline-ci
 status: pending-review
 related_prs:
+  - https://github.com/Alex240424/youtube-video-intelligence-mcp-/pull/41
   - https://github.com/Alex240424/youtube-video-intelligence-mcp-/pull/40
 related_issues:
   - https://github.com/Alex240424/youtube-video-intelligence-mcp-/issues/39
@@ -18,7 +19,7 @@ related_issues:
 - Keeping changes unmerged pending Saketh's review; avoiding duplicate PRs.
 
 ## Local Offline Check Results (`PYTHONPATH=src`, `YT_PROVIDER=recorded`)
-- `pip install -r requirements.txt ruff`: PASS (all requirements already satisfied in `.venv`, including `ruff 0.17.6` and `pytest 9.2.0` installed for test discovery).
+- `pip install -r requirements.txt ruff`: PASS (`pytest>=8.0.0` added to `requirements.txt` so clean CI runners install `pytest 9.2.0` alongside `ruff 0.17.6` and project dependencies).
 - `ruff check --select E9,F63,F7,F82 src/yt_mcp scripts tests`: PASS (`All checks passed!`).
 - `scripts/local_check.py`: PASS across Steps 1?5 (`Ran 219 tests in 2.693s ? OK (skipped=1)`).
 - `scripts/phase5_verify.py`: PASS (`5` `skill://` resources, `10` Phase 5 research notes, recorded workflow on server `1.3.1`, zero live API requests).
@@ -28,5 +29,5 @@ related_issues:
 - `scripts/secret_scanner.py`: PASS (`0 violations found`).
 
 ## GitHub Actions & Remaining Notes
-- Push `test/offline-ci`, verify `validate-and-test` succeeds in GitHub Actions, and record the run URL/status here once available.
-- PR #40 (`https://github.com/Alex240424/youtube-video-intelligence-mcp-/pull/40`) currently targets `test/task3f-workflow-tests`; reconcile/close it once the `test/offline-ci` PR is open so only one active PR is reviewed without merging early.
+- Opened PR #41 (`https://github.com/Alex240424/youtube-video-intelligence-mcp-/pull/41`) on `test/offline-ci` targeting `main` (`OPEN`, unmerged, reviewer `Alex240424`) and closed PR #40 (`https://github.com/Alex240424/youtube-video-intelligence-mcp-/pull/40`) as superseded.
+- GitHub Actions run `46406944088` (`https://github.com/Alex240424/youtube-video-intelligence-mcp-/actions/runs/46406944088`) failed `validate-and-test` in `scripts/local_check.py` due to `ModuleNotFoundError: No module named 'pytest'` because `pytest` was missing from `requirements.txt`; added `pytest>=8.0.0` to `requirements.txt` and pushed a follow-up commit to re-run `validate-and-test`.
