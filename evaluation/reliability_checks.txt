@@ -1,0 +1,20 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Python312\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: [LOCAL_USER_PROFILE]\Downloads\YouTube_MCP_Team
+configfile: pyproject.toml
+plugins: anyio-4.11.0, hypothesis-6.170.15
+collecting ... collected 8 items
+
+tests/test_phase4_compliance.py::ReliabilityTests::test_circuit_breaker_no_http_when_open PASSED [ 12%]
+tests/test_phase4_compliance.py::ReliabilityTests::test_configured_timeout PASSED [ 25%]
+tests/test_phase4_compliance.py::ReliabilityTests::test_http_negative_matrix 
+tests/test_phase4_compliance.py::ReliabilityTests::test_http_negative_matrix PASSED [ 37%]
+tests/test_phase4_compliance.py::ReliabilityTests::test_negative_deleted_video PASSED [ 50%]
+tests/test_phase4_compliance.py::ReliabilityTests::test_read_scope_cannot_write PASSED [ 62%]
+tests/test_phase4_compliance.py::ReliabilityTests::test_retry_deadline_stops_before_second_attempt PASSED [ 75%]
+tests/test_phase4_compliance.py::ReliabilityTests::test_retry_success_resets_breaker PASSED [ 87%]
+tests/test_phase6_evaluation.py::EvaluationTests::test_network_timeout_retry_bounded PASSED [100%]
+
+==================== 8 passed, 6 subtests passed in 0.81s =====================
