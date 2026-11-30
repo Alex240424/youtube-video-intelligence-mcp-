@@ -2,7 +2,7 @@
 platform win32 -- Python 3.12.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Python312\python.exe
 cachedir: .pytest_cache
 hypothesis profile 'default'
-rootdir: C:\Users\91939\Downloads\YouTube_MCP_Team
+rootdir: [LOCAL_USER_PROFILE]\Downloads\YouTube_MCP_Team
 configfile: pyproject.toml
 plugins: anyio-4.11.0, hypothesis-6.170.15
 collecting ... collected 8 items

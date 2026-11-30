@@ -118,7 +118,7 @@ class AnalyticsTests(unittest.TestCase):
         p=RecordedProvider(FIXTURES)
         v=p.get_videos(['synth_vid01']).value[0]
         ch=p.get_channels(handle='@syntheticedu').value[0]
-        rows=[UserItem(kind='liked',video=v,added_at=None),UserItem(kind='subscription',channel=ch,added_at=NOW),UserItem(kind='liked',video=None,added_at=NOW)]
+        rows=[UserItem(kind='liked',video=v,added_at=None),UserItem(kind='subscription',channel=ch,added_at=NOW),UserItem(kind='liked',video=None,video_id='synth_miss1',added_at=NOW)]
         result=compute_engagement_summary(rows,'all','month',NOW)
         self.assertEqual(result['entry_counts']['video_entries'],2)
         self.assertEqual(result['entry_counts']['subscription_entries'],1)

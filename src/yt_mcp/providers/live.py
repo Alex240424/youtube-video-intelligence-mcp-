@@ -28,7 +28,7 @@ def windows_user_api_key():
 from yt_mcp.config import get_config
 from yt_mcp.auth.token_store import TokenStore
 from yt_mcp.auth.refresh import refresh_access_token
-from yt_mcp.auth.scope_manager import READ_SCOPE, WRITE_SCOPE, get_required_scopes_for_tool
+from yt_mcp.auth.scope_manager import get_required_scopes_for_tool, has_sufficient_scopes
 from typing import Any, Optional, Sequence
 import httpx
 from yt_mcp.models.untrusted import UntrustedText
@@ -91,7 +91,7 @@ class YouTubeProvider:
         if not required:
             return
         self._ensure_access_token()
-        if not all(scope in self.scopes or (scope == READ_SCOPE and WRITE_SCOPE in self.scopes) for scope in required):
+        if not has_sufficient_scopes(self.scopes, required):
             raise RuntimeError('INSUFFICIENT_SCOPE: Required OAuth scope missing.')
 
     def _headers(self, requires_auth: bool = False) -> dict[str, str]:
@@ -378,6 +378,7 @@ class YouTubeProvider:
         next_page = None
 
         seen_pages = set()
+        missing_id = False
         while len(entries) < max_items and len(calls) < 10:
             params: dict[str, Any] = {
                 "part": "snippet,contentDetails",
@@ -395,6 +396,7 @@ class YouTubeProvider:
                 cd = item.get("contentDetails", {})
                 vid = cd.get("videoId") or snip.get("resourceId", {}).get("videoId")
                 if not vid:
+                    missing_id = True
                     continue
                 pub_dt = parse_timestamp(snip.get("publishedAt"))
                 entries.append(PlaylistEntry(
@@ -412,7 +414,7 @@ class YouTubeProvider:
                 break
             seen_pages.add(next_page)
 
-        return ProviderResult(value=entries[:max_items], calls=calls, page_count=len(calls), truncated=bool(next_page) or len(entries) > max_items)
+        return ProviderResult(value=entries[:max_items], calls=calls, page_count=len(calls), truncated=missing_id or bool(next_page) or len(entries) > max_items)
 
     def list_own_playlists(self) -> ProviderResult[list[PlaylistSummary]]:
         params = {"part": "snippet,contentDetails,status", "mine": "true"}
@@ -442,11 +444,15 @@ class YouTubeProvider:
         vids = []
         raw_items = []
         for it in rows:
-            vid = it.get("contentDetails", {}).get("videoId")
-            dt = parse_timestamp(it.get("snippet", {}).get("publishedAt"))
+            snip = it.get("snippet", {})
+            vid = it.get("contentDetails", {}).get("videoId") or snip.get("resourceId", {}).get("videoId")
+            dt = parse_timestamp(snip.get("publishedAt"))
+            if not vid:
+                # No original identity is available; report incomplete coverage.
+                truncated = True
+                continue
             raw_items.append((vid, dt))
-            if vid:
-                vids.append(vid)
+            vids.append(vid)
 
         # Batch fetch video metadata
         vid_map = {}
@@ -457,7 +463,7 @@ class YouTubeProvider:
 
         for vid, dt in raw_items:
             v = vid_map.get(vid)
-            items.append(UserItem(kind=kind, video=v, channel=None, added_at=dt, source_playlist_id=playlist_id))
+            items.append(UserItem(kind=kind, video_id=vid, video=v, channel=None, added_at=dt, source_playlist_id=playlist_id))
 
         return ProviderResult(value=items, calls=calls, page_count=page_count, truncated=truncated)
 
@@ -469,13 +475,16 @@ class YouTubeProvider:
             snip = it.get("snippet", {})
             dt = parse_timestamp(snip.get("publishedAt"))
             ch_id = snip.get("resourceId", {}).get("channelId", "")
+            if not ch_id:
+                truncated = True
+                continue
             ch = Channel(
                 id=ch_id,
                 title=UntrustedText(snip.get("title", "")),
                 description=UntrustedText(snip.get("description", "")),
                 uploads_playlist_id=f"UU{ch_id[2:]}" if len(ch_id) > 2 else "",
             )
-            items.append(UserItem(kind="subscription", video=None, channel=ch, added_at=dt))
+            items.append(UserItem(kind="subscription", video=None, channel=ch, channel_id=ch_id, added_at=dt))
         return ProviderResult(value=items, calls=calls, page_count=len(calls), truncated=truncated)
 
     def get_own_channel(self) -> ProviderResult[Channel | None]:

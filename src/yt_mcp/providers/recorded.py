@@ -172,19 +172,19 @@ class RecordedProvider:
         # Match actual fixture membership, not the entire video catalog.
         raw = next((p for p in self._user_library.get('playlists', []) if p.get('id', p.get('playlist_id')) == playlist_id), None)
         if raw is not None:
-            selected = [(vid, self._videos[vid]) for vid in raw.get('items', []) if vid in self._videos]
+            selected = [(vid, self._videos.get(vid)) for vid in raw.get('items', [])]
         else:
             selected = [(vid,v) for vid,v in self._videos.items() if 'UU'+v.channel_id[2:] == playlist_id]
         entries = []
         for i, (vid, v) in enumerate(selected[:max_items]):
             entries.append(PlaylistEntry(
                 video_id=vid,
-                title=v.title,
-                channel_id=v.channel_id,
-                channel_title=v.channel_title,
-                duration_seconds=v.duration_seconds,
+                title=v.title if v else UntrustedText("Unavailable video"),
+                channel_id=v.channel_id if v else "",
+                channel_title=v.channel_title if v else UntrustedText(""),
+                duration_seconds=v.duration_seconds if v else None,
                 position=i,
-                added_at=v.published_at,
+                added_at=v.published_at if v else None,
             ))
         return ProviderResult(value=entries, calls=[CallRecord(method="playlistItems.list", units=1)])
 
@@ -207,10 +207,12 @@ class RecordedProvider:
         raw_likes = self._user_library.get("likes", [])
         items = []
         for l in raw_likes[:max_items]:
-            v = self._videos.get(l.get("video_id", l.get("item_id")))
+            video_id = l.get("video_id") or l.get("item_id")
+            v = self._videos.get(video_id)
             dt = datetime.fromisoformat(l["added_at"].replace("Z", "+00:00"))
             items.append(UserItem(
                 kind="liked",
+                video_id=video_id,
                 video=v,
                 channel=None,
                 added_at=dt,
@@ -226,6 +228,7 @@ class RecordedProvider:
             dt = datetime.fromisoformat(s["added_at"].replace("Z", "+00:00")) if s.get("added_at") else None
             items.append(UserItem(
                 kind="subscription",
+                channel_id=s["channel_id"],
                 video=None,
                 channel=ch,
                 added_at=dt,
@@ -259,6 +262,13 @@ class RecordedProvider:
         playlist_id: str,
         video_id: str,
     ) -> ProviderResult[None]:
-        if playlist_id in self._created_playlists:
-            self._created_playlists[playlist_id]["items"].append(video_id)
+        playlist = self._created_playlists.get(playlist_id)
+        if playlist is None:
+            playlist = next((item for item in self._user_library.get("playlists", [])
+                             if item.get("id", item.get("playlist_id")) == playlist_id), None)
+        if playlist is None:
+            raise ValueError("NOT_FOUND_OR_PRIVATE: Playlist not found.")
+        playlist.setdefault("items", []).append(video_id)
+        if playlist_id not in self._created_playlists:
+            playlist["item_count"] = len(playlist["items"])
         return ProviderResult(value=None, calls=[CallRecord(method="playlistItems.insert", units=50)])

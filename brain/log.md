@@ -660,7 +660,8 @@ References: Issue #39, PR #40 (superseded by `test/offline-ci`), `brain/projects
 - Cross-namespace proposal access denied.
 - Reliability tests: 8 passed, 6 subtests passed.
 - Secret scanner: PASS, zero violations.
-- Both concurrency JSON files matched.
+- Both concurrency JSON files matched byte-for-byte and are treated as one preserved evidence record, not two independent runs.
+- The reviewer independently reproduced the mock concurrency results.
 - Reliability evidence encoding normalized to UTF-8.
 - Real multi-authorized-user deployment remains unverified.
 
@@ -671,6 +672,68 @@ References: Issue #39, PR #40 (superseded by `test/offline-ci`), `brain/projects
 - Submit the Task 4a PR and request Dhanush's review.
 
 References: Issue #42, branch `test/security-verification`, scripts/phase6_concurrency.py, scripts/secret_scanner.py.
+
+### 2026-11-30 - Stage 3 Integration Regression Corrections
+
+**Activities:**
+- Conducted independent Task 4a review of PR #43 at commit f730a92.
+- Reproduced the submitted mock concurrency and reliability evidence.
+- Identified seven failed targeted regression checks affecting previously
+  reviewed Task 3b and Task 3c protections.
+- Obtained team agreement for Dhanush to implement the corrections.
+- Restored the protections on local branch `fix/stage3-regressions`.
+- Added 25 permanent automated regression test cases.
+
+**Decisions:**
+- Preserve the integrated Stage 3 architecture and existing functionality.
+- Restore cross-process token-store locking and conditional OAuth refresh
+  persistence.
+- Restore reservation integrity and enforce committed quota limits.
+- Restore consistent OAuth scope hierarchy.
+- Reject invalid simulated playlist insertion targets.
+- Preserve unavailable video and channel identifiers.
+- Restore UserItem association and kind validation.
+- Correct recommendation cold-start counting and known-video exclusion.
+- Restore direct service input validation.
+- Use synthetic fixtures, temporary state and mocked HTTP for verification.
+
+**Progress:**
+- Initial targeted regression checks: 7 failed.
+- New permanent regression tests: 25 passed in 1.82 seconds.
+- Full pytest suite: 261 passed, 1 skipped, 68 subtests passed
+  in 11.34 seconds.
+- Previous integrated baseline: 236 passed, 1 skipped.
+- Mock concurrency: 40 requests, 22 credits, 18 cache hits,
+  zero outstanding reservations.
+- Quota race: 1 admitted, 1 rejected, 8 credits spent,
+  2 credits remaining.
+- Cross-namespace proposal access denied.
+- Secret scanner: zero violations.
+- Ruff lint: passed.
+- Local-check: all five verification steps passed.
+- Second Brain: 45 notes, zero broken links at pre-documentation check.
+- Agent Skills: all five validated.
+- Phase 5 recorded workflow verification: passed.
+- Scratch Brain refinement: passed.
+- All corrections locally verified on Windows with Python 3.12.10.
+
+**Next Steps:**
+- Integrate the verified corrections into the official repository
+  according to the team-agreed workflow.
+- Verify remote CI after integration.
+- Complete Task 4a review and proceed to Task 4b.
+- Retain real multi-user deployment and broader live verification
+  as unverified limitations.
+
+No real OAuth credentials, live YouTube requests or external playlist
+writes were used during regression verification. The Windows token-store
+tests do not establish exhaustive cross-process contention coverage.
+Local scanner success does not establish the absence of every possible
+secret or personal-data exposure.
+
+References: PR #32, PR #34, PR #43,
+`tests/test_stage3_restored_regressions.py`,
+`docs/defect_log.md`.
 
 ## Future Updates
 
@@ -691,4 +754,3 @@ Use this format:
 
 **Next Steps:**
 -
-

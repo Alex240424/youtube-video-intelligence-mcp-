@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone, timedelta
+from contextlib import contextmanager
 import json
 import logging
 import os
@@ -94,6 +95,49 @@ class TokenStore:
         self._tokens: dict[str, TokenRecord] = {}
         self._load()
 
+    @contextmanager
+    def _file_lock(self):
+        """Acquire a cross-process lock for token-store operations."""
+        self.storage_path.parent.mkdir(parents=True, exist_ok=True)
+        lock_path = self.storage_path.with_name(
+            self.storage_path.name + ".lock"
+        )
+
+        with open(lock_path, "a+b") as lock_file:
+            if os.name == "nt":
+                import msvcrt
+
+                lock_file.seek(0)
+                if not lock_file.read(1):
+                    lock_file.seek(0)
+                    lock_file.write(b"\x00")
+                    lock_file.flush()
+
+                lock_file.seek(0)
+                msvcrt.locking(
+                    lock_file.fileno(), msvcrt.LK_LOCK, 1
+                )
+                try:
+                    yield
+                finally:
+                    lock_file.seek(0)
+                    msvcrt.locking(
+                        lock_file.fileno(), msvcrt.LK_UNLCK, 1
+                    )
+            else:
+                import fcntl
+
+                fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+                try:
+                    yield
+                finally:
+                    fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+
+    def _reload_locked(self) -> None:
+        """Reload persisted state while holding the file lock."""
+        self._tokens = {}
+        self._load()
+
     def _load(self) -> None:
         if self.storage_path.is_file():
             try:
@@ -143,13 +187,56 @@ class TokenStore:
             raise RuntimeError("Could not save token securely")
 
     def get_token(self, user_ns: str) -> Optional[TokenRecord]:
-        return self._tokens.get(user_ns)
+        with self._file_lock():
+            self._reload_locked()
+            return self._tokens.get(user_ns)
 
     def save_token(self, user_ns: str, token: TokenRecord) -> None:
-        self._tokens[user_ns] = token
-        self._save()
+        with self._file_lock():
+            self._reload_locked()
+            previous = self._tokens.get(user_ns)
+            self._tokens[user_ns] = token
+            try:
+                self._save()
+            except Exception:
+                if previous is None:
+                    self._tokens.pop(user_ns, None)
+                else:
+                    self._tokens[user_ns] = previous
+                raise
+
+    def save_token_if_unchanged(
+        self,
+        user_ns: str,
+        expected: TokenRecord,
+        replacement: TokenRecord,
+    ) -> bool:
+        """Save only if the persisted token still matches the expected snapshot."""
+        with self._file_lock():
+            self._reload_locked()
+            current = self._tokens.get(user_ns)
+
+            if current != expected:
+                return False
+
+            self._tokens[user_ns] = replacement
+            try:
+                self._save()
+            except Exception:
+                self._tokens[user_ns] = current
+                raise
+
+            return True
 
     def revoke_token(self, user_ns: str) -> None:
-        if user_ns in self._tokens:
-            del self._tokens[user_ns]
-            self._save()
+        with self._file_lock():
+            self._reload_locked()
+            if user_ns not in self._tokens:
+                return
+
+            previous = self._tokens.pop(user_ns)
+            try:
+                self._save()
+            except Exception:
+                self._tokens[user_ns] = previous
+                raise
