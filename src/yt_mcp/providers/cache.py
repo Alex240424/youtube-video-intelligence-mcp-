@@ -28,7 +28,7 @@ class MemoryCache:
         self.private_ttl = private_ttl
         self.search_ttl = search_ttl
         self.store: dict[str, tuple[float, Any]] = {}
-        self.hits_this_session: int = 0
+        self.hits_today: int = 0
 
     def _hash_key(self, prefix: str, data: Any, user_ns: str | None = None) -> str:
         canonical = json.dumps(data, sort_keys=True)
@@ -48,7 +48,7 @@ class MemoryCache:
         if key in self.store:
             exp, val = self.store[key]
             if now < exp:
-                self.hits_this_session += 1
+                self.hits_today += 1
                 return val
             del self.store[key]
         return None
@@ -69,7 +69,7 @@ class MemoryCache:
             del self.store[k]
 
     def get_videos(self, ids: Sequence[str]) -> ProviderResult[list[Video]]:
-        key = self._hash_key("videos", list(ids))
+        key = self._hash_key("videos", sorted(ids))
         cached = self.get(key)
         if cached is not None:
             return ProviderResult(value=cached, calls=[CallRecord(method="videos.list", units=0, cache_hit=True)])
@@ -85,7 +85,7 @@ class MemoryCache:
         handle: str | None = None,
         username: str | None = None,
     ) -> ProviderResult[list[Channel]]:
-        key = self._hash_key("channels", {"ids": list(ids) if ids else None, "handle": handle, "user": username})
+        key = self._hash_key("channels", {"ids": sorted(ids) if ids else None, "handle": handle, "user": username})
         cached = self.get(key)
         if cached is not None:
             return ProviderResult(value=cached, calls=[CallRecord(method="channels.list", units=0, cache_hit=True)])

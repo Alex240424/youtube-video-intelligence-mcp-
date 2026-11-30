@@ -1,29 +1,29 @@
 [
   {
-    "channel_id": "UC0000000000000000000001",
+    "channel_id": "UC_synth_educational",
     "title": "Synthetic Education",
     "description": "Educational videos on mathematics, physics, and science.",
-    "handle": "@syntheticedu",
+    "handle": "syntheticedu",
     "topic_keywords": ["physics", "math", "quantum", "science"],
     "country": "US",
     "subscriber_count": 500000,
     "video_count": 120
   },
   {
-    "channel_id": "UC0000000000000000000002",
+    "channel_id": "UC_synth_quantum_lab",
     "title": "Quantum Lab",
     "description": "Advanced research and tutorials on quantum computing and physics.",
-    "handle": "@quantumlab",
+    "handle": "quantumlab",
     "topic_keywords": ["quantum", "computing", "algorithms", "physics"],
     "country": "CA",
     "subscriber_count": 250000,
     "video_count": 85
   },
   {
-    "channel_id": "UC0000000000000000000003",
+    "channel_id": "UC_synth_baker",
     "title": "The Daily Baker",
     "description": "Artisan bread baking, sourdough, and pastry techniques.",
-    "handle": "@dailybaker",
+    "handle": "dailybaker",
     "topic_keywords": ["baking", "bread", "cooking", "recipes"],
     "country": "GB",
     "subscriber_count": 100000,

@@ -3,11 +3,7 @@
 from __future__ import annotations
 
 import math
-from typing import Any, Sequence
-
-
-def _is_strict_int(val: Any) -> bool:
-    return isinstance(val, int) and not isinstance(val, bool)
+from typing import Any, Dict, List, Sequence, Tuple
 
 
 def select_playlist(
@@ -22,23 +18,9 @@ def select_playlist(
     min_relevance: float = 0.0,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Select a duration-feasible subset by exact-second bounded knapsack."""
-    if not _is_strict_int(total_seconds) or total_seconds <= 0:
-        raise ValueError("INVALID_INPUT: total_seconds must be a positive integer.")
-    if not _is_strict_int(max_video_seconds) or max_video_seconds <= 0:
-        raise ValueError("INVALID_INPUT: max_video_seconds must be a positive integer.")
-    if not _is_strict_int(min_video_seconds) or min_video_seconds <= 0:
-        raise ValueError("INVALID_INPUT: min_video_seconds must be a positive integer.")
     if min_video_seconds > max_video_seconds:
         raise ValueError("INVALID_INPUT: Minimum video duration exceeds maximum; choose an explicit lower minimum.")
-    if not _is_strict_int(max_candidates) or max_candidates <= 0:
-        raise ValueError("INVALID_INPUT: max_candidates must be a positive integer.")
-    if isinstance(tolerance, bool) or not isinstance(tolerance, (int, float)) or not math.isfinite(tolerance) or tolerance < 0:
-        raise ValueError("INVALID_INPUT: tolerance must be a finite non-negative number.")
-    if isinstance(min_relevance, bool) or not isinstance(min_relevance, (int, float)) or not math.isfinite(min_relevance) or min_relevance < 0:
-        raise ValueError("INVALID_INPUT: min_relevance must be a finite non-negative number.")
-    if unknown_language_policy not in ("exclude", "allow_uncertain", "include_unknown"):
-        raise ValueError("INVALID_INPUT: Invalid unknown_language_policy.")
-
+    # 1. Hard filters in order
     unknown_duration_count = 0
     excluded_too_long_count = 0
     wrong_language_count = 0
@@ -49,10 +31,12 @@ def select_playlist(
 
     for item in candidates:
         dur = item.get("duration_seconds")
-        if not _is_strict_int(dur) or dur <= 0:
+        # Exclude unknown duration (None, 0)
+        if dur is None or dur <= 0:
             unknown_duration_count += 1
             continue
 
+        # Exclude duration > M (inclusive: dur <= M is kept)
         if dur > max_video_seconds:
             excluded_too_long_count += 1
             continue
@@ -64,11 +48,10 @@ def select_playlist(
             excluded_low_relevance += 1
             continue
 
+        # Language filtering
         item_lang = item.get("language")
         if language is not None:
             norm_req_lang = language.strip().lower().split("-")[0]
-            if not norm_req_lang:
-                raise ValueError("INVALID_INPUT: language cannot be blank.")
             if item_lang is None:
                 if unknown_language_policy == "exclude":
                     unknown_language_excluded_count += 1
@@ -77,7 +60,7 @@ def select_playlist(
                     item = dict(item)
                     item["language_unknown"] = True
             else:
-                norm_item_lang = str(item_lang).strip().lower().split("-")[0]
+                norm_item_lang = item_lang.strip().lower().split("-")[0]
                 if norm_item_lang != norm_req_lang:
                     wrong_language_count += 1
                     continue
@@ -85,13 +68,9 @@ def select_playlist(
         filtered.append(dict(item))
 
     if not filtered:
-        raise ValueError(
-            f"CONSTRAINTS_UNSATISFIABLE: No candidates passed constraints "
-            f"(unknown duration={unknown_duration_count}, too long={excluded_too_long_count}, "
-            f"too short={excluded_too_short}, low topic relevance={excluded_low_relevance}, "
-            f"wrong language={wrong_language_count}, unknown language={unknown_language_excluded_count})."
-        )
+        raise ValueError(f"CONSTRAINTS_UNSATISFIABLE: No candidates passed constraints (unknown duration={unknown_duration_count}, too long={excluded_too_long_count}, too short={excluded_too_short}, low topic relevance={excluded_low_relevance}, wrong language={wrong_language_count}, unknown language={unknown_language_excluded_count}).")
 
+    # 2. Deduplicate by video ID, then by (channel_id, normalized_title) keeping higher score
     id_map: dict[str, dict[str, Any]] = {}
     for item in filtered:
         vid = item["id"]
@@ -105,12 +84,18 @@ def select_playlist(
             title_channel_map[key] = item
 
     deduped = list(title_channel_map.values())
+
+    # 3. Keep top max_candidates by relevance
     deduped.sort(key=lambda x: (x.get("score", 0.0), x["id"]), reverse=True)
     pool = deduped[:max_candidates]
 
+    # 4. Window: lo = T*(1-tau), hi = T*(1+tau)
     lo = math.ceil(total_seconds * (1.0 - tolerance) - 1e-8)
     hi = math.floor(total_seconds * (1.0 + tolerance) + 1e-8)
 
+    # Exact second states. Weight topic relevance by viewing time, not number of clips.
+    # At a fixed duration prefer more relevance, then fewer videos. Keep bitmasks
+    # instead of growing per-state lists; cap duration at the allowed maximum.
     dp = {0: (0.0, 0, 0)}
     for idx, cand in enumerate(pool):
         dur = cand["duration_seconds"]
@@ -126,17 +111,15 @@ def select_playlist(
     feasible = [t for t in dp if t and lo <= t <= hi]
     total_met = bool(feasible)
     if feasible:
-        best_time = max(
-            feasible,
-            key=lambda t: (dp[t][0] / t - 0.1 * abs(t - total_seconds) / total_seconds, -abs(t - total_seconds), dp[t][1], -t),
-        )
+        best_time = max(feasible, key=lambda t: (dp[t][0] / t - 0.1 * abs(t-total_seconds)/total_seconds, -abs(t-total_seconds), dp[t][1], -t))
     else:
         nonempty = [t for t in dp if t]
-        best_time = max(nonempty, key=lambda t: (-abs(t - total_seconds), dp[t][0] / t, dp[t][1])) if nonempty else 0
+        best_time = max(nonempty, key=lambda t: (-abs(t-total_seconds), dp[t][0]/t, dp[t][1])) if nonempty else 0
     mask = dp[best_time][2]
     selected_indices = [i for i in range(len(pool)) if mask & (1 << i)]
 
     selected = [pool[i] for i in selected_indices]
+    # Order by relevance descending, ties by video ID ascending
     selected.sort(key=lambda x: (-x.get("score", 0.0), x["id"]))
 
     achieved_total = sum(v["duration_seconds"] for v in selected)

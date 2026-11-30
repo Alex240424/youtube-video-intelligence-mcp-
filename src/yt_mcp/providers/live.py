@@ -28,7 +28,7 @@ def windows_user_api_key():
 from yt_mcp.config import get_config
 from yt_mcp.auth.token_store import TokenStore
 from yt_mcp.auth.refresh import refresh_access_token
-from yt_mcp.auth.scope_manager import get_required_scopes_for_tool, has_sufficient_scopes
+from yt_mcp.auth.scope_manager import READ_SCOPE, WRITE_SCOPE, get_required_scopes_for_tool
 from typing import Any, Optional, Sequence
 import httpx
 from yt_mcp.models.untrusted import UntrustedText
@@ -91,7 +91,7 @@ class YouTubeProvider:
         if not required:
             return
         self._ensure_access_token()
-        if not has_sufficient_scopes(self.scopes, required):
+        if not all(scope in self.scopes or (scope == READ_SCOPE and WRITE_SCOPE in self.scopes) for scope in required):
             raise RuntimeError('INSUFFICIENT_SCOPE: Required OAuth scope missing.')
 
     def _headers(self, requires_auth: bool = False) -> dict[str, str]:
@@ -442,15 +442,11 @@ class YouTubeProvider:
         vids = []
         raw_items = []
         for it in rows:
-            snip = it.get("snippet", {})
-            vid = it.get("contentDetails", {}).get("videoId") or snip.get("resourceId", {}).get("videoId")
-            dt = parse_timestamp(snip.get("publishedAt"))
-            if not vid:
-                # No original identity is available; report incomplete coverage.
-                truncated = True
-                continue
+            vid = it.get("contentDetails", {}).get("videoId")
+            dt = parse_timestamp(it.get("snippet", {}).get("publishedAt"))
             raw_items.append((vid, dt))
-            vids.append(vid)
+            if vid:
+                vids.append(vid)
 
         # Batch fetch video metadata
         vid_map = {}
@@ -461,7 +457,7 @@ class YouTubeProvider:
 
         for vid, dt in raw_items:
             v = vid_map.get(vid)
-            items.append(UserItem(kind=kind, video_id=vid, video=v, channel=None, added_at=dt, source_playlist_id=playlist_id))
+            items.append(UserItem(kind=kind, video=v, channel=None, added_at=dt, source_playlist_id=playlist_id))
 
         return ProviderResult(value=items, calls=calls, page_count=page_count, truncated=truncated)
 

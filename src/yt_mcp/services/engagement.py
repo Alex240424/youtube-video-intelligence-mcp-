@@ -18,27 +18,6 @@ def analyze_engagement_service(
     period_b: Optional[dict[str, str]] = None,
 ) -> tuple[dict[str, Any], list[CallRecord]]:
     """Execute engagement analysis over user library items (SPEC-L5-05, FR-4)."""
-    if scope not in ("all", "likes", "subscriptions", "playlists"):
-        raise ValueError("INVALID_INPUT: Invalid scope.")
-    if bucket not in ("week", "month", "year"):
-        raise ValueError("INVALID_INPUT: Invalid bucket.")
-    if period_b is not None and period_a is None:
-        raise ValueError("INVALID_INPUT: period_b requires period_a.")
-    for field, period in (("period_a", period_a), ("period_b", period_b)):
-        if period is None:
-            continue
-        try:
-            if not isinstance(period, dict) or set(period) != {"start", "end"}:
-                raise ValueError()
-            if not all(isinstance(period[k], str) for k in ("start", "end")):
-                raise ValueError()
-            start, end = (datetime.fromisoformat(period[k].replace("Z", "+00:00")) for k in ("start", "end"))
-            start = start.replace(tzinfo=start.tzinfo or timezone.utc)
-            end = end.replace(tzinfo=end.tzinfo or timezone.utc)
-            if start >= end:
-                raise ValueError()
-        except (ValueError, TypeError, OverflowError):
-            raise ValueError(f"INVALID_INPUT: Invalid date range in {field}; start must precede end.") from None
     cfg = get_config()
     all_calls: list[CallRecord] = []
     items: list[UserItem] = []
@@ -71,7 +50,6 @@ def analyze_engagement_service(
             for it in p_items_res.value:
                 items.append(UserItem(
                     kind="playlist_item",
-                    video_id=it.video_id,
                     video=by_id.get(it.video_id),
                     channel=None,
                     added_at=it.added_at,

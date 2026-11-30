@@ -618,6 +618,24 @@ References: PR #38, branch `feature/mcp-integration`, commit `82bd6a1`.
 
 References: PR #38, merge commit `6aed832`, Task 3e.
 
+### 2026-11-30 ? Task 3f Offline CI Reconciliation on `test/offline-ci`
+
+**Activities:**
+- Branched `test/offline-ci` from `main` (`7392002`) and integrated all 44 Task 3f files, the `stage3-ci.yml` CI overlay on `.github/workflows/ci.yml` (`validate-and-test`), canonical `src/`, `skills/`, `pyproject.toml`, and offline fixtures (`tests/fixtures/`), while removing stale `tests/test_task3d_playlist_safety.py`.
+- Kept `.github/workflows/live-api.yml` manual-only (`workflow_dispatch`) with zero live credentials or tokens.
+- Installed `pytest 9.2.0` in `.venv` and ran all required offline checks (`ruff`, `local_check.py` with 219 tests passing, `phase5_verify.py`, `phase5_refine_scratch.py`, `validate_brain.py`, `validate_skills.py`, and `secret_scanner.py`).
+- Recorded full offline evidence and review status in `brain/projects/stage3-integration-review.md`.
+
+**Decisions:**
+- Keep `test/offline-ci` unmerged until Saketh completes review and `validate-and-test` succeeds in GitHub Actions.
+- Close/supersede PR #40 (`test/task3f-workflow-tests`) once the `test/offline-ci` PR is opened so there are no duplicate active PRs.
+
+**Progress:**
+- All local Task 3f offline checks: PASSED (`219` tests in `local_check.py`, `45` brain notes, `5` skills, `0` secret violations).
+- Ready to commit, push `test/offline-ci`, verify GitHub Actions `validate-and-test`, and request Saketh's review.
+
+References: Issue #39, PR #40 (superseded by `test/offline-ci`), `brain/projects/stage3-integration-review.md`.
+
 ## Future Updates
 
 Add new entries above this section whenever important project activities take place.

@@ -5,92 +5,28 @@ record_status: historical-metadata-incomplete
 ---
 # Google OAuth 2.0 Scopes and Token Lifecycle
 
-> **Research update (2026-11-28):** This note preserves the historical project scope design and clarifies Google's documented OAuth behaviour. Refer to [[oauth-refresh-and-local-state]] for the expanded token lifecycle and security review.
+> **Current-version clarification (2026-11-27):** The scope and storage examples below describe an earlier design. For current scope (youtube.force-ssl), refresh and storage use [[oauth-refresh-and-local-state]].
 
-**Requirement Trace:** FR-3, FR-4, FR-5, CON-4, NFR-SEC-1
+**Requirement Trace:** FR-3, FR-4, FR-5, CON-4, NFR-SEC-1  
+**Related Notes:** [[provider-interface]], [[youtube-signup-required]]
 
-**Related Notes:** [[provider-interface]], [[youtube-signup-required]], [[oauth-refresh-and-local-state]]
-
-## 1. Scope Minimization Principle (Least Privilege)
-
-To comply with `NFR-SEC-1`, the system should request only the scopes necessary for the requested operation.
-
-The historical project design distinguishes between:
-
-- **Read operations (FR-3, FR-4):**
+## Scope Minimization Principle (Least Privilege)
+To comply with `NFR-SEC-1`, the system requests only the scopes strictly necessary for the requested operation:
+- **Read Operations (FR-3, FR-4):**
   - Scope: `https://www.googleapis.com/auth/youtube.readonly`
-  - Used for reading authorized YouTube account information.
+  - Allows reading user's liked videos, subscriptions, playlists, and channel details.
+- **Write Operations (FR-5):**
+  - Scope: `https://www.googleapis.com/auth/youtube`
+  - Requested strictly on demand when user confirms a playlist creation request.
 
-- **Write operations (FR-5):**
-  - Historical scope: `https://www.googleapis.com/auth/youtube`
-  - Requested on demand when the user confirms a playlist creation request.
+## OAuth in Testing Mode (7-Day Expiry)
+Under Google Cloud OAuth consent in "Testing" mode:
+- Refresh tokens expire automatically after **7 days** (`CON-4`).
+- Upon receiving `invalid_grant` or detecting token expiration without refresh capability, the system must emit structured domain error `REAUTH_REQUIRED`.
+- The system must never enter an unbounded retry storm upon token expiration.
 
-Google documents that `playlists.insert` accepts the following scopes:
+## Secure Storage (CON-10, NFR-SEC-2)
+- Tokens and client secrets must never be committed to git or stored in public project directories.
+- Stored in local OS-specific configuration directories (e.g. `%APPDATA%/youtube_mcp/tokens.json`) or environment variables ignored by `.gitignore`.
 
-- `https://www.googleapis.com/auth/youtube`
-- `https://www.googleapis.com/auth/youtube.force-ssl`
-- `https://www.googleapis.com/auth/youtubepartner`
-
-The `youtube.force-ssl` scope also grants access to other sensitive YouTube operations. It should not automatically be treated as the narrowest scope for playlist creation.
-
-The exact scope requested by the current application remains unverified because its OAuth implementation is absent from the current checkout.
-
-## 2. OAuth in Testing Mode and Refresh-Token Expiry
-
-The seven-day expiry rule is conditional, not universal.
-
-For an external Google OAuth application whose publishing status is Testing, refresh tokens generally expire after seven days when requesting scopes beyond basic identity scopes such as name, email and profile.
-
-Other reasons a refresh token may stop working include:
-
-- User revocation of application access.
-- Six months of token inactivity.
-- Refresh-token limits.
-- Account or administrator policy changes.
-
-The project design requires:
-
-- An `invalid_grant` response or an expired token without refresh capability to produce the structured domain error `REAUTH_REQUIRED`.
-- The application not to enter an unbounded retry loop.
-- Reauthorization when credentials can no longer be refreshed.
-
-These are project requirements; current implementation remains unverified.
-
-## 3. Secure Storage (CON-10, NFR-SEC-2)
-
-- Tokens and client secrets must never be committed to Git.
-- Credentials must not be stored in public project directories.
-- The historical design suggests local OS-specific configuration storage, such as `%APPDATA%/youtube_mcp/tokens.json`, or appropriately ignored environment variables.
-- Credentials must never be pasted into AI chats or exposed in project documentation.
-
-The example path is a historical design suggestion, not a verified current storage location.
-
-## 4. Verification Limitations
-
-The current repository does not contain the OAuth provider or authentication implementation needed to verify:
-
-- The scopes actually requested by the application.
-- Authorization and consent handling.
-- Refresh-token acquisition and renewal.
-- Secure credential persistence.
-- Reauthorization and retry behaviour.
-
-Do not treat historical design descriptions as proof of implemented functionality.
-
-## 5. Official References
-
-1. Google OAuth 2.0 documentation:
-   https://developers.google.com/identity/protocols/oauth2
-
-2. YouTube Data API authentication:
-   https://developers.google.com/youtube/data/guides/authentication
-
-3. YouTube Data API `playlists.insert`:
-   https://developers.google.com/youtube/data/reference/rest/v3/playlists/insert
-
-## Related Notes
-
-[[oauth-refresh-and-local-state]]
-[[quota-costs]]
-[[provider-interface]]
-[[youtube-signup-required]]
+- Current related note: [[oauth-refresh-and-local-state]].

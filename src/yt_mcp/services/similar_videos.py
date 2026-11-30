@@ -19,8 +19,6 @@ def find_similar_videos_service(
 ) -> tuple[dict[str, Any], list[CallRecord]]:
     """Execute find_similar_videos workflow (SPEC-L5-02)."""
     cfg = get_config()
-    if type(max_results) is not int or not 1 <= max_results <= min(25, cfg.results.max):
-        raise ValueError("INVALID_INPUT: 'max_results' must be an integer between 1 and the configured maximum (at most 25).")
     all_calls: list[CallRecord] = []
 
     # 1. Parse reference

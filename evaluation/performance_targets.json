@@ -1,0 +1,5 @@
+{
+  "status": "Proposed engineering p95 targets, pending team agreement (SRS NFR-PERF-1 / OPEN-10); not instructor-defined",
+  "recorded_p95_ms": {"get_video_details":100,"find_similar_videos":250,"find_similar_channels":500,"recommend_videos":250,"analyze_engagement":250,"plan_playlist":500,"analyze_playlist":100},
+  "live_p95_ms": {"get_video_details":3000,"find_similar_videos":15000,"find_similar_channels":60000,"recommend_videos":30000,"analyze_engagement":20000,"plan_playlist":20000,"analyze_playlist":10000}
+}

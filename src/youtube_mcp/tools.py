@@ -6,8 +6,6 @@ import traceback
 from collections import Counter
 from typing import Any, Callable, Dict, List, Optional
 
-from jsonschema import Draft202012Validator
-
 from youtube_mcp.cache import MemoryCache
 from youtube_mcp.engagement import analyze_user_engagement, compare_engagement_periods
 from youtube_mcp.models import (
@@ -60,45 +58,9 @@ class ToolRegistry:
         self.cache = cache or MemoryCache()
         self.proposal_store = proposal_store or ProposalStore()
 
-        self._provider_accounts_quota = callable(
-            getattr(self.provider, "set_quota_guard", None)
-        )
-        if self._provider_accounts_quota:
-            self.provider.set_quota_guard(self.quota_guard)
-
-    def _provider_call(
-        self,
-        call_plan: Dict[str, int],
-        callback: Any,
-        reservation_id: Optional[str] = None,
-    ) -> Any:
-        """Reserve quota and account for provider calls exactly once.
-
-        Live providers charge individual HTTP attempts themselves.
-        Fake and recorded providers are charged using the estimated call plan.
-        """
-        owns_reservation = reservation_id is None
-        active_id = (
-            self.quota_guard.reserve_budget(call_plan)
-            if owns_reservation
-            else reservation_id
-        )
-
-        try:
-            with self.quota_guard.activate_reservation(active_id):
-                if not self._provider_accounts_quota:
-                    for method_name, count in call_plan.items():
-                        for _ in range(count):
-                            self.quota_guard.charge_attempt(method_name)
-
-                return callback()
-        finally:
-            if owns_reservation:
-                self.quota_guard.release_reservation(active_id)
-
     def get_tool_definitions(self) -> List[Dict[str, Any]]:
         """Return MCP tools list with JSON Schema definitions (IF-3)."""
-        definitions = [
+        return [
             {
                 "name": "get_video_details",
                 "description": "Fetch normalized metadata, tags, duration, and channel details for a video.",
@@ -255,84 +217,6 @@ class ToolRegistry:
             },
         ]
 
-        # Keep the advertised schemas and runtime validation rules aligned.
-        # JSON Schema otherwise permits unknown object properties by default.
-        for definition in definitions:
-            schema = definition.get("inputSchema", {})
-            schema.setdefault("additionalProperties", False)
-
-        return definitions
-
-    def _validate_arguments(
-        self,
-        tool_name: str,
-        arguments: Any,
-    ) -> Optional[Dict[str, Any]]:
-        """Validate tool arguments against the advertised Draft 2020-12 schema."""
-        definition = next(
-            (
-                item
-                for item in self.get_tool_definitions()
-                if item["name"] == tool_name
-            ),
-            None,
-        )
-
-        if definition is None:
-            return {
-                "code": ErrorCode.VALIDATION_ERROR.value,
-                "message": "Tool schema not found.",
-                "retryable": False,
-                "details": {"field": "arguments"},
-            }
-
-        schema = definition["inputSchema"]
-        error = next(
-            Draft202012Validator(schema).iter_errors(arguments),
-            None,
-        )
-
-        if error is None:
-            return None
-
-        path = list(error.absolute_path)
-
-        if error.validator == "required" and isinstance(error.instance, dict):
-            missing = next(
-                (
-                    field
-                    for field in error.schema.get("required", [])
-                    if field not in error.instance
-                ),
-                None,
-            )
-            if missing is not None:
-                path.append(missing)
-
-        elif (
-            error.validator == "additionalProperties"
-            and isinstance(error.instance, dict)
-        ):
-            allowed = error.schema.get("properties", {})
-            unexpected = [
-                key for key in error.instance if key not in allowed
-            ]
-            if unexpected:
-                path.append(sorted(unexpected, key=str)[0])
-
-        field = ".".join(map(str, path)) or "arguments"
-
-        return {
-            "code": ErrorCode.VALIDATION_ERROR.value,
-            "message": f"Invalid parameter ({error.validator}).",
-            "retryable": False,
-            "details": {
-                "field": field,
-                "validator": error.validator,
-            },
-        }
-
-
     def dispatch(self, tool_name: str, arguments: Dict[str, Any]) -> ToolResponse:
         """Route tool invocation with validation, quota estimation, and error mapping."""
         handler_name = f"_handle_{tool_name}"
@@ -350,14 +234,6 @@ class ToolRegistry:
             )
 
         try:
-            validation_error = self._validate_arguments(tool_name, arguments)
-            if validation_error is not None:
-                return ToolResponse(
-                    ok=False,
-                    error=validation_error,
-                    quota=self.quota_guard.get_status(),
-                )
-
             data = handler(arguments)
             return ToolResponse(
                 ok=True,
@@ -384,23 +260,19 @@ class ToolRegistry:
 
     # ---------------- Tool Handlers ----------------
 
-
     def _handle_get_video_details(self, args: Dict[str, Any]) -> Dict[str, Any]:
         video_id = parse_video_ref(args.get("video"))
 
         # Check Cache
-        cached = self.cache.get(
-            "get_video_details",
-            {"video_id": video_id},
-        )
+        cached = self.cache.get("get_video_details", {"video_id": video_id})
         if cached:
             return cached
 
-        # Fetch video details through quota-protected provider call
-        videos = self._provider_call(
-            {"videos_list": 1},
-            lambda: self.provider.get_videos([video_id]),
-        )
+        # Check Quota
+        self.quota_guard.check_budget({"videos_list": 1})
+
+        videos = self.provider.get_videos([video_id])
+        self.quota_guard.record_spend("videos_list", 1)
 
         if not videos:
             raise DomainError(
@@ -410,16 +282,8 @@ class ToolRegistry:
             )
 
         res = videos[0].model_dump()
-
-        # Cache the result
-        self.cache.set(
-            "get_video_details",
-            {"video_id": video_id},
-            res,
-        )
-
+        self.cache.set("get_video_details", {"video_id": video_id}, res)
         return res
-
 
     def _handle_find_similar_videos(self, args: Dict[str, Any]) -> Dict[str, Any]:
         video_id = parse_video_ref(args.get("video"))
@@ -436,13 +300,10 @@ class ToolRegistry:
 
         # Candidate discovery: Search by keywords from title/tags (cost = 100)
         query = f"{seed_video.title} {' '.join(seed_video.tags[:3])}"
-        candidates = self._provider_call(
-            {"search_list": 1, "videos_list": 1},
-            lambda: self.provider.search(
-                query=query,
-                limit=min(50, limit * 2),
-            ),
-        )
+        self.quota_guard.check_budget({"search_list": 1})
+
+        candidates = self.provider.search(query=query, limit=min(50, limit * 2))
+        self.quota_guard.record_spend("search_list", 1)
 
         # Rank candidates
         ranked = rank_similar_videos(seed_video, candidates)
@@ -470,26 +331,21 @@ class ToolRegistry:
             return cached
 
         # Fetch seed channel
-        seed_channel = self._provider_call(
-            {"channels_list": 1},
-            lambda: self.provider.get_channel(channel_ref),
-        )
+        self.quota_guard.check_budget({"channels_list": 1})
+        seed_channel = self.provider.get_channel(channel_ref)
+        self.quota_guard.record_spend("channels_list", 1)
 
         # Discover candidate channels by searching topic keywords (cost = 100)
         query = " ".join(seed_channel.topic_keywords[:3]) or seed_channel.title
-        related_videos = self._provider_call(
-            {"search_list": 1, "videos_list": 1},
-            lambda: self.provider.search(query=query, limit=30),
-        )
+        self.quota_guard.check_budget({"search_list": 1})
+        related_videos = self.provider.search(query=query, limit=30)
+        self.quota_guard.record_spend("search_list", 1)
 
         cand_channel_ids = list(set([v.channel_id for v in related_videos if v.channel_id != seed_channel.channel_id]))
         cand_channels: List[Channel] = []
         for cid in cand_channel_ids[:limit * 2]:
             try:
-                ch = self._provider_call(
-                    {"channels_list": 1},
-                    lambda cid=cid: self.provider.get_channel(cid),
-                )
+                ch = self.provider.get_channel(cid)
                 cand_channels.append(ch)
             except Exception:
                 pass
@@ -511,23 +367,18 @@ class ToolRegistry:
         limit = validate_limit(args.get("limit"), default=10)
 
         # Read user likes and playlists (FR-3.1)
-        likes = self._provider_call(
-            {"videos_list": 1},
-            lambda: self.provider.list_user_likes(limit=25),
-        )
+        self.quota_guard.check_budget({"videos_list": 1, "playlists_list": 1})
+        likes = self.provider.list_user_likes(limit=25)
+        self.quota_guard.record_spend("videos_list", 1)
 
         profile = build_user_taste_profile(likes)
         known_ids = {item.item_id for item in likes}
 
         # Search candidates matching taste profile (cost = 100)
         query = " ".join(profile.top_terms[:3])
-        candidates = self._provider_call(
-            {"search_list": 1, "videos_list": 1},
-            lambda: self.provider.search(
-                query=query,
-                limit=min(50, limit * 2),
-            ),
-        )
+        self.quota_guard.check_budget({"search_list": 1})
+        candidates = self.provider.search(query=query, limit=min(50, limit * 2))
+        self.quota_guard.record_spend("search_list", 1)
 
         recommendations = recommend_videos_from_profile(profile, candidates, known_item_ids=known_ids, limit=limit)
 
@@ -545,10 +396,9 @@ class ToolRegistry:
         granularity = args.get("granularity", "monthly")
 
         # Fetch user library items
-        likes = self._provider_call(
-            {"videos_list": 1},
-            lambda: self.provider.list_user_likes(limit=50),
-        )
+        self.quota_guard.check_budget({"videos_list": 1})
+        likes = self.provider.list_user_likes(limit=50)
+        self.quota_guard.record_spend("videos_list", 1)
 
         analysis = analyze_user_engagement(likes, granularity=granularity)
         return analysis.model_dump()
@@ -562,13 +412,9 @@ class ToolRegistry:
         )
 
         # Discover candidate videos (Read-only, 0 writes!)
-        candidates = self._provider_call(
-            {"search_list": 1, "videos_list": 1},
-            lambda: self.provider.search(
-                query=constraints.topic,
-                limit=50,
-            ),
-        )
+        self.quota_guard.check_budget({"search_list": 1})
+        candidates = self.provider.search(query=constraints.topic, limit=50)
+        self.quota_guard.record_spend("search_list", 1)
 
         proposal = build_playlist_proposal(candidates, constraints)
         self.proposal_store.store_proposal(proposal)
@@ -594,105 +440,46 @@ class ToolRegistry:
 
     def _handle_create_playlist(self, args: Dict[str, Any]) -> Dict[str, Any]:
         proposal_id = validate_proposal_id(args.get("proposal_id"))
+        confirmed = bool(args.get("confirmed", False))
 
-        # Require an actual JSON boolean true.
-        confirmed = args.get("confirmed") is True
+        # Validate proposal and explicit confirmation (FR-5.8)
+        proposal = self.proposal_store.get_and_validate(proposal_id, confirmed)
 
-        # Atomically validate and claim the proposal before any write.
-        proposal = self.proposal_store.claim_write(
-            proposal_id,
-            confirmed,
-        )
-
-        # Reserve the entire write budget atomically before contacting YouTube.
+        # Quota check: 1 playlist insert (50 units) + N item inserts (50 units each) (FR-5.10)
+        n_items = len(proposal.videos)
         write_plan = {
             "playlists_insert": 1,
-            "playlist_items_insert": len(proposal.videos),
+            "playlist_items_insert": n_items,
         }
+        self.quota_guard.check_budget(write_plan)
 
-        try:
-            reservation_id = self.quota_guard.reserve_budget(write_plan)
-        except Exception:
-            self.proposal_store.release_write(proposal_id)
-            raise
-
+        # Perform writes
         pl_title = f"{proposal.constraints.topic} - Curated Learning Playlist"
-        pl_desc = (
-            "Curated by YouTube Intelligence MCP. "
-            f"Total duration: {proposal.total_seconds // 60}m."
-        )
+        pl_desc = f"Curated by YouTube Intelligence MCP. Total duration: {proposal.total_seconds // 60}m."
+        pl_id = self.provider.create_playlist(title=pl_title, description=pl_desc)
+        self.quota_guard.record_spend("playlists_insert", 1)
 
         added = []
         failed = []
 
-        try:
-            # A failed response may mean YouTube created the playlist but
-            # the response was lost. Never automatically retry that write.
+        for v in proposal.videos:
             try:
-                pl_id = self._provider_call(
-                    {"playlists_insert": 1},
-                    lambda: self.provider.create_playlist(
-                        title=pl_title,
-                        description=pl_desc,
-                    ),
-                    reservation_id=reservation_id,
-                )
-            except Exception:
-                self.proposal_store.mark_playlist_creation_unknown(proposal_id)
-                raise
+                item_id = self.provider.add_playlist_item(pl_id, v.video_id)
+                self.quota_guard.record_spend("playlist_items_insert", 1)
+                added.append({"video_id": v.video_id, "playlist_item_id": item_id})
+            except Exception as e:
+                failed.append({"video_id": v.video_id, "error": str(e)})
 
-            # Persist the confirmed external playlist ID immediately.
-            self.proposal_store.record_playlist_created(proposal_id, pl_id)
+        self.proposal_store.mark_created(proposal_id)
 
-            for video in proposal.videos:
-                try:
-                    item_id = self._provider_call(
-                        {"playlist_items_insert": 1},
-                        lambda video=video: self.provider.add_playlist_item(
-                            pl_id,
-                            video.video_id,
-                        ),
-                        reservation_id=reservation_id,
-                    )
-                    added.append({
-                        "video_id": video.video_id,
-                        "playlist_item_id": item_id,
-                    })
-                except Exception as exc:
-                    # The item write may have succeeded despite an uncertain
-                    # response. Do not automatically retry it.
-                    failed.append({
-                        "video_id": video.video_id,
-                        "error": str(exc),
-                    })
-
-            if failed:
-                self.proposal_store.mark_partially_created(proposal_id)
-            else:
-                self.proposal_store.mark_created(proposal_id)
-
-            return {
-                "playlist_id": pl_id,
-                "url": f"https://www.youtube.com/playlist?list={pl_id}",
-                "added_count": len(added),
-                "failed_count": len(failed),
-                "added": added,
-                "failed": failed,
-            }
-
-        except Exception:
-            # Once the external playlist may exist, block another attempt.
-            current = self.proposal_store.get_and_validate(
-                proposal_id,
-                confirmed=True,
-                allow_created=True,
-            )
-            if current.status == "proposed" and current.playlist_id:
-                self.proposal_store.mark_partially_created(proposal_id)
-            raise
-
-        finally:
-            self.quota_guard.release_reservation(reservation_id)
+        return {
+            "playlist_id": pl_id,
+            "url": f"https://www.youtube.com/playlist?list={pl_id}",
+            "added_count": len(added),
+            "failed_count": len(failed),
+            "added": added,
+            "failed": failed,
+        }
 
     def _handle_analyze_playlist(self, args: Dict[str, Any]) -> Dict[str, Any]:
         proposal_id = validate_proposal_id(args.get("proposal_id"))
