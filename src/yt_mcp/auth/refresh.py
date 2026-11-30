@@ -42,7 +42,10 @@ def refresh_access_token(record: TokenRecord, store: TokenStore | None = None) -
         expires = int(body['expires_in'])
         if not isinstance(access, str) or not access or expires <= 0:
             raise ValueError('Invalid token response')
-        scopes = body['scope'].split() if body.get('scope') else list(record.scopes)
+        scope_value = body.get('scope')
+        if scope_value is not None and not isinstance(scope_value, str):
+            raise ValueError('Invalid scope in token response')
+        scopes = scope_value.split() if scope_value else list(record.scopes)
         if not set(scopes).issubset(set(record.scopes)):
             raise ValueError('Unexpected scope expansion')
         new_record = TokenRecord(access_token=access, refresh_token=body.get('refresh_token') or disk_record.refresh_token,
