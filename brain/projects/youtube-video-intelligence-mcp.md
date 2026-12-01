@@ -82,7 +82,7 @@ The system will use a provider interface with three implementations:
 ## 7. Development Stages
 
 ### Stage 1 ? Requirements
-- [x] Prepare Software Requirements Specification.
+- [x] Prepare Software Requirements Specification (`docs/Software_Requirements_Specification.pdf`).
 - [x] Create GitHub repository.
 - [x] Initialize local Git repository.
 - [x] Create initial project directory structure.
@@ -98,14 +98,15 @@ The system will use a provider interface with three implementations:
 - [x] Develop initial skills (`5` canonical skills under `skills/`).
 
 ### Stage 3 ? Testing and CI
-- [x] Implement automated tests (`261 passed, 1 skipped, 68 subtests passed`).
+- [x] Implement automated tests (`261` passed, `1` skipped, `68` subtests passed).
 - [x] Configure CI checks (`.github/workflows/ci.yml` offline suite + manual `.github/workflows/live-api.yml`).
 - [x] Maintain defect and regression test reports (`docs/defect_log.md`, `tests/test_stage3_restored_regressions.py`).
-- [x] Review team contributions (PR #38, PR #43, PR #45 reviewed and merged).
+- [x] Review team contributions (PR `#38`, PR `#43`, PR `#45` reviewed and merged).
 
 ### Stage 4 ? Final Review
-- [x] Perform end-to-end offline testing and evaluation (`scripts/phase5_verify.py`, Task 4a concurrency/reliability, Task 4b benchmarks/ranking).
-- [x] Complete documentation and requirements traceability (`docs/traceability.md`, `docs/evaluation_summary.md`, `docs/phase6_evaluation_report.md`).
+- [x] Perform end-to-end offline testing and evaluation execution (`scripts/phase5_verify.py`, Task 4a concurrency/reliability, Task 4b benchmarks/ranking execution).
+- [x] Draft requirements traceability matrix (`docs/traceability.md`, `docs/traceability.csv`) and reconcile historical/review records.
+- [ ] Obtain formal ranking acceptance (`10%` synthetic fixed-slot `P@5` vs. ADR-014 `0.60` target; broader live validation pending).
 - [ ] Demonstrate the MCP server using an MCP client (final live walkthrough).
 - [ ] Ratify proposed ADRs (`013`?`018`) and open items (`OPEN-1`?`OPEN-12`) for final release.
 
@@ -117,7 +118,7 @@ The system will use a provider interface with three implementations:
 ## 9. Important References
 
 - GitHub Repository: https://github.com/Alex240424/youtube-video-intelligence-mcp-
-- Software Requirements Specification: ../../docs/Software_Requirements_Specification.pdf
+- Software Requirements Specification: `docs/Software_Requirements_Specification.pdf`
 
 ---
 
