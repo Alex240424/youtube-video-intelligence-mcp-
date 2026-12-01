@@ -1,0 +1,18 @@
+Phase 4 local verification — v1.3.1
+Environment: Linux, Python 3.13.5; recorded fixtures and mock HTTP only.
+
+Canonical and legacy suite: 212 tests, OK (all passed).
+New canonical test_phase4_compliance: 43 tests, OK.
+Local check: 212 tests, OK; all five steps PASS (build, tests, start server, read-only invocation, status).
+Offline canonical demonstration: passed; no live API calls.
+Brain validation: 28 notes, 0 detected broken links.
+Agent Skills frontmatter validation: 5 files passed.
+Secret scanner: 0 detected violations.
+Original test source files: 24/24 unchanged byte-for-byte (169 test cases).
+Core video/channel/recommendation scoring and exact-second selection files checked: 6/6 unchanged byte-for-byte.
+Original bundled PDF source files: 4/4 unchanged byte-for-byte.
+Revised SRS PDF: identical to separately supplied original.
+
+Windows v1.3.1 execution and permission screening pending; POSIX-only test is expected to skip on Windows.
+Ruff executable unavailable in this build environment; syntax/compile checks passed, actual GitHub lint/CI evidence pending.
+No new live ranking or account-write evidence; no real credentials, databases or private live reports included.

@@ -19,6 +19,28 @@ This vault stores research, technical decisions, project knowledge, meeting note
 
 ### Available
 - [Software Requirements Specification](../docs/Software_Requirements_Specification.pdf)
+- [Requirements Traceability & Release Readiness Matrix](../docs/traceability.md)
+- [Requirements Traceability CSV](../docs/traceability.csv)
+- [Consolidated Evaluation Summary](../docs/evaluation_summary.md)
+- [Defect and Regression Log](../docs/defect_log.md)
+
+### Historical & Session Notes (Task 4c)
+- [[ai-session-01]]
+- [[ai-session-02]]
+- [[ai-session-03]]
+- [[phase5-stage-evidence]]
+- [[stage1-requirements-review]]
+- [[stage2-design-review]]
+- [[stage3-testing-ci-review]]
+- [[stage4-final-review]]
+
+### Stage Integration Reviews & Governance Notes
+- [[stage1-integration-review]]
+- [[stage2-integration-review]]
+- [[stage3-integration-review]]
+- [[code-quality-and-linting]]
+- [[quota-and-performance-governance]]
+- [[security-and-compliance]]
 
 
 ## Research Resource Index
