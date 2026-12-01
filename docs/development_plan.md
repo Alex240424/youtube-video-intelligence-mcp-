@@ -1,0 +1,31 @@
+# Development plan and evidence-based stage status
+
+Internal phases 1–8 are not the four course submission stages. This is a retrospective status and remaining work plan, not a reconstruction of historical TDD, commits, or dates. Original stage records remain in Brain and historical docs. All owners below are roles to assign by the team, not claims of completed member work.
+
+| Course stage | Existing evidence | Outstanding / owner |
+|---|---|---|
+| 1 Requirements | Five original specs, revised SRS companion; PARA/index/log/AGENTS; 26 research notes (10 added Phase 5) | Confirm historical Stage 1 notes/CI skeleton and member authorship; requirements reviewer |
+| 2 Design | Canonical architecture, UML-style sequence and logical ER, provider abstraction, ADR index, all five skills | Review decisions and stage timestamps; design reviewer |
+| 3 Testing/CI | Historical 219-test local-check suite, current pytest run (261 passed, 1 skipped, 68 subtests passed), fixture and mock evaluations, defect log, CI workflow files, stage reviews | Independent review of remaining PRs, stage skill evidence and final Task 4d CI; CI owner |
+| 4 Review | Reported Claude-assisted FR demonstrations, live product workflow, local-check, Brain query, evaluation and traceability evidence (not independent acceptance) | Team acceptance, independent Task 4d review, final demonstration and release tag; release owner |
+
+| Internal phase | Status | Evidence |
+|---|---|---|
+| 1–2 | Core functionality and testing completed within scope | release reports v1.1–v1.3, live reports |
+| 3 | Audit completed | v1.3 audit findings and Phase 4 report |
+| 4 | Targeted repairs tested | v1_3_1_phase4_report.md; Windows 211/212 passed (1 skip) |
+| 5 | Skills/Brain evaluated | phase5_skill_evaluations.md; latest Brain validation: 53 notes, 0 broken links; native discovery unverified |
+| 6 | Performance/ranking/concurrency evaluated | evaluation_summary.md; team decisions outstanding |
+| 7 | Documentation candidate under Task 4d integration review | 177 synchronized traceability records; local documentation checks passed; PR #47 merged and approved; main CI run 46682894851 passed on the Task 4d base; Task 4d PR and independent review pending |
+| 8 | Final submission pending | final report, demo, viva, tag and approved submission bundle |
+
+## Prioritized remaining tasks
+
+1. Repository and branch are confirmed: private `Alex240424/youtube-video-intelligence-mcp-`, default branch `main`, Task 4d branch `docs/final-integration`, issue #48. Continue checking history and access before any release action; do not overwrite or fabricate past contributions.
+2. Review proposed documentation and private-data exclusions; team members own meaningful changes/notes and review each PR.
+3. Agree provisional targets, human-label rubric and local deployment scope. Record decisions in real issue/PR and ADR; if rejected, schedule repair and repeat relevant evaluations.
+4. Local verification has been rerun for Task 4d, including pytest, local-check, Phase 5 recorded-provider checks, Brain and skills validation, secret scanning, Ruff and the Phase 7 documentation checker. Run and capture CI on the actual Task 4d PR after it is created; fix failures through normal reviewed changes.
+5. Complete traceability issue/PR links and Brain links; verify stage history and member authorship; final team sign-off.
+6. Prepare final report, demo and viva; cut release tag only after approved merge and verified CI.
+
+See [GitHub handoff](github_handoff.md) for safe workflow and [traceability](traceability.md) for requirement evidence.

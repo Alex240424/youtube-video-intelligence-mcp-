@@ -16,7 +16,7 @@
 2. **MCP Resource Exposure vs. Historical Proposal:**
    - **Historical proposal (`ADR-008`):** Earlier design notes proposed `resource://skills/<name>` URIs and registering skills as MCP Prompts.
    - **Actual reference server exposure (source inspection):** The reference server exposes skills as MCP resources under `skill://<name>` (alongside `yt-mcp://errors` and `yt-mcp://quota-costs`, per `ADR-011` and `[[canonical-mcp-resource-contract]]`), rather than MCP Prompts or `resource://skills/...` URIs.
-   - **Native discovery fallbacks:** Each canonical skill under `skills/<name>/SKILL.md` must have valid YAML frontmatter (`name`, `description`) and at least one distilled `[[wikilink]]` citation verified by `scripts/validate_skills.py`. Hosts that lack native skill discovery or automatic resource attachment must attach or read `skills/<name>/SKILL.md` explicitly rather than assuming automatic discovery.
+   - **Native discovery fallbacks:** Each canonical skill under `skills/<name>/SKILL.md` must have valid YAML frontmatter (`name`, `description`) and at least one distilled ``wikilink`` citation verified by `scripts/validate_skills.py`. Hosts that lack native skill discovery or automatic resource attachment must attach or read `skills/<name>/SKILL.md` explicitly rather than assuming automatic discovery.
 3. **Workflow Failure & Boundary Rules:**
    - `video-to-playlist` must stop immediately if seed video lookup fails or if `find_similar_videos` returns zero results, without falling back to unrequested topic-only playlist creation.
    - Runtime execution and evaluation of `video-to-playlist` remain scheduled for Stage 3 (`3d`).

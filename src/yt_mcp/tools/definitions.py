@@ -189,8 +189,18 @@ TOOL_DEFINITIONS = [
             "type": "object",
             "properties": {
                 "proposal_id": {"type": "string", "minLength": 1, "description": "ID of a stored proposal."},
-                "playlist_id": {"type": "string", "description": "ID of an existing YouTube playlist."},
+                "playlist_id": {"type": "string", "minLength": 1, "description": "ID of an existing YouTube playlist."},
             },
+            "oneOf": [
+                {
+                    "required": ["proposal_id"],
+                    "not": {"required": ["playlist_id"]},
+                },
+                {
+                    "required": ["playlist_id"],
+                    "not": {"required": ["proposal_id"]},
+                },
+            ],
             "additionalProperties": False,
         },
         "readOnlyHint": True,

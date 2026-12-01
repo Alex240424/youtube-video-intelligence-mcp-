@@ -38,6 +38,7 @@ This vault stores research, technical decisions, project knowledge, meeting note
 - [[stage1-integration-review]]
 - [[stage2-integration-review]]
 - [[stage3-integration-review]]
+- [[stage4-integration-review]]
 - [[code-quality-and-linting]]
 - [[quota-and-performance-governance]]
 - [[security-and-compliance]]

@@ -1,0 +1,3 @@
+# Contributing
+
+Follow [AGENTS.md](AGENTS.md) and [GitHub handoff](docs/github_handoff.md). Open an issue, name requirement IDs, branch from the current reviewed default branch, implement and test small changes, update Brain and traceability, request at least one human review, and merge only after required CI passes. All contributors must understand their changes. Do not use fabricated authorship or review records. Keep credentials and personal/academic restricted artifacts outside public commits. Use recorded fixtures for routine tests. A live read is explicitly opt-in; never use real account writes for CI.
