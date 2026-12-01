@@ -81,34 +81,33 @@ The system will use a provider interface with three implementations:
 
 ## 7. Development Stages
 
-### Stage 1 — Requirements
+### Stage 1 ? Requirements
 - [x] Prepare Software Requirements Specification.
 - [x] Create GitHub repository.
 - [x] Initialize local Git repository.
 - [x] Create initial project directory structure.
 - [x] Complete Second Brain setup.
 - [x] Create `AGENTS.md`.
-- [ ] Add at least 10 research notes using brain-ingest.
+- [x] Add at least 10 research notes using brain-ingest (`45` validated notes in `brain/`).
 - [x] Set up CI skeleton (initial privacy/secret-scanning check).
 
-### Stage 2 — Design
-- [ ] Prepare architecture documentation.
-- [ ] Create architecture diagrams.
-- [ ] Prepare Architecture Decision Records.
-- [ ] Develop initial skills.
+### Stage 2 ? Design
+- [x] Prepare architecture documentation (`docs/architecture.md`, `docs/api.md`, `docs/data_models.md`).
+- [x] Create architecture diagrams (`docs/diagrams/`).
+- [x] Prepare Architecture Decision Records (`docs/adr/001`?`018`; canonical ADRs `013`?`018` pending team ratification).
+- [x] Develop initial skills (`5` canonical skills under `skills/`).
 
-### Stage 3 — Testing and CI
-- [ ] Implement automated tests.
-- [ ] Configure CI checks.
-- [ ] Maintain defect and regression test reports.
-- [ ] Review team contributions.
+### Stage 3 ? Testing and CI
+- [x] Implement automated tests (`261 passed, 1 skipped, 68 subtests passed`).
+- [x] Configure CI checks (`.github/workflows/ci.yml` offline suite + manual `.github/workflows/live-api.yml`).
+- [x] Maintain defect and regression test reports (`docs/defect_log.md`, `tests/test_stage3_restored_regressions.py`).
+- [x] Review team contributions (PR #38, PR #43, PR #45 reviewed and merged).
 
-### Stage 4 — Final Review
-- [ ] Demonstrate the MCP server using an MCP client.
-- [ ] Perform end-to-end testing.
-- [ ] Complete documentation.
-- [ ] Demonstrate requirements traceability.
-- [ ] Prepare final release.
+### Stage 4 ? Final Review
+- [x] Perform end-to-end offline testing and evaluation (`scripts/phase5_verify.py`, Task 4a concurrency/reliability, Task 4b benchmarks/ranking).
+- [x] Complete documentation and requirements traceability (`docs/traceability.md`, `docs/evaluation_summary.md`, `docs/phase6_evaluation_report.md`).
+- [ ] Demonstrate the MCP server using an MCP client (final live walkthrough).
+- [ ] Ratify proposed ADRs (`013`?`018`) and open items (`OPEN-1`?`OPEN-12`) for final release.
 
 ## 8. Related Knowledge
 
