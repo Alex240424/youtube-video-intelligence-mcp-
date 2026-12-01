@@ -735,6 +735,36 @@ References: PR #32, PR #34, PR #43,
 `tests/test_stage3_restored_regressions.py`,
 `docs/defect_log.md`.
 
+### 2026-11-30 - Task 4b Ranking and Performance Evaluation
+
+**Activities:**
+- Created issue #44 and branch `test/content-evaluation` from merged main `66507ff`.
+- Integrated eleven assigned candidate evidence and documentation files.
+- Ran the recorded ranking evaluator and 30 cold/warm benchmark pairs for each of seven tools.
+- Compared fresh and historical ranking results and reviewed benchmark statistics using AI assistance.
+- Verified the historical Linux plot copies against the reference archive.
+- Performed AI-assisted assessment of 48 fixture labels and 14 historical live labels; recorded borderline judgments and incomplete public metadata verification.
+
+**Decisions:**
+- Keep historical Linux raw evidence and plots; archive earlier Windows reports locally and integrate fresh Windows raw reports under the assigned filenames.
+- Retain original labels and report fixed-slot Precision@5 separately from returned precision and coverage.
+- Document low fixture retrieval coverage without redesigning ranking or tuning labels after scoring.
+- Treat performance targets as provisional and historical live timings as a pilot, not stable p95.
+
+**Progress:**
+- Fresh ranking matched archived scores: fixture 3/30 fixed slots and 3/3 relevant returned; historical live 13/15 fixed slots and 13/14 relevant returned.
+- Fresh Windows benchmark: 420/420 successful calls, zero skipped, 14/14 groups met provisional p95 targets.
+- Cold/warm credits per seven-tool suite: 930/6 (99.35% reduction); 28,080 simulated credits total.
+- Full pytest: 261 passed, 1 skipped, 68 subtests passed; secret scanner: zero violations.
+- No live API calls, ranking implementation changes or relevance-label edits in Task 4b.
+
+**Next Steps:**
+- Obtain independent human relevance-label confirmation and record disagreements or unavailable metadata.
+- Submit Task 4b for Anish's review; verify remote CI and team acceptance decisions.
+- Retain broader live sampling, real multi-user scope and formal performance targets as open limitations.
+
+References: Issue #44, PR #43, `docs/evaluation_summary.md`, `docs/phase6_evaluation_report.md`, `docs/phase6_execution.md`.
+
 ## Future Updates
 
 Add new entries above this section whenever important project activities take place.
