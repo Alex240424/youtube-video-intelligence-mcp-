@@ -1,0 +1,41 @@
+PASS MCP resource skill://brain-ingest
+PASS MCP resource skill://brain-query
+PASS MCP resource skill://brain-refine
+PASS MCP resource skill://local-check
+PASS MCP resource skill://video-to-playlist
+PASS 10 new source/trace/index/backlink checks
+PASS get_video_details: ok=True; simulated credits=1
+PASS find_similar_videos: ok=True; simulated credits=202
+PASS plan_playlist: ok=True; simulated credits=101
+STOP: proposal presented; fixture simulates no approval first
+PASS create_playlist: ok=False; simulated credits=0
+Fixture-only simulated independent approval; never a live account action
+PASS create_playlist: ok=True; simulated credits=151
+PASS analyze_playlist: ok=True; simulated credits=2
+PASS create_playlist: ok=True; simulated credits=0
+PASS closing analytics: 2 videos, 1750 seconds, 2 channels
+Phase 5 scripted checks passed (server 1.3.1); zero live API requests.
+----------------------------------------------------------------------
+Ran 212 tests in 9.092s
+
+OK
+============================================================
+  YouTube Video Intelligence MCP — Local Check Verification
+============================================================
+
+Verification Results:
+------------------------------------------------------------
+  [ PASS ]  Step 1: Build & Syntax Check
+  [ PASS ]  Step 2: Automated Test Suite
+  [ PASS ]  Step 3: Start Local Server
+  [ PASS ]  Step 4: Read-Only Tool Invocation
+  [ PASS ]  Step 5: Status Reporting
+------------------------------------------------------------
+
+All 5 verification steps PASSED successfully.
+[OK] Second Brain validated successfully (40 notes, 0 broken links).
+[OK] Validated 5 SKILL.md file(s) successfully.
+[OK] Secret & Personal Data Scanner passed: 0 violations found.
+BEFORE: scratch validator rejected a deliberate broken link.
+AFTER: merged duplicate into canonical note, retained unique observation and source, repaired link to canonical concept; scratch validator passed.
+Scratch copy only; no synthetic defects or observations merged into production Brain.
