@@ -43,7 +43,7 @@ On the Task 4b branch, pytest returned 261 passed, 1 skipped and 68 subtests pas
 
 ## Open acceptance decisions
 
-Team must approve response-time targets, independently review relevance labels and agree local single-user scope or implement real multi-user support. Broader live sampling and live tail estimates are not available. No CI or reviewed PR is inferred from local tests. See `docs/phase6_evaluation_report.md` for historical method and `docs/traceability.md` for the current status.
+Team must approve response-time targets, independently review relevance labels and agree local single-user scope or implement real multi-user support. Task 4b PR #45 was reviewed and approved by `anishnagubandi` and merged at commit `1b9d29d`; incomplete independent public metadata verification, independent human label review, and broader live validation remain open. Broader live sampling and live tail estimates are not available. No CI or reviewed PR is inferred from local tests. See `docs/phase6_evaluation_report.md` for historical method and `docs/traceability.md` for the current status.
 
 ## Task 4b relevance-label assessment
 
