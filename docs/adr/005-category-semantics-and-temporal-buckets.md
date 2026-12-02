@@ -1,9 +1,10 @@
 # ADR-005: Category Semantics and Temporal Aggregation for FR-4
 
-**Status:** Historical accepted record; reference reconciliation proposed  
-**Date:** 2026-11-07  
-**Deciders:** Team & Antigravity  
-**Requirements Trace:** D-5, OPEN-6, FR-4.2, FR-4.3  
+**Status:** Historical accepted record; reference reconciliation proposed\
+**Date:** 2026-11-07\
+**Deciders:** Team\
+**AI assistance:** Antigravity (drafting assistance)\
+**Requirements Trace:** D-5, OPEN-6, FR-4.2, FR-4.3\
 **Distilled Brain Notes:** [[engagement-metrics]]
 
 ## Context

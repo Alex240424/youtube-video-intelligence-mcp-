@@ -1,9 +1,10 @@
 # ADR-004: Result Count Boundaries for Discovery Tools
 
-**Status:** Historical accepted record; reference reconciliation proposed  
-**Date:** 2026-11-07  
-**Deciders:** Team & Antigravity  
-**Requirements Trace:** D-4, OPEN-5, FR-1.9, FR-2.4, FR-3.5  
+**Status:** Historical accepted record; reference reconciliation proposed\
+**Date:** 2026-11-07\
+**Deciders:** Team\
+**AI assistance:** Antigravity (drafting assistance)\
+**Requirements Trace:** D-4, OPEN-5, FR-1.9, FR-2.4, FR-3.5\
 **Distilled Brain Notes:** [[similarity-techniques]], [[quota-costs]]
 
 ## Context

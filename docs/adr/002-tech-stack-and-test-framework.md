@@ -1,9 +1,10 @@
 # ADR-002: Programming Language, Architecture, and Testing Stack
 
-**Status:** Accepted  
-**Date:** 2026-11-07  
-**Deciders:** Team & Antigravity  
-**Requirements Trace:** D-2, OPEN-2, NFR-TST-1, TQ-1  
+**Status:** Accepted\
+**Date:** 2026-11-07\
+**Deciders:** Team\
+**AI assistance:** Antigravity (drafting assistance)\
+**Requirements Trace:** D-2, OPEN-2, NFR-TST-1, TQ-1\
 **Distilled Brain Notes:** [[mcp-spec-2024-11-05]], [[provider-interface]]
 
 ## Context

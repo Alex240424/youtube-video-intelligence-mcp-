@@ -1,10 +1,11 @@
 # ADR-003: Centralized Quota Cost Configuration Table
 
-**Status:** Accepted
-**Date:** 2026-11-20
-**Deciders:** Luminous Group & Antigravity
-**Resolves:** ADR-005 (scope clarification), OPEN-15
-**Affected Specs:** L0, L5, CON-3
+**Status:** Accepted\
+**Date:** 2026-11-20\
+**Deciders:** Luminous Group\
+**AI assistance:** Antigravity (drafting assistance)\
+**Resolves:** ADR-005 (scope clarification), OPEN-15\
+**Affected Specs:** L0, L5, CON-3\
 **Distilled Brain Notes:** [[quota-costs]], [[quota-and-performance-governance]]
 
 ## Context

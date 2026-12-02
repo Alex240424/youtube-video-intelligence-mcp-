@@ -1,10 +1,11 @@
 # ADR-005: UntrustedText and Prompt Injection Defense
 
-**Status:** Historical design proposal (subject to team ratification; see ADR-015 for observed v1.3.1 behavior)
-**Date:** 2026-11-20
-**Deciders:** Luminous Group & Antigravity
-**Resolves:** CON-9, SPEC-L0-04
-**Affected Specs:** L0, L1, all tools
+**Status:** Historical design proposal (subject to team ratification; see ADR-015 for observed v1.3.1 behavior)\
+**Date:** 2026-11-20\
+**Deciders:** Luminous Group\
+**AI assistance:** Antigravity (drafting assistance)\
+**Resolves:** CON-9, SPEC-L0-04\
+**Affected Specs:** L0, L1, all tools\
 **Distilled Brain Notes:** [[prompt-injection]], [[untrusted-data-policy]], [[playlist-approval-invariant]]
 
 ## Context

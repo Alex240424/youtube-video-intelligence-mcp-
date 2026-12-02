@@ -1,10 +1,11 @@
 # ADR-010: Provider Protocol, RecordedProvider, and TestMode
 
-**Status:** Accepted  
-**Date:** 2026-11-20  
-**Deciders:** Luminous Group & Antigravity  
-**Resolves:** CON-6, CON-7, TQ-5, NFR-TST-2  
-**Affected Specs:** L2  
+**Status:** Accepted\
+**Date:** 2026-11-20\
+**Deciders:** Luminous Group\
+**AI assistance:** Antigravity (drafting assistance)\
+**Resolves:** CON-6, CON-7, TQ-5, NFR-TST-2\
+**Affected Specs:** L2\
 **Distilled Brain Notes:** [[provider-interface]]
 
 ## Context

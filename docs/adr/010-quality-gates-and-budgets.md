@@ -1,9 +1,10 @@
 # ADR-010: Quality Gates, Coverage Thresholds, and Quota Budgets
 
-**Status:** Historical design proposal (reconciled with ADR-012 and ADR-018 in Task 2d; team ratification pending)
-**Date:** 2026-11-07
-**Deciders:** Team & Antigravity
-**Requirements Trace:** D-10, OPEN-10, TQ-5, TQ-6, NFR-QUO-5
+**Status:** Historical design proposal (reconciled with ADR-012 and ADR-018 in Task 2d; team ratification pending)\
+**Date:** 2026-11-07\
+**Deciders:** Team\
+**AI assistance:** Antigravity (drafting assistance)\
+**Requirements Trace:** D-10, OPEN-10, TQ-5, TQ-6, NFR-QUO-5\
 **Distilled Brain Notes:** [[local-check]], [[quota-costs]]
 
 ## Context

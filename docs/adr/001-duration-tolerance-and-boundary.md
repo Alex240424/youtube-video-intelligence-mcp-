@@ -1,9 +1,10 @@
 # ADR-001: Total-Duration Tolerance and Max Video Length Boundary
 
-**Status:** Historical design proposal (reconciled with ADR-015; team ratification pending)
-**Date:** 2026-11-07
-**Deciders:** Team & Antigravity
-**Requirements Trace:** FR-5.2, FR-5.3, D-1, OPEN-1
+**Status:** Historical design proposal (reconciled with ADR-015; team ratification pending)\
+**Date:** 2026-11-07\
+**Deciders:** Team\
+**AI assistance:** Antigravity (drafting assistance)\
+**Requirements Trace:** FR-5.2, FR-5.3, D-1, OPEN-1\
 **Distilled Brain Notes:** [[playlist-constraint-satisfaction]], [[playlist-duration-selection]], [[iso8601-durations]]
 
 ## Context

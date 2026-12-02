@@ -1,8 +1,8 @@
 # ADR-016: Canonical OAuth, Quota and Cache Boundaries
 
-**Status:** Proposed
-**Date:** 2026-11-28
-**Deciders:** Pending team review
+**Status:** Proposed\
+**Date:** 2026-11-28\
+**Deciders:** Pending team review\
 **Related Decision Files:** `003-quota-cost-table.md` (quota), `004-oauth-scope-selection.md` (OAuth), `006-quota-cost-table.md` (application credits), `007-cache-storage-and-ttl.md` (cache), `009-cache-architecture-and-ttls.md` (cache), `010-provider-protocol-and-recorded-provider.md` (provider).
 
 **Numbering note:** `003-mcp-transport-and-oauth.md` is a separate transport decision that also uses ADR-003. References in this document identify decisions by filename to avoid ambiguity.

@@ -1,10 +1,10 @@
 # ADR-006: Application-Level Quota Credit Model
 
-**Status:** Accepted
-**Date:** 2026-11-07
-**Deciders:** Luminous Group
-**Resolves:** OPEN-7
-**Affected Specs:** L5, CON-3
+**Status:** Accepted\
+**Date:** 2026-11-07\
+**Deciders:** Luminous Group\
+**Resolves:** OPEN-7\
+**Affected Specs:** L5, CON-3\
 **Distilled Brain Notes:** [[quota-costs]], [[quota-ledger-and-cache]]
 
 ## Context

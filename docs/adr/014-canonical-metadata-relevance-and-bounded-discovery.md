@@ -1,8 +1,8 @@
 # ADR-014: Metadata relevance and bounded discovery
 
-**Status:** Proposed ratification of observed v1.3.1 reference behavior.
-**Draft date:** 2026-11-27. **Reconciliation date:** 2026-11-28.
-**Issue:** #25. **Decision:** Pending independent team review.
+**Status:** Proposed ratification of observed v1.3.1 reference behavior.\
+**Draft date:** 2026-11-27. **Reconciliation date:** 2026-11-28.\
+**Issue:** #25. **Decision:** Pending independent team review.\
 **Requirements:** FR-1, FR-2, FR-3; OPEN-5, OPEN-12, NFR-ACC, TR-7.
 
 ## Context

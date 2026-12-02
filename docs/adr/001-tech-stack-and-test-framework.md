@@ -1,10 +1,11 @@
 # ADR-001: Programming Language, Architecture, and Testing Stack
 
-**Status:** Accepted  
-**Date:** 2026-11-20  
-**Deciders:** Project team [individual names withheld] & Antigravity  
-**Resolves:** OPEN-2, CON-7  
-**Affected Specs:** L0, L4  
+**Status:** Accepted\
+**Date:** 2026-11-20\
+**Deciders:** Project team [individual names withheld]\
+**AI assistance:** Antigravity (drafting assistance)\
+**Resolves:** OPEN-2, CON-7\
+**Affected Specs:** L0, L4\
 **Distilled Brain Notes:** [[code-quality-and-linting]], [[agent-skills-format]]
 
 ## Context

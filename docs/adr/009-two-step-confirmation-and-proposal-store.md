@@ -1,9 +1,10 @@
 # ADR-009: Two-Step Write Flow, Proposal Store, and Cryptographic Verification
 
-**Status:** Historical design proposal (superseded in part by ADR-015 for observed v1.3.1 behavior; team ratification pending)
-**Date:** 2026-11-07
-**Deciders:** Team & Antigravity
-**Requirements Trace:** D-9, CON-8, CON-9, FR-5.7..5.9, NFR-SEC-4, NFR-REL-3/6
+**Status:** Historical design proposal (superseded in part by ADR-015 for observed v1.3.1 behavior; team ratification pending)\
+**Date:** 2026-11-07\
+**Deciders:** Team\
+**AI assistance:** Antigravity (drafting assistance)\
+**Requirements Trace:** D-9, CON-8, CON-9, FR-5.7..5.9, NFR-SEC-4, NFR-REL-3/6\
 **Distilled Brain Notes:** [[hash-bound-proposals]], [[playlist-approval-invariant]], [[write-outcome-recovery]]
 
 ## Context

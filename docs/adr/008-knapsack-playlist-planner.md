@@ -1,10 +1,11 @@
 # ADR-008: Knapsack Playlist Planner via Dynamic Programming
 
-**Status:** Historical design proposal (reconciled with ADR-001 and ADR-015; team ratification pending)
-**Date:** 2026-11-20
-**Deciders:** Luminous Group & Antigravity
-**Resolves:** FR-5.2, FR-5.3
-**Affected Specs:** L4-07, ADR-001, ADR-015
+**Status:** Historical design proposal (reconciled with ADR-001 and ADR-015; team ratification pending)\
+**Date:** 2026-11-20\
+**Deciders:** Luminous Group\
+**AI assistance:** Antigravity (drafting assistance)\
+**Resolves:** FR-5.2, FR-5.3\
+**Affected Specs:** L4-07, ADR-001, ADR-015\
 **Distilled Brain Notes:** [[playlist-duration-selection]], [[playlist-constraint-satisfaction]], [[iso8601-durations]]
 
 ## Context
