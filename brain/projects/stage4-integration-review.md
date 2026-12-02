@@ -123,3 +123,25 @@ The Stage 4 review must be updated with the final Task 4d commit, PR, reviewer f
 ## Current Conclusion
 
 Tasks 4a, 4b, and 4c have verified merged PRs and independent approvals. Task 4d remains in progress. The available evidence supports substantial offline integration and evaluation, but does not establish final ranking acceptance, production readiness, or release approval.
+
+## Task 4d Follow-up — 2 December 2026
+
+**Branch:** `docs/final-integration`
+**Issue:** #48
+**Pull Request:** #49
+
+Task 4d has now been submitted as PR #49. Its GitHub check succeeded. This update supersedes the earlier preparation-stage statement that no Task 4d commit, push, PR or remote CI result was being claimed.
+
+The CI workflow restores `python -m pytest -q` and retains the Phase 7 documentation check. Four regression tests cover invalid `analyze_playlist` identifier combinations and empty identifier values. Focused verification reported 46 passed, 1 skipped and 6 subtests passed in 4.24 seconds.
+
+**Still pending:**
+- Independent review and acceptance of PR #49.
+- Formal team ratification of proposed canonical ADRs.
+- Formal ranking and performance target acceptance.
+- Broader live validation.
+- Final MCP client demonstration.
+- Final team sign-offs and release approval.
+
+The historical combined synthetic P@5 remains 10%, below the historical 60% target. Historical live results do not constitute fresh validation. Mock/thread-based concurrency tests do not establish production multi-user readiness.
+
+PR #14 remains a historical merge without recorded human approval. No production readiness, release approval or release tag is claimed.

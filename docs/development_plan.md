@@ -29,3 +29,20 @@ Internal phases 1–8 are not the four course submission stages. This is a retro
 6. Prepare final report, demo and viva; cut release tag only after approved merge and verified CI.
 
 See [GitHub handoff](github_handoff.md) for safe workflow and [traceability](traceability.md) for requirement evidence.
+
+## Task 4d Progress Update — 2 December 2026
+
+Task 4d is submitted as PR #49 on `docs/final-integration`. Its GitHub check succeeded. The CI workflow now runs `python -m pytest -q` and retains the Phase 7 documentation check.
+
+Four regression tests now cover invalid `analyze_playlist` identifier combinations and empty identifier values. Focused verification of `tests/test_phase4_compliance.py` reported 46 passed, 1 skipped and 6 subtests passed in 4.24 seconds.
+
+The earlier Task 4d PR-not-yet-created status is historical. The 1 December full-suite result remains a historical result; a new full-suite result must be recorded only after running the full suite again.
+
+Remaining work:
+1. Complete independent review and acceptance of PR #49.
+2. Run and record current full local verification and documentation checks.
+3. Obtain team ratification of proposed canonical ADRs and agreement on performance/ranking targets.
+4. Complete broader live validation and the final MCP client demonstration.
+5. Obtain release approval before creating or claiming a release tag.
+
+The historical 10% combined synthetic P@5 remains below the historical 60% target. Do not claim production readiness from mock/thread-based concurrency tests or historical live results.

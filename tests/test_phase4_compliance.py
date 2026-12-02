@@ -90,6 +90,18 @@ class ValidationTests(unittest.TestCase):
     def test_invalid_playlist_id(self):
         self.invalid('analyze_playlist', {'playlist_id':'bad'}, 'playlist_id')
 
+    def test_analyze_playlist_rejects_both_ids(self):
+        self.invalid('analyze_playlist', {'proposal_id': '11223344-5566-4788-99aa-bbccddeeff00', 'playlist_id': 'PL_fixture'}, 'arguments')
+
+    def test_analyze_playlist_rejects_neither_id(self):
+        self.invalid('analyze_playlist', {}, 'arguments')
+
+    def test_analyze_playlist_rejects_empty_proposal_id(self):
+        self.invalid('analyze_playlist', {'proposal_id': '', 'playlist_id': 'PL_fixture'}, 'proposal_id')
+
+    def test_analyze_playlist_rejects_empty_playlist_id(self):
+        self.invalid('analyze_playlist', {'playlist_id': '', 'proposal_id': '11223344-5566-4788-99aa-bbccddeeff00'}, 'playlist_id')
+
     def test_invalid_proposal_id(self):
         self.invalid('create_playlist', {'proposal_id':'bad','confirmation_token':'a'*64}, 'proposal_id')
 

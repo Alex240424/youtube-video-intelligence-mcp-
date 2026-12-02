@@ -81,3 +81,15 @@ The strengthened local documentation checker now verifies exactly 165 formal req
 - Human issue/PR/target/label/scope review remains pending.
 
 The strengthened checker passed locally. This does not establish independent review, Task 4d remote CI or release approval.
+
+## Current Status Update — 2 December 2026
+
+Task 4d is now submitted as PR #49 from `docs/final-integration`. The PR's GitHub check succeeded. This supersedes the earlier preparation-stage statement that a Task 4d PR had not yet been created.
+
+The CI workflow has been corrected to run `python -m pytest -q` while retaining the Phase 7 documentation check. Four additional `analyze_playlist` invalid-argument regression tests cover both identifiers supplied, neither supplied, and each identifier supplied as an empty string.
+
+Focused verification of `tests/test_phase4_compliance.py` completed with 46 passed, 1 skipped and 6 subtests passed in 4.24 seconds.
+
+**Still pending:** independent PR #49 review and acceptance, formal ADR ratification, ranking-target acceptance, broader live validation, final MCP client demonstration and release approval. The historical combined synthetic P@5 remains 10%, below the historical 60% target. Historical live results are not fresh validation. Mock/thread-based concurrency tests do not establish production multi-user readiness.
+
+The 1 December verification results above remain historical evidence; this update does not replace them with a new full-suite result.

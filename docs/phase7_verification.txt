@@ -130,3 +130,25 @@ Latest result:
 - Human issue/PR/target/label/scope review remains pending.
 
 This strengthened checker result supersedes the earlier Phase 7 documentation-check output in this record. It does not establish independent review or release approval.
+
+9. Current follow-up — 2 December 2026
+
+Task 4d PR #49 has been created and its GitHub check succeeded. The earlier statement that the PR had not yet been created is historical and no longer describes the current status.
+
+CI workflow correction:
+- Restored `python -m pytest -q`.
+- Retained the Phase 7 documentation-check step.
+
+New regression coverage:
+- `analyze_playlist` with both `proposal_id` and `playlist_id`.
+- `analyze_playlist` with neither identifier.
+- `analyze_playlist` with an empty `proposal_id`.
+- `analyze_playlist` with an empty `playlist_id`.
+
+Focused test result:
+`python -m pytest tests/test_phase4_compliance.py -q`
+46 passed, 1 skipped, 6 subtests passed in 4.24 seconds.
+
+This is a focused test result, not a new full-suite result. The historical 1 December full-suite result remains unchanged.
+
+Independent review and acceptance of PR #49 remain pending. Formal ADR ratification, ranking acceptance, broader live validation, final MCP client demonstration and release approval also remain open. PR #14 remains a historical merge without recorded human approval.

@@ -180,3 +180,13 @@ Current local verification results are recorded in `docs/phase7_verification.txt
 The documentation checker passed locally, but independent Task 4d review, Task 4d PR checks, outstanding team acceptance decisions, final demonstration and release approval remain pending. See `docs/phase7_status.md` and `docs/github_handoff.md`.
 
 Keep private course specifications, credentials, tokens, personal information and raw restricted evaluation artifacts out of unauthorized distributions. No live API request is required for the documented local verification commands.
+
+## Task 4d Current Status — 2 December 2026
+
+Task 4d has been submitted as PR #49 and its GitHub check succeeded. The CI workflow runs `python -m pytest -q` and retains the Phase 7 documentation check.
+
+Four `analyze_playlist` invalid-argument regression tests were added. The focused command `python -m pytest tests/test_phase4_compliance.py -q` reported 46 passed, 1 skipped and 6 subtests passed in 4.24 seconds.
+
+The previously recorded 1 December full-suite result remains historical. Run `python -m pytest -q` again to obtain a current full-suite result; do not present the focused test result as a replacement.
+
+Independent PR #49 review and acceptance, outstanding team acceptance decisions, formal ADR ratification, broader live validation, the final MCP client demonstration and release approval remain pending. No production readiness or release approval is claimed.

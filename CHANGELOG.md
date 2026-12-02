@@ -1,4 +1,13 @@
-﻿# Changelog
+# Changelog
+
+## [Unreleased] - Task 4d reviewer corrections (2026-12-02)
+
+- Restored `python -m pytest -q` to the CI workflow while retaining the Phase 7 documentation check.
+- Added four `analyze_playlist` invalid-identifier regression tests covering both identifiers supplied, neither supplied, and empty values for either identifier.
+- Focused compliance verification: 46 passed, 1 skipped and 6 subtests passed in 4.24 seconds.
+- Submitted Task 4d as PR #49; its GitHub check succeeded.
+- Independent review and acceptance remain pending.
+- No new release version, release tag or production-readiness claim is made.
 
 ## [Unreleased] - Task 4d integration candidate (2026-12-01)
 
@@ -116,3 +125,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Consolidated recorded Linux and Windows performance and live pilot reports; preserved ranking and concurrency limitations.
 - Reconciled canonical user/developer, architecture, data-model and requirements documentation; per-ID traceability draft, current ADR catalogue and genuine-review handoff.
 - No runtime changes. No remote CI run, reviewed PR or release tag claimed. Team target, label and scope decisions pending.
+- Full regression suite: 265 passed, 1 skipped and 68 subtests passed in 14.85 seconds.
+- Local verification: all five local checks passed; Brain validation, skills validation and secret scanning passed.

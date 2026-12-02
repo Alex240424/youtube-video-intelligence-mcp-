@@ -194,3 +194,15 @@ Key reconciliation notes:
 ## Open Issues & Release Readiness Notes
 
 Rows `OPEN-1` through `OPEN-12` are included in the traceability matrix above. Formal ranking acceptance (`OPEN-12`), team ratification of proposed ADRs and response-time targets (`OPEN-10`), broader live validation, and final MCP client demonstration (`OPEN-11`) remain open.
+
+## Task 4d Current Integration Status — 2 December 2026
+
+PR #49 is the current Task 4d integration pull request. Its GitHub check succeeded. The CI workflow includes `python -m pytest -q` and retains the Phase 7 documentation check.
+
+Four regression tests were added for invalid `analyze_playlist` identifier combinations and empty identifier values. The focused compliance test file reported 46 passed, 1 skipped and 6 subtests passed in 4.24 seconds.
+
+This PR status does not close requirement-level acceptance issues. Existing open traceability items remain open until the responsible team members record their decisions and supporting evidence.
+
+Outstanding items include formal ratification of canonical ADRs, agreement on performance and ranking targets, broader live validation, and the final MCP client demonstration. Historical combined synthetic P@5 remains 10%, below the historical 60% target. Historical live results are not fresh validation. Mock/thread-based concurrency tests do not establish multi-user production readiness.
+
+PR #14 remains a historical merge with no recorded human approval. Independent review and acceptance of PR #49 remain pending.

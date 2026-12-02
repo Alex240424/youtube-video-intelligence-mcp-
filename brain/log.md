@@ -843,3 +843,36 @@ Use this format:
 
 **Next Steps:**
 -
+
+### 2026-12-02 - Task 4d reviewer corrections
+
+**Author:** Boyina Saketh
+**Branch:** `docs/final-integration`
+**Issue:** #48
+**Pull Request:** #49
+
+**Activities:**
+- Restored `python -m pytest -q` in `.github/workflows/ci.yml` while retaining the Phase 7 documentation check.
+- Added four `analyze_playlist` invalid-argument regression tests covering both IDs supplied, neither ID supplied, an empty `proposal_id`, and an empty `playlist_id`.
+- Focused verification of `tests/test_phase4_compliance.py`: 46 passed, 1 skipped, 6 subtests passed in 4.24 seconds.
+- Updated the knowledge index to link existing architecture, diagram, ADR, API, testing, verification and defect documentation.
+
+**Decisions:**
+- Preserve the historical 1 December verification results as historical evidence; do not rewrite them as 2 December results.
+- Keep PR #14's missing recorded human approval as a historical governance gap.
+- Keep canonical ADR ratification, ranking acceptance, broader live validation, final MCP client demonstration and release approval open.
+- Do not claim production readiness or release approval.
+
+**Progress:**
+- PR #49 exists and its GitHub check succeeded.
+- Independent review and acceptance of PR #49 remain pending.
+- The four focused `analyze_playlist` regression tests passed.
+- Full current verification and the remaining documentation reconciliation are still required.
+
+**Next Steps:**
+- Complete the Task 4d status updates across the review documents.
+- Run the full pytest suite and all applicable documentation, Brain, skills, security and lint checks.
+- Review the complete diff before staging or committing.
+- Do not merge PR #49 before independent review and acceptance.
+
+References: PR #49, `docs/phase7_status.md`, `docs/phase7_verification.txt`, `docs/traceability.md`, `tests/test_phase4_compliance.py`, `.github/workflows/ci.yml`.

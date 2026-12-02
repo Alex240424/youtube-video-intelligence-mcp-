@@ -32,6 +32,9 @@ jobs:
       - name: Lint (syntax and undefined names)
         run: ruff check --select E9,F63,F7,F82 src/yt_mcp scripts tests
 
+      - name: Run pytest regression suite
+        run: python -m pytest -q
+
       - name: Run Secret & Personal Data Scanner (NFR-SEC-2, NFR-SEC-5)
         run: python scripts/secret_scanner.py
 

@@ -72,3 +72,17 @@ Ruff is a development dependency; install it in a development environment if abs
 FR-5.8 → actual issue (pending) → actual reviewed PR (pending) → `brain/resources/playlist-approval-invariant.md` → ADR-015 → `src/yt_mcp/approval.py`, `services/persistent_proposals.py`, `tools/registry.py` → `tests/test_phase4_compliance.py` (CanonicalSkillTests, WriteReceiptTests) → `skills/video-to-playlist/SKILL.md` → Phase 5 live receipt summary. This is a valid local evidence chain; missing real links remain missing until the team supplies them.
 
 The Phase 7 consistency gate `python scripts/phase7_docs_check.py` compares nine documented tool schemas with canonical definitions, checks 165 formal requirement IDs and 12 open tracking IDs (177 unique traceability records), validates 43 active Brain note frontmatter records, checks current ADR and five skill citation targets, and parses workflow YAML. Run it in recorded environment. Legacy notes with incomplete historical metadata are explicitly marked rather than assigned invented dates/authors. Schema validation and passing local tests do not imply semantic review or actual remote CI execution.
+
+## Task 4d Handoff Update — 2 December 2026
+
+Task 4d has now been submitted as PR #49 from `docs/final-integration`. Its GitHub check succeeded. The earlier handoff statement that the Task 4d PR had not yet been submitted is historical.
+
+Corrections included:
+- Restored `python -m pytest -q` in `.github/workflows/ci.yml`.
+- Retained the Phase 7 documentation check.
+- Added four `analyze_playlist` invalid-identifier regression tests.
+- Focused compliance verification: 46 passed, 1 skipped, 6 subtests passed in 4.24 seconds.
+
+**Required before merge:** independent review and explicit acceptance of PR #49. Do not infer approval from a successful GitHub check.
+
+Preserve the historical governance gap for PR #14: it was merged without a recorded human approval. Canonical ADR ratification, ranking and performance target acceptance, broader live validation and final MCP client demonstration remain outstanding. No production readiness or release approval is claimed.
