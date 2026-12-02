@@ -65,18 +65,23 @@ class MCPServer:
         # Locate root directory for skill files
         self.root_dir = Path(__file__).resolve().parent.parent.parent
 
-    def handle_jsonrpc(self, request: Dict[str, Any]) -> Dict[str, Any]:
+    def handle_jsonrpc(self, request: Any) -> Optional[Dict[str, Any]]:
         """Dispatch incoming JSON-RPC 2.0 request and return structured response."""
+        if not isinstance(request, dict):
+            return {'jsonrpc': '2.0', 'id': None, 'error': {'code': -32600, 'message': 'Invalid request'}}
         req_id = request.get("id")
         method = request.get("method")
         params = request.get("params", {})
 
+        valid_id = req_id is None or type(req_id) in (str, int)
+        if request.get('jsonrpc') != '2.0' or not isinstance(method, str) or not valid_id:
+            return {'jsonrpc': '2.0', 'id': None, 'error': {'code': -32600, 'message': 'Invalid request'}}
         if 'id' not in request:
             return None  # JSON-RPC notifications never receive responses
-        if method == 'ping':
-            return {'jsonrpc':'2.0','id':req_id,'result':{}}
         if not isinstance(params, dict):
             return {'jsonrpc':'2.0','id':req_id,'error':{'code':-32602,'message':'Invalid params'}}
+        if method == 'ping':
+            return {'jsonrpc':'2.0','id':req_id,'result':{}}
         if method == "initialize":
             return {
                 "jsonrpc": "2.0",
@@ -106,6 +111,8 @@ class MCPServer:
         elif method == "tools/call":
             tool_name = params.get("name")
             arguments = params.get("arguments", {})
+            if not isinstance(tool_name, str):
+                return {'jsonrpc':'2.0','id':req_id,'error':{'code':-32602,'message':'Invalid tool name'}}
             resp: ToolResponse = self.registry.dispatch(tool_name, arguments)
 
             # Format in standard MCP tool call content shape
@@ -175,9 +182,11 @@ class MCPServer:
             }
 
         elif method == "resources/read":
-            uri = params.get("uri", "")
+            uri = params.get("uri")
+            if not isinstance(uri, str) or not uri:
+                return {'jsonrpc':'2.0','id':req_id,'error':{'code':-32602,'message':'Invalid resource URI'}}
             if uri.startswith("skill://"):
-                skill_name = uri.replace("skill://", "")
+                skill_name = uri.removeprefix("skill://")
                 if skill_name not in {"video-to-playlist", "local-check", "brain-ingest", "brain-refine", "brain-query"}:
                     return {"jsonrpc":"2.0","id":req_id,"error":{"code":-32602,"message":"Unknown skill"}}
                 skill_path = self.root_dir / "skills" / skill_name / "SKILL.md"
@@ -291,18 +300,22 @@ class MCPServer:
 
             try:
                 request = json.loads(line_str)
-                response = self.handle_jsonrpc(request)
-                if response is None:
-                    continue
+            except (ValueError, RecursionError):
+                response = {"jsonrpc": "2.0", "id": None,
+                            "error": {"code": -32700, "message": "Malformed JSON."}}
+            else:
+                try:
+                    response = self.handle_jsonrpc(request)
+                except Exception:
+                    # Do not disclose exception details or confuse internal faults
+                    # with malformed JSON. Preserve a valid request ID.
+                    req_id = request.get('id') if isinstance(request, dict) else None
+                    if isinstance(request, dict) and 'id' not in request:
+                        continue
+                    response = {"jsonrpc": "2.0", "id": req_id if type(req_id) in (str, int) else None,
+                                "error": {"code": -32603, "message": "Internal processing error."}}
+            if response is not None:
                 sys.stdout.write(json.dumps(response) + "\n")
-                sys.stdout.flush()
-            except Exception as e:
-                err_resp = {
-                    "jsonrpc": "2.0",
-                    "id": None,
-                    "error": {"code": -32700, "message": "Malformed request or internal processing error."},
-                }
-                sys.stdout.write(json.dumps(err_resp) + "\n")
                 sys.stdout.flush()
 
 

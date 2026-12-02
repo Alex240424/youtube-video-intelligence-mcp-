@@ -1,5 +1,7 @@
 # Phase 7 handoff status - Task 4d review candidate
 
+> **Current status (2 December 2026):** The supplied repository status records all 19 task PRs merged, including PR #49, with one historical approval exception (PR #14). PR #50 was independently approved at `a29473c391936ea2696eb4b8cd8a1c49b6f93c72` and merged at `da626f3cd550062f28bbe0d97d83b28b71170a76`; the supplied post-merge main CI run `46897009665` succeeded. Earlier candidate/pending-merge statements below are retained as historical snapshots, not current instructions. This additional audit is a local candidate, not a new reviewed merge. Formal release gates remain open; see [final audit report](final_audit_2026-12-02.md).
+
 Date: 1 December 2026. This document records the current local integration state. It is not a release approval or a claim that every requirement has been accepted.
 
 ## 1. Repository and branch

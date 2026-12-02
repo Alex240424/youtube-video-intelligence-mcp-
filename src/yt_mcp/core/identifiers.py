@@ -23,11 +23,11 @@ def parse_video_ref(text: str) -> str:
     
     Raises ValueError with field='video' if invalid.
     """
-    if not text:
+    if not isinstance(text, str) or not text.strip():
         raise ValueError("Video reference cannot be empty")
     
     text = text.strip()
-    if VIDEO_ID_REGEX.match(text):
+    if VIDEO_ID_REGEX.fullmatch(text):
         return text
 
     try:
@@ -47,7 +47,7 @@ def parse_video_ref(text: str) -> str:
     # Format 1: youtu.be/<id>
     if host == "youtu.be":
         path_parts = parsed.path.strip("/").split("/")
-        if path_parts and VIDEO_ID_REGEX.match(path_parts[0]):
+        if path_parts and VIDEO_ID_REGEX.fullmatch(path_parts[0]):
             return path_parts[0]
         raise ValueError(f"Invalid youtu.be path: '{parsed.path}'")
 
@@ -55,7 +55,7 @@ def parse_video_ref(text: str) -> str:
     if parsed.path == "/watch":
         qs = parse_qs(parsed.query)
         v_list = qs.get("v")
-        if v_list and VIDEO_ID_REGEX.match(v_list[0]):
+        if v_list and VIDEO_ID_REGEX.fullmatch(v_list[0]):
             return v_list[0]
         raise ValueError("Missing or invalid 'v' query parameter in /watch URL")
 
@@ -63,7 +63,7 @@ def parse_video_ref(text: str) -> str:
     parts = parsed.path.strip("/").split("/")
     if len(parts) >= 2 and parts[0] in ("shorts", "embed", "live"):
         vid = parts[1]
-        if VIDEO_ID_REGEX.match(vid):
+        if VIDEO_ID_REGEX.fullmatch(vid):
             return vid
         raise ValueError(f"Invalid {parts[0]} video ID: '{vid}'")
 
@@ -75,17 +75,17 @@ def parse_channel_ref(text: str) -> tuple[str, str]:
     
     Raises ValueError if invalid or if legacy /c/ URL is provided.
     """
-    if not text:
+    if not isinstance(text, str) or not text.strip():
         raise ValueError("Channel reference cannot be empty")
 
     text = text.strip()
 
     # Raw Channel ID: UC...
-    if CHANNEL_ID_REGEX.match(text):
+    if CHANNEL_ID_REGEX.fullmatch(text):
         return ("id", text)
 
     # Raw Handle: @...
-    if CHANNEL_HANDLE_REGEX.match(text):
+    if CHANNEL_HANDLE_REGEX.fullmatch(text):
         return ("handle", text)
 
     try:
@@ -96,7 +96,7 @@ def parse_channel_ref(text: str) -> tuple[str, str]:
     if parsed.scheme not in ("http", "https") or parsed.username or parsed.password:
         raise ValueError("Use an official HTTP(S) YouTube URL.")
     host = (parsed.hostname or "").lower()
-    if host and host not in ALLOWED_VIDEO_HOSTS:
+    if host not in ALLOWED_VIDEO_HOSTS or host == "youtu.be":
         raise ValueError(f"Invalid host '{parsed.hostname}'. Must be an official YouTube domain.")
 
     parts = parsed.path.strip("/").split("/")
@@ -104,13 +104,13 @@ def parse_channel_ref(text: str) -> tuple[str, str]:
         raise ValueError("Invalid YouTube channel URL path")
 
     if parts[0].startswith("@"):
-        if CHANNEL_HANDLE_REGEX.match(parts[0]):
+        if CHANNEL_HANDLE_REGEX.fullmatch(parts[0]):
             return ("handle", parts[0])
         raise ValueError(f"Invalid channel handle: '{parts[0]}'")
 
     if parts[0] == "channel" and len(parts) >= 2:
         cid = parts[1]
-        if CHANNEL_ID_REGEX.match(cid):
+        if CHANNEL_ID_REGEX.fullmatch(cid):
             return ("id", cid)
         raise ValueError(f"Invalid channel ID in URL: '{cid}'")
 

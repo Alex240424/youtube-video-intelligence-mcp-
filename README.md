@@ -79,7 +79,9 @@ Playlist creation requires explicit user confirmation.
 
 ## Project Status
 
-Currently working on Stage 1 — Requirements and Initial Setup.
+All 19 original task PRs are merged. The last supplied GitHub checkout was `da626f3` (PR #50, documentation cleanup); its post-merge offline CI passed. This audit candidate includes additional local fixes and is not yet independently reviewed or merged.
+
+Start with the [execution guide](EXECUTION_GUIDE.md) for installation and recorded-mode verification. See the [final audit report](docs/final_audit_2026-12-02.md) for the new fixes, tests and outstanding release gates. Recorded-mode success does not establish final live acceptance or production readiness.
 
 ## License
 

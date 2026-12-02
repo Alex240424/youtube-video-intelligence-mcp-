@@ -86,3 +86,7 @@ Related reviewed work: PR #32, PR #34 and PR #43.
 Verification used synthetic fixtures and mocked HTTP.
 Real multi-user deployment, exhaustive security coverage and live
 fault injection were not established by these tests.
+
+## Final integration audit (2 December 2026)
+
+See [final audit report](final_audit_2026-12-02.md) for FINAL-01 through FINAL-06, the reproduced defects, repair scope and fresh offline regression evidence. These local fixes are awaiting independent review; no issue or PR IDs have been assigned to them.
