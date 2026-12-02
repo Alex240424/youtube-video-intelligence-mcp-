@@ -22,6 +22,8 @@ related_issues:
 
 # Stage 4 Integration Review
 
+> **Current status (2 December 2026):** The supplied repository status records all 19 task PRs merged, including PR #49, with one historical approval exception (PR #14). PR #50 was independently approved at `a29473c391936ea2696eb4b8cd8a1c49b6f93c72` and merged at `da626f3cd550062f28bbe0d97d83b28b71170a76`; the supplied post-merge main CI run `46897009665` succeeded. Earlier candidate/pending-merge statements below are retained as historical snapshots, not current instructions. PR #51 includes the numeric-ID implementation at `dcdbdd4` and documentation reconciliation at `9f18d2d`. Offline PR CI passed on both commits. The reviewer confirmed the implementation, tests and reconciled verification counts. This status-only follow-up addresses the remaining wording clarification. Final independent approval and merge remain pending. No merge or release is claimed. Formal release gates remain open; see [final audit report](../../docs/final_audit_2026-12-02.md).
+
 ## Scope
 
 This review consolidates the available Stage 3 integration evidence, Stage 4 security and concurrency evaluation, ranking and performance evaluation, requirements traceability, and current release-readiness documentation.

@@ -1,8 +1,10 @@
 # YouTube Video Intelligence MCP — v1.3.1
 
+> **Current status (2 December 2026):** The supplied repository status records all 19 task PRs merged, including PR #49, with one historical approval exception (PR #14). PR #50 was independently approved at `a29473c391936ea2696eb4b8cd8a1c49b6f93c72` and merged at `da626f3cd550062f28bbe0d97d83b28b71170a76`; the supplied post-merge main CI run `46897009665` succeeded. Earlier candidate/pending-merge statements below are retained as historical snapshots, not current instructions. PR #51 includes the numeric-ID implementation at `dcdbdd4` and documentation reconciliation at `9f18d2d`. Offline PR CI passed on both commits. The reviewer confirmed the implementation, tests and reconciled verification counts. This status-only follow-up addresses the remaining wording clarification. Final independent approval and merge remain pending. No merge or release is claimed. Formal release gates remain open; see [final audit report](docs/final_audit_2026-12-02.md).
+
 ## 1. Windows installation and offline verification
 
-Keep the old project as a backup. Quit Claude Desktop and stop any manual MCP process. Extract this archive into a **new** folder. Open the extracted `project` folder in VS Code (not the parent). Python 3.12 recommended. No virtual environment, Git history, credential file or private state database is bundled.
+Keep the old project as a backup. Quit Claude Desktop and stop any manual MCP process. Extract this archive into a **new** folder. Open the extracted folder containing `src/`, `scripts/` and `requirements.txt` in VS Code. Python 3.12 recommended. No virtual environment, Git history, credential file or private state database is bundled.
 
 ```powershell
 python -m venv .venv
@@ -11,6 +13,7 @@ python -m pip install -r requirements.txt
 $env:PYTHONPATH="src"
 $env:YT_PROVIDER="recorded"
 Remove-Item Env:YT_FIXTURES_DIR -ErrorAction SilentlyContinue
+python -m pytest -q
 python -m unittest discover tests -v
 python scripts/local_check.py
 python scripts/demo.py
@@ -19,7 +22,7 @@ python scripts/validate_skills.py
 python scripts/secret_scanner.py
 ```
 
-Expected on the supplied archive: **219 tests (218 pass and one POSIX-only permission test skipped on Windows; 219 pass on Linux)**, all five local-check steps passed, demo passed, 41 brain notes with no broken links, 5 skills validated, 0 secret-scanner violations. These are offline checks, not proof of live results. On Linux/macOS use `source .venv/bin/activate`, `export PYTHONPATH=src`, `export YT_PROVIDER=recorded`.
+PR #51 adds nine regression test methods, including the numeric JSON-RPC ID follow-up. On the updated runtime at `dcdbdd4`, Windows verification reported **274 pytest tests passed, one expected POSIX-only permission test skipped, and 101 subtests passed**; local-check ran 232 unittest tests (one skipped). Linux audit verification reported 275 passed, 101 subtests passed and 232 local-check tests. The focused regression suite passed all nine methods (33 subtests). See [the final audit report](docs/final_audit_2026-12-02.md) for the baseline, initial audit and latest results separately. Expect all five local-check steps to pass, 54 Brain notes with zero broken links, five skills and zero scanner violations. These offline checks are not proof of live results. On Linux/macOS use `source .venv/bin/activate`, `export PYTHONPATH=src`, `export YT_PROVIDER=recorded`.
 
 Canonical runtime: `src/yt_mcp`. Legacy `src/youtube_mcp` and legacy tests are retained for reference/migration, not as the entry point. The original four PDFs and the separately supplied revised 17-page SRS are preserved; the 1.1, 1.2, 1.2.1 and 1.3 release notes describe implementation refinements to their historical design.
 
