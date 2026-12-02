@@ -3,7 +3,9 @@ title: stage2-integration-review
 type: project
 status: active
 date: 2026-11-28
-author: Anish Nagubandi
+tags: [project, integration, stage-2, review]
+authors:
+  - Anish Nagubandi
 requirement_ids:
 - FR-1
 - FR-2

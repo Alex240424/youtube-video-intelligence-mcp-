@@ -1,0 +1,154 @@
+# Phase 7 - Task 4d Local Verification Record
+
+Date: 1 December 2026
+Branch: docs/final-integration
+Issue: #48
+Base commit: e80a6aa064db79ae3ba9c87e94ef3888c430ecd8
+
+This record contains command outputs observed during the Task 4d local verification session. These results do not constitute independent human approval, successful Task 4d remote CI, or release sign-off.
+
+## 1. Automated tests
+
+Command:
+`python -m pytest -q`
+
+Result:
+261 passed, 1 skipped, 68 subtests passed in 22.17s.
+
+Separate integration command:
+`python scripts/local_check.py`
+
+Result:
+219 tests ran, 1 skipped. All five local verification steps passed:
+- Build and syntax check
+- Automated test suite
+- Start local server
+- Read-only tool invocation
+- Status reporting
+
+These are separate test commands and their counts are not interchangeable.
+
+## 2. Recorded-provider and scratch checks
+
+Command:
+`python scripts/phase5_verify.py`
+
+Result:
+Passed. MCP resources, source/trace/index/backlink checks, recorded-provider tool scenarios, simulated playlist approval flow and closing analytics passed. The script reported zero live API requests. Playlist approval was fixture-simulated, not a live account action.
+
+Command:
+`python scripts/phase5_refine_scratch.py`
+
+Result:
+Passed. The deliberately broken link was rejected; the scratch copy was repaired by consolidating a duplicate into a canonical note while retaining the unique observation and source. No scratch changes were merged into the production Brain.
+
+## 3. Brain, skills and secret scanning
+
+Command:
+`python scripts/validate_brain.py`
+
+Result:
+53 notes validated; 0 broken links.
+
+Command:
+`python scripts/validate_skills.py`
+
+Result:
+5 SKILL.md files validated successfully.
+
+Command:
+`python scripts/secret_scanner.py`
+
+Result:
+0 violations found.
+
+## 4. Ruff
+
+Command:
+`python -m ruff check --select E9,F63,F7,F82 src/yt_mcp scripts tests`
+
+Result:
+All checks passed.
+
+## 5. Phase 7 documentation consistency
+
+Command:
+`python scripts/phase7_docs_check.py`
+
+Result:
+- Nine documented schemas match canonical tool definitions.
+- 165 formal requirement IDs and 12 open tracking IDs recognized.
+- 177 unique traceability records and corresponding Brain note references checked.
+- 43 active Brain note frontmatter records validated.
+- Current ADRs and five skill citation targets passed.
+- Workflow YAML parsed successfully.
+
+The checker explicitly reports that human issue/PR/target/label/scope review remains pending. YAML parsing does not establish remote GitHub Actions execution.
+
+## 6. Git diff hygiene
+
+Command:
+`git diff --check`
+
+Result:
+No whitespace errors. Git displayed LF-to-CRLF conversion warnings for `docs/traceability.md` and `src/yt_mcp/tools/definitions.py`; these were line-ending warnings, not check failures.
+
+## 7. GitHub evidence verified separately
+
+- PR #47 (Task 4c) was merged and approved.
+- PR #47 `validate-and-test` check passed.
+- Main CI run 46682894851 succeeded on base commit e80a6aa064db79ae3ba9c87e94ef3888c430ecd8.
+- PR #14 is a historical exception: merged without a recorded human approval.
+- Task 4d PR has not yet been created. Its independent review and PR checks remain pending.
+
+## 8. Limitations and release gates
+
+- No successful live API run is claimed by this record.
+- Recorded-provider and fixture results are not evidence of live YouTube account actions.
+- Formal ranking acceptance, latency target agreement, deployment scope agreement and broader live validation remain open.
+- Privacy/restricted-material review and final demonstration sign-off remain required.
+- The local checks do not replace independent review or remote checks on the eventual Task 4d PR.
+
+Overall: the listed local verification commands passed. This is a local verification record, not a release approval.
+
+## 9. Strengthened documentation checker and traceability link audit
+
+Command:
+`python scripts/phase7_docs_check.py`
+
+Latest result:
+- Nine documented schemas match canonical tool definitions.
+- Exactly 165 formal requirement IDs and 12 expected open tracking IDs validated.
+- 177 unique traceability records and Brain note references checked.
+- All 177 status/gap descriptions are non-empty.
+- Issue URLs: 16 valid-format URLs; 161 explicitly Pending.
+- Reviewed PR URLs: 16 valid-format URLs; 161 explicitly Pending.
+- URL format validation does not verify remote existence, PR approval or review quality.
+- 43 active Brain note frontmatter records validated.
+- Current ADRs and five skill citation targets passed.
+- Workflow YAML parsed successfully.
+- Human issue/PR/target/label/scope review remains pending.
+
+This strengthened checker result supersedes the earlier Phase 7 documentation-check output in this record. It does not establish independent review or release approval.
+
+9. Current follow-up — 2 December 2026
+
+Task 4d PR #49 has been created and its GitHub check succeeded. The earlier statement that the PR had not yet been created is historical and no longer describes the current status.
+
+CI workflow correction:
+- Restored `python -m pytest -q`.
+- Retained the Phase 7 documentation-check step.
+
+New regression coverage:
+- `analyze_playlist` with both `proposal_id` and `playlist_id`.
+- `analyze_playlist` with neither identifier.
+- `analyze_playlist` with an empty `proposal_id`.
+- `analyze_playlist` with an empty `playlist_id`.
+
+Focused test result:
+`python -m pytest tests/test_phase4_compliance.py -q`
+46 passed, 1 skipped, 6 subtests passed in 4.24 seconds.
+
+This is a focused test result, not a new full-suite result. The historical 1 December full-suite result remains unchanged.
+
+Independent review and acceptance of PR #49 remain pending. Formal ADR ratification, ranking acceptance, broader live validation, final MCP client demonstration and release approval also remain open. PR #14 remains a historical merge without recorded human approval.

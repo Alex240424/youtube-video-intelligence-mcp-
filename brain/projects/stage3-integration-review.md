@@ -2,6 +2,9 @@
 title: Stage 3 Integration Review (Task 3f)
 date: 2026-11-30
 branch: test/offline-ci
+authors:
+  - Anish Nagubandi
+tags: [project, integration, stage-3, review]
 status: pending-review
 related_prs:
   - https://github.com/Alex240424/youtube-video-intelligence-mcp-/pull/41

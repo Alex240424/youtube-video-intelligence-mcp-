@@ -1,15 +1,15 @@
-# Current requirements traceability ? v1.3.1
+# Current requirements traceability - v1.3.1
 
-**Updated:** 1 December 2026 (Task 4c, Issue #46, PR #47 on `docs/task4c-traceability-and-review`; automation task 4c branch alias `docs/final-verification`)  
-**Verified Base Commit:** `1b9d29d` (PR #45 merged)  
+**Updated:** 2 December 2026 (Task 4d integration; Issue #48; PR #49; working branch `docs/final-integration`)
+**Verified Base Commit:** `e80a6aa064db79ae3ba9c87e94ef3888c430ecd8` (latest `origin/main` at Task 4d start; includes Task 4c merge PR #47). Independent verification completed for commit `259131e255dde7d3b903b7d992e3f2a9a11c312a`; formal PR acceptance and merge remain pending.
 **Authoritative Source:** `docs/Software_Requirements_Specification.pdf` (v0.2, 9 November 2026) and companion `docs/srs.md`.
 
-Exact requirement clauses remain in the authoritative PDFs; short labels below are navigation aids. Component paths without prefix refer to `src/yt_mcp/`; test filenames refer to `tests/`. All 22 missing Task 4c candidate files from `YouTube_MCP_Team_Automation_v2_1/reference` have been integrated after historical and privacy review, and `docs/traceability.csv` and `docs/traceability.md` are synchronized across all 165 rows (including `OPEN-1` through `OPEN-12`). Links are populated only where supported by actual merged PR/issue records; unsupported rows remain `Pending`.
+Exact requirement clauses remain in the authoritative PDFs; short labels below are navigation aids. Component paths without prefix refer to `src/yt_mcp/`; test filenames refer to `tests/`. All 22 missing Task 4c candidate files from `YouTube_MCP_Team_Automation_v2_1/reference` were integrated after historical and privacy review. `docs/traceability.csv` and `docs/traceability.md` are synchronized across all 177 rows, including `OPEN-1` through `OPEN-12`. Links are populated only where supported by actual merged PR/issue records; unsupported rows remain `Pending`.
 
 Key reconciliation notes:
-- **Ranking Execution vs. Acceptance (`TR-7` / `OPEN-12`):** Ranking evaluation execution is verified (`scripts/phase6_ranking.py`), and Task 4b PR `#45` (`1b9d29d`) was approved by `anishnagubandi`, but **formal ranking acceptance remains open**. Synthetic fixed-slot `P@5` is **6.67% (`1/15`)** for FR-1, **13.33% (`2/15`)** for FR-2, and **10% (`3/30`)** combined?below ADR-014's unmet historical `0.60` target?and independent public metadata verification plus broader live validation remain incomplete.
+- **Ranking Execution vs. Acceptance (`TR-7` / `OPEN-12`):** Ranking evaluation execution is verified (`scripts/phase6_ranking.py`), and Task 4b PR `#45` (`1b9d29d`) was approved by `anishnagubandi`, but **formal ranking acceptance remains open**. Synthetic fixed-slot `P@5` is **6.67% (`1/15`)** for FR-1, **13.33% (`2/15`)** for FR-2, and **10% (`3/30`)** combined, below ADR-014's historical `0.60` target. Independent public metadata verification and broader live validation remain incomplete.
 - **FR-4 Engagement Implementation:** `services/engagement.py` and `core/engagement.py` are retained as primary FR-4 implementation references.
-- **Historical & Branch Boundaries:** Historical reports/benchmarks are preserved as historical/pilot evidence without private data; Task 4c is reconciled to `docs/final-verification` for automation checks while PR `#47` remains on `docs/task4c-traceability-and-review` (no duplicate PR or issue created).
+- **Historical & Branch Boundaries:** Task 4c remains historical evidence: its merge PR `#47` used `docs/task4c-traceability-and-review`; the automation task 4c branch alias was `docs/final-verification`. The statement that Task 4d was being prepared separately on `docs/final-integration` from base commit `e80a6aa` and that no Task 4d PR had been created was accurate as of 1 December 2026. Task 4d is now submitted as PR #49.
 
 | Requirement / source page | Short source label | Component / artifact | Evidence | Skill | Brain note | Status / gap | Issue | Reviewed PR |
 |---|---|---|---|---|---|---|---|---|
@@ -194,3 +194,15 @@ Key reconciliation notes:
 ## Open Issues & Release Readiness Notes
 
 Rows `OPEN-1` through `OPEN-12` are included in the traceability matrix above. Formal ranking acceptance (`OPEN-12`), team ratification of proposed ADRs and response-time targets (`OPEN-10`), broader live validation, and final MCP client demonstration (`OPEN-11`) remain open.
+
+## Task 4d Current Integration Status — 2 December 2026
+
+PR #49 is the current Task 4d integration pull request. Its GitHub check succeeded. The CI workflow includes `python -m pytest -q` and retains the Phase 7 documentation check.
+
+Four regression tests were added for invalid `analyze_playlist` identifier combinations and empty identifier values. The focused compliance test file reported 46 passed, 1 skipped and 6 subtests passed in 4.24 seconds.
+
+This PR status does not close requirement-level acceptance issues. Existing open traceability items remain open until the responsible team members record their decisions and supporting evidence.
+
+Outstanding items include formal ratification of canonical ADRs, agreement on performance and ranking targets, broader live validation, and the final MCP client demonstration. Historical combined synthetic P@5 remains 10%, below the historical 60% target. Historical live results are not fresh validation. Mock/thread-based concurrency tests do not establish multi-user production readiness.
+
+PR #14 remains a historical merge with no recorded human approval. Independent verification is complete for commit `259131e255dde7d3b903b7d992e3f2a9a11c312a`: 265 pytest tests passed, 1 skipped and 68 subtests passed. The reported Phase 5/6/7 checks, 54 Brain notes, five skills and secret scanning passed. PR #49's GitHub check succeeded. Formal PR acceptance and merge remain pending.
