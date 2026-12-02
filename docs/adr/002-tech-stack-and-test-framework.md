@@ -2,7 +2,7 @@
 
 **Status:** Accepted  
 **Date:** 2026-11-07  
-**Deciders:** Team & Antigravity  
+**Deciders:** Team (AI-assisted draft)\
 **Requirements Trace:** D-2, OPEN-2, NFR-TST-1, TQ-1  
 **Distilled Brain Notes:** [[mcp-spec-2024-11-05]], [[provider-interface]]
 

@@ -2,7 +2,7 @@
 
 **Status:** Historical accepted record; reference reconciliation proposed  
 **Date:** 2026-11-20  
-**Deciders:** Luminous Group & Antigravity  
+**Deciders:** Luminous Group (AI-assisted draft)\
 **Resolves:** CON-2, FR-1, FR-2, FR-3  
 **Affected Specs:** L4-04, L4-05, L4-06  
 **Distilled Brain Notes:** [[similarity-techniques]]

@@ -1,7 +1,7 @@
 ---
 title: phase5-stage-evidence
 date: 2026-11-27
-authors: [ChatGPT]
+authors: [AI assistant]
 tags: [stage-review, phase5]
 ---
 # Current stage evidence and open gates

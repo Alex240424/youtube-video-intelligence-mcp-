@@ -2,7 +2,7 @@
 
 **Status:** Historical design proposal (reconciled with ADR-010 and ADR-018 in Task 2d; team ratification pending)
 **Date:** 2026-11-20
-**Deciders:** Luminous Group & Antigravity
+**Deciders:** Luminous Group (AI-assisted draft)
 **Resolves:** OPEN-14, CON-7, NFR-TST-1 to NFR-TST-4
 **Affected Specs:** L8
 **Distilled Brain Notes:** [[local-check]], [[second-brain-workflow]]

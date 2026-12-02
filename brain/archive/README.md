@@ -1,7 +1,7 @@
 ﻿---
 title: archive
 date: 2026-11-27
-authors: [ChatGPT]
+authors: [AI assistant]
 tags: [para, archive, historical-records]
 ---
 

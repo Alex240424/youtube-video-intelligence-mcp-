@@ -2,7 +2,7 @@
 
 **Status:** Accepted
 **Date:** 2026-11-20
-**Deciders:** Luminous Group & Antigravity
+**Deciders:** Luminous Group (AI-assisted draft)
 **Resolves:** OPEN-11, OPEN-12
 **Affected Specs:** L3, CON-6
 **Distilled Brain Notes:** [[oauth-scopes]], [[oauth-refresh-and-local-state]]

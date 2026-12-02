@@ -2,7 +2,7 @@
 
 **Status:** Accepted  
 **Date:** 2026-11-20  
-**Deciders:** Luminous Group & Antigravity  
+**Deciders:** Luminous Group (AI-assisted draft)\
 **Resolves:** CON-6, CON-7, TQ-5, NFR-TST-2  
 **Affected Specs:** L2  
 **Distilled Brain Notes:** [[provider-interface]]

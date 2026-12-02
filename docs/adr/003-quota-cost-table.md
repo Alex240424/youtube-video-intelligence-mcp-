@@ -2,7 +2,7 @@
 
 **Status:** Accepted
 **Date:** 2026-11-20
-**Deciders:** Luminous Group & Antigravity
+**Deciders:** Luminous Group (AI-assisted draft)
 **Resolves:** ADR-005 (scope clarification), OPEN-15
 **Affected Specs:** L0, L5, CON-3
 **Distilled Brain Notes:** [[quota-costs]], [[quota-and-performance-governance]]

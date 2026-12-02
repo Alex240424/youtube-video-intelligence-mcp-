@@ -2,7 +2,7 @@
 
 **Status:** Historical design proposal (reconciled with ADR-015; team ratification pending)
 **Date:** 2026-11-07
-**Deciders:** Team & Antigravity
+**Deciders:** Team (AI-assisted draft)
 **Requirements Trace:** FR-5.2, FR-5.3, D-1, OPEN-1
 **Distilled Brain Notes:** [[playlist-constraint-satisfaction]], [[playlist-duration-selection]], [[iso8601-durations]]
 

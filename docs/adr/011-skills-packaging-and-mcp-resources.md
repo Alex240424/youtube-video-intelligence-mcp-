@@ -2,7 +2,7 @@
 
 **Status:** Accepted  
 **Date:** 2026-11-20  
-**Deciders:** Luminous Group & Antigravity  
+**Deciders:** Luminous Group (AI-assisted draft)\
 **Resolves:** OPEN-16 (R-3 refinement)  
 **Affected Specs:** L6, L7  
 **Distilled Brain Notes:** [[agent-skills-format]]

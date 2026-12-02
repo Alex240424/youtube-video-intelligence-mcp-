@@ -1,7 +1,7 @@
 ---
 title: canonical-video-relevance
 date: 2026-11-27
-authors: [ChatGPT]
+authors: [AI assistant]
 tags: [technical-research, phase5]
 ---
 

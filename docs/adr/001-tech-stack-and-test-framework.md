@@ -2,7 +2,7 @@
 
 **Status:** Accepted  
 **Date:** 2026-11-20  
-**Deciders:** Project team [individual names withheld] & Antigravity  
+**Deciders:** Project team [individual names withheld] (AI-assisted draft)\
 **Resolves:** OPEN-2, CON-7  
 **Affected Specs:** L0, L4  
 **Distilled Brain Notes:** [[code-quality-and-linting]], [[agent-skills-format]]

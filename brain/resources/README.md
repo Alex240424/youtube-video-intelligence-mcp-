@@ -1,7 +1,7 @@
 ---
 title: resources
 date: 2026-11-27
-authors: [ChatGPT]
+authors: [AI assistant]
 tags: [para, resources, technical-research]
 ---
 

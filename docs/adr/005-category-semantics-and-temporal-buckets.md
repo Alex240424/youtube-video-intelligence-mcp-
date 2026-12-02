@@ -2,7 +2,7 @@
 
 **Status:** Historical accepted record; reference reconciliation proposed  
 **Date:** 2026-11-07  
-**Deciders:** Team & Antigravity  
+**Deciders:** Team (AI-assisted draft)\
 **Requirements Trace:** D-5, OPEN-6, FR-4.2, FR-4.3  
 **Distilled Brain Notes:** [[engagement-metrics]]
 

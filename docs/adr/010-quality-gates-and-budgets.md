@@ -2,7 +2,7 @@
 
 **Status:** Historical design proposal (reconciled with ADR-012 and ADR-018 in Task 2d; team ratification pending)
 **Date:** 2026-11-07
-**Deciders:** Team & Antigravity
+**Deciders:** Team (AI-assisted draft)
 **Requirements Trace:** D-10, OPEN-10, TQ-5, TQ-6, NFR-QUO-5
 **Distilled Brain Notes:** [[local-check]], [[quota-costs]]
 
