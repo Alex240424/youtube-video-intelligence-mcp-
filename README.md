@@ -79,7 +79,7 @@ Playlist creation requires explicit user confirmation.
 
 ## Project Status
 
-All 19 original task PRs are merged. The supplied main baseline is `da626f3` (PR #50, documentation cleanup); its post-merge offline CI passed. The additional audit is open in PR #51. The numeric-ID follow-up at `dcdbdd4` passed offline PR CI; the reviewer confirmed the updated implementation and tests, with final approval pending documentation reconciliation.
+All 19 original task PRs are merged. The supplied main baseline is `da626f3` (PR #50, documentation cleanup); its post-merge offline CI passed. PR #51 includes the numeric-ID implementation at `dcdbdd4` and documentation reconciliation at `9f18d2d`. Offline PR CI passed on both commits. The reviewer confirmed the implementation, tests and reconciled verification counts. This status-only follow-up addresses the remaining wording clarification. Final independent approval and merge remain pending.
 
 Start with the [execution guide](EXECUTION_GUIDE.md) for installation and recorded-mode verification. See the [final audit report](docs/final_audit_2026-12-02.md) for the new fixes, tests and outstanding release gates. Recorded-mode success does not establish final live acceptance or production readiness.
 

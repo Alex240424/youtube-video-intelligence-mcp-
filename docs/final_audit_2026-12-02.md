@@ -1,6 +1,6 @@
 # Final integration audit — 2 December 2026
 
-Status: PR #51 is open, with final approval pending documentation reconciliation. The input ZIP's Git archive comment identifies baseline `da626f3cd550062f28bbe0d97d83b28b71170a76` (merged PR #50). The initial audit was pushed at `d9328b9`; the numeric-ID follow-up was pushed at `dcdbdd4c737653ff2d81add37252d27ae87a7ffe`. The reviewer confirmed the updated implementation and regression tests. No merge or release is claimed.
+Status: PR #51 includes the numeric-ID implementation at `dcdbdd4` and documentation reconciliation at `9f18d2d`. Offline PR CI passed on both commits. The reviewer confirmed the implementation, tests and reconciled verification counts. This status-only follow-up addresses the remaining wording clarification. Final independent approval and merge remain pending. The input ZIP's Git archive comment identifies baseline `da626f3cd550062f28bbe0d97d83b28b71170a76` (merged PR #50). The initial audit was pushed at `d9328b9`; the numeric-ID follow-up was pushed at `dcdbdd4c737653ff2d81add37252d27ae87a7ffe`. The reviewer confirmed the updated implementation and regression tests. No merge or release is claimed.
 
 ## Reproduced defects and repairs
 
@@ -49,7 +49,7 @@ Linux results are from the updated local audit; Windows results are from the sup
 | Ruff (E9,F63,F7,F82) | Not independently run | Passed |
 | Brain, skills and scanner | Earlier audit evidence above | 54 notes, 0 broken links; 5 skills; 0 scanner violations |
 
-The supplied PR #51 terminal output reports successful offline CI (38 seconds) on `dcdbdd4c737653ff2d81add37252d27ae87a7ffe`. The reviewer confirmed the implementation and tests, but final approval remains pending. The benchmark, ranking, concurrency and recorded workflow results in the initial audit table were not rerun as part of this documentation update. Ruff and google-auth-oauthlib were unavailable in the original Linux audit environment. No live API calls, actual external playlist writes, OAuth login or real multi-account test were performed. The scanner is not proof that secrets never existed in Git history.
+The supplied PR #51 terminal output reports successful offline CI (38 seconds) on `dcdbdd4c737653ff2d81add37252d27ae87a7ffe`. The reviewer also confirmed the reconciled documentation and successful CI on documentation commit `9f18d2d` (workflow run `46922165153`). Final independent approval of this status-only follow-up remains pending. The benchmark, ranking, concurrency and recorded workflow results in the initial audit table were not rerun as part of this documentation update. Ruff and google-auth-oauthlib were unavailable in the original Linux audit environment. No live API calls, actual external playlist writes, OAuth login or real multi-account test were performed. The scanner is not proof that secrets never existed in Git history.
 
 ## GitHub and acceptance boundaries
 
