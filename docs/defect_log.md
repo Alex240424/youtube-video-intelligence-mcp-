@@ -89,4 +89,4 @@ fault injection were not established by these tests.
 
 ## Final integration audit (2 December 2026)
 
-See [final audit report](final_audit_2026-12-02.md) for FINAL-01 through FINAL-06, the reproduced defects, repair scope and fresh offline regression evidence. These local fixes are awaiting independent review; no issue or PR IDs have been assigned to them.
+See [final audit report](final_audit_2026-12-02.md) for FINAL-01 through FINAL-06 and the numeric JSON-RPC ID follow-up, reproduced defects, repair scope and offline regression evidence. These fixes are tracked in PR #51; the numeric-ID follow-up at `dcdbdd4` passed offline PR CI and was reviewed. Final approval and merge remain pending.

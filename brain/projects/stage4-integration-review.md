@@ -22,7 +22,7 @@ related_issues:
 
 # Stage 4 Integration Review
 
-> **Current status (2 December 2026):** The supplied repository status records all 19 task PRs merged, including PR #49, with one historical approval exception (PR #14). PR #50 was independently approved at `a29473c391936ea2696eb4b8cd8a1c49b6f93c72` and merged at `da626f3cd550062f28bbe0d97d83b28b71170a76`; the supplied post-merge main CI run `46897009665` succeeded. Earlier candidate/pending-merge statements below are retained as historical snapshots, not current instructions. This additional audit is a local candidate, not a new reviewed merge. Formal release gates remain open; see [final audit report](../../docs/final_audit_2026-12-02.md).
+> **Current status (2 December 2026):** The supplied repository status records all 19 task PRs merged, including PR #49, with one historical approval exception (PR #14). PR #50 was independently approved at `a29473c391936ea2696eb4b8cd8a1c49b6f93c72` and merged at `da626f3cd550062f28bbe0d97d83b28b71170a76`; the supplied post-merge main CI run `46897009665` succeeded. Earlier candidate/pending-merge statements below are retained as historical snapshots, not current instructions. The additional audit is open in PR #51; the numeric-ID follow-up at `dcdbdd4` passed offline PR CI and was reviewed, with final approval pending documentation reconciliation. No merge or release is claimed. Formal release gates remain open; see [final audit report](../../docs/final_audit_2026-12-02.md).
 
 ## Scope
 
