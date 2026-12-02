@@ -1,10 +1,11 @@
 # ADR-006: Proposal Content Hash and Two-Step Write Flow
 
-**Status:** Historical design proposal (reconciled with ADR-015; team ratification pending)
-**Date:** 2026-11-20
-**Deciders:** Luminous Group (AI-assisted draft)
-**Resolves:** CON-8, FR-5.6
-**Affected Specs:** L1, L6, L5
+**Status:** Historical design proposal (reconciled with ADR-015; team ratification pending)\
+**Date:** 2026-11-20\
+**Deciders:** Luminous Group\
+**AI assistance:** Antigravity (drafting assistance)\
+**Resolves:** CON-8, FR-5.6\
+**Affected Specs:** L1, L6, L5\
 **Distilled Brain Notes:** [[hash-bound-proposals]], [[playlist-approval-invariant]], [[write-outcome-recovery]]
 
 ## Context

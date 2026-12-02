@@ -1,8 +1,8 @@
 ﻿# ADR-007: Cache Storage and TTL
 
-**Status:** Accepted
-**Date:** 2026-11-07
-**Deciders:** Luminous Group
+**Status:** Accepted\
+**Date:** 2026-11-07\
+**Deciders:** Luminous Group\
 **Distilled Brain Notes:** [[quota-ledger-and-cache]]
 
 ## Context

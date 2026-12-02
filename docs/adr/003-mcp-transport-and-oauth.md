@@ -1,9 +1,10 @@
 # ADR-003: MCP Transport Protocols and OAuth Architecture
 
-**Status:** Accepted  
-**Date:** 2026-11-07  
-**Deciders:** Team (AI-assisted draft)\
-**Requirements Trace:** D-3, OPEN-3, IF-2, IF-6, NFR-SEC-1  
+**Status:** Accepted\
+**Date:** 2026-11-07\
+**Deciders:** Team\
+**AI assistance:** Antigravity (drafting assistance)\
+**Requirements Trace:** D-3, OPEN-3, IF-2, IF-6, NFR-SEC-1\
 **Distilled Brain Notes:** [[mcp-spec-2024-11-05]], [[oauth-scopes]]
 
 ## Context

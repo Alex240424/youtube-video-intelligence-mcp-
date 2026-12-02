@@ -1,10 +1,11 @@
 # ADR-011: Skills Packaging, MCP Resources, and Skill Validation
 
-**Status:** Accepted  
-**Date:** 2026-11-20  
-**Deciders:** Luminous Group (AI-assisted draft)\
-**Resolves:** OPEN-16 (R-3 refinement)  
-**Affected Specs:** L6, L7  
+**Status:** Accepted\
+**Date:** 2026-11-20\
+**Deciders:** Luminous Group\
+**AI assistance:** Antigravity (drafting assistance)\
+**Resolves:** OPEN-16 (R-3 refinement)\
+**Affected Specs:** L6, L7\
 **Distilled Brain Notes:** [[agent-skills-format]]
 
 ## Context

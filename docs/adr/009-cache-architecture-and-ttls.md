@@ -1,8 +1,8 @@
 ﻿# ADR-009: Cache Architecture and TTLs
 
-**Status:** Accepted
-**Date:** 2026-11-20
-**Deciders:** Luminous Group
+**Status:** Accepted\
+**Date:** 2026-11-20\
+**Deciders:** Luminous Group\
 **Distilled Brain Notes:** [[quota-ledger-and-cache]]
 
 ## Context

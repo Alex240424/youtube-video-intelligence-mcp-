@@ -1,9 +1,10 @@
 # ADR-008: Agent Skills Packaging and MCP Discovery
 
-**Status:** Accepted  
-**Date:** 2026-11-07  
-**Deciders:** Team (AI-assisted draft)\
-**Requirements Trace:** D-8, OPEN-9, SK-1, SK-2, SK-3  
+**Status:** Accepted\
+**Date:** 2026-11-07\
+**Deciders:** Team\
+**AI assistance:** Antigravity (drafting assistance)\
+**Requirements Trace:** D-8, OPEN-9, SK-1, SK-2, SK-3\
 **Distilled Brain Notes:** [[agent-skills-format]]
 
 ## Context
