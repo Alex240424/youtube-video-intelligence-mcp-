@@ -22,6 +22,36 @@ class FinalAuditTests(unittest.TestCase):
             with self.subTest(request=request):
                 self.assertEqual(self.server.handle_jsonrpc(request)['error']['code'], -32600)
 
+    def test_numeric_request_ids(self):
+        for req_id in (0, -7, 1.5, -2.25, 0.0, 2.0, 'request-1', None):
+            with self.subTest(req_id=req_id):
+                response = self.server.handle_jsonrpc({'jsonrpc': '2.0', 'id': req_id,
+                                                       'method': 'ping'})
+                self.assertEqual(response, {'jsonrpc': '2.0', 'id': req_id, 'result': {}})
+                self.assertIs(type(response['id']), type(req_id))
+        for req_id in (True, False, float('nan'), float('inf'), -float('inf')):
+            with self.subTest(req_id=req_id):
+                response = self.server.handle_jsonrpc({'jsonrpc': '2.0', 'id': req_id,
+                                                       'method': 'ping'})
+                self.assertEqual(response['error']['code'], -32600)
+                self.assertIsNone(response['id'])
+
+    def test_numeric_ids_stdio_success_and_error(self):
+        requests = [json.dumps({'jsonrpc': '2.0', 'id': 1.5, 'method': 'ping'}),
+                    json.dumps({'jsonrpc': '2.0', 'id': -2.25, 'method': 'tools/list'}),
+                    json.dumps({'jsonrpc': '2.0', 'id': False, 'method': 'ping'})]
+        stdout = io.StringIO()
+        with patch('sys.stdin', io.StringIO('\n'.join(requests))), redirect_stdout(stdout), redirect_stderr(io.StringIO()), \
+             patch.object(self.server.registry, 'get_tool_definitions', side_effect=RuntimeError('private error')):
+            self.server.run_stdio()
+        responses = [json.loads(line) for line in stdout.getvalue().splitlines()]
+        self.assertEqual(len(responses), 3)
+        self.assertEqual(responses[0], {'jsonrpc': '2.0', 'id': 1.5, 'result': {}})
+        self.assertEqual(responses[1]['id'], -2.25)
+        self.assertEqual(responses[1]['error']['code'], -32603)
+        self.assertIsNone(responses[2]['id'])
+        self.assertEqual(responses[2]['error']['code'], -32600)
+
     def test_invalid_params(self):
         for method, params in [('ping', []), ('resources/read', {'uri': None}),
                                ('resources/read', {'uri': 42}), ('resources/read', {}),

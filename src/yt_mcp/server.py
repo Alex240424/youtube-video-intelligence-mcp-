@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 from yt_mcp.approval import local_approval
 from yt_mcp import __version__
@@ -25,6 +26,12 @@ from yt_mcp.tools.registry import ToolRegistry
 SERVER_NAME = "youtube-video-intelligence-mcp"
 SERVER_VERSION = __version__
 PROTOCOL_VERSION = "2024-11-05"
+
+
+def _valid_request_id(value: Any) -> bool:
+    """Accept JSON-RPC IDs without treating booleans as numbers."""
+    return (value is None or type(value) in (str, int)
+            or (type(value) is float and math.isfinite(value)))
 
 
 class MCPServer:
@@ -73,7 +80,7 @@ class MCPServer:
         method = request.get("method")
         params = request.get("params", {})
 
-        valid_id = req_id is None or type(req_id) in (str, int)
+        valid_id = _valid_request_id(req_id)
         if request.get('jsonrpc') != '2.0' or not isinstance(method, str) or not valid_id:
             return {'jsonrpc': '2.0', 'id': None, 'error': {'code': -32600, 'message': 'Invalid request'}}
         if 'id' not in request:
@@ -312,7 +319,7 @@ class MCPServer:
                     req_id = request.get('id') if isinstance(request, dict) else None
                     if isinstance(request, dict) and 'id' not in request:
                         continue
-                    response = {"jsonrpc": "2.0", "id": req_id if type(req_id) in (str, int) else None,
+                    response = {"jsonrpc": "2.0", "id": req_id if _valid_request_id(req_id) else None,
                                 "error": {"code": -32603, "message": "Internal processing error."}}
             if response is not None:
                 sys.stdout.write(json.dumps(response) + "\n")
