@@ -55,3 +55,20 @@ On Linux/macOS: create `.venv`, run `.venv/bin/python -m pip install -r requirem
 4. Disclose the remaining evaluation limits and open requirements from the audit. Do not claim the ranking target passed. The revised schedule and other new changes have not run on remote GitHub Actions.
 
 If the deadline requires uploading a ZIP, this is the corrected locally verified candidate; it is not a substitute for the Stage 4 live review or final GitHub release evidence.
+
+## Latest client acceptance update — 4 December 2026
+
+All five functional requirement areas have been demonstrated live.
+
+The video-to-playlist workflow completed actual playlist creation,
+independent desktop approval and closing analytics. The private
+playlist was independently verified in YouTube.
+
+The brain-query client demonstration and local-check report
+interpretation also completed successfully.
+
+See [Final Agent Skills Demonstration](docs/final_agent_skills_demo.md).
+
+Earlier pending-demonstration statements describe historical snapshots.
+Remaining review, ranking, traceability, deployment and release
+limitations are explicitly retained.
