@@ -1,0 +1,32 @@
+LIVE ACCEPTANCE: 2026-12-04T22:53:11.537253+05:30
+Server: 1.3.1
+Read-only verification; no playlist creation
+
+=== FR-1 find_similar_videos ===
+SUCCESS: True
+QUOTA: {'spent': 204, 'remaining': 9795, 'cache_hits': 0}
+RESULT COUNT: 5
+Result contents suppressed
+
+=== FR-2 find_similar_channels ===
+SUCCESS: True
+QUOTA: {'spent': 451, 'remaining': 9344, 'cache_hits': 0}
+RESULT COUNT: 5
+Result contents suppressed
+
+=== FR-3 recommend_videos ===
+SUCCESS: True
+QUOTA: {'spent': 120, 'remaining': 9224, 'cache_hits': 0}
+RESULT COUNT: 5
+WATCH HISTORY USED: False
+Result contents suppressed
+
+=== FR-5 planning plan_playlist ===
+SUCCESS: True
+QUOTA: {'spent': 201, 'remaining': 9023, 'cache_hits': 0}
+VIDEO COUNT: 6
+TOTAL SECONDS: 1647
+CONFIRMATION REQUIRED: True
+Result contents suppressed
+
+No playlist creation requested.

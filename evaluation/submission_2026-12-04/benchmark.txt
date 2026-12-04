@@ -1,0 +1,22 @@
+get_video_details: 60 successful calls
+find_similar_videos: 60 successful calls
+find_similar_channels: 60 successful calls
+recommend_videos: 60 successful calls
+analyze_engagement: 60 successful calls
+plan_playlist: 60 successful calls
+analyze_playlist: 60 successful calls
+get_video_details        cold n=30/30 median=0.14 ms p95=0.44 ms credits=1.0 hits=0.0
+get_video_details        warm n=30/30 median=0.11 ms p95=0.23 ms credits=0.0 hits=1.0
+find_similar_videos      cold n=30/30 median=1.25 ms p95=1.60 ms credits=203.0 hits=0.0
+find_similar_videos      warm n=30/30 median=1.12 ms p95=1.43 ms credits=0.0 hits=5.0
+find_similar_channels    cold n=30/30 median=10.06 ms p95=13.69 ms credits=410.0 hits=0.0
+find_similar_channels    warm n=30/30 median=9.84 ms p95=11.08 ms credits=0.0 hits=14.0
+recommend_videos         cold n=30/30 median=0.93 ms p95=1.20 ms credits=108.0 hits=0.0
+recommend_videos         warm n=30/30 median=0.83 ms p95=1.17 ms credits=3.0 hits=6.0
+analyze_engagement       cold n=30/30 median=0.26 ms p95=0.35 ms credits=5.0 hits=0.0
+analyze_engagement       warm n=30/30 median=0.21 ms p95=0.27 ms credits=3.0 hits=2.0
+plan_playlist            cold n=30/30 median=1.39 ms p95=1.69 ms credits=201.0 hits=0.0
+plan_playlist            warm n=30/30 median=1.37 ms p95=1.79 ms credits=0.0 hits=3.0
+analyze_playlist         cold n=30/30 median=0.19 ms p95=0.40 ms credits=2.0 hits=0.0
+analyze_playlist         warm n=30/30 median=0.15 ms p95=0.21 ms credits=0.0 hits=2.0
+Credits: 28080 (simulated across independent runs); skipped: 0; reports: benchmark.json, benchmark.csv

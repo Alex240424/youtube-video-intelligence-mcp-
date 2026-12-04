@@ -19,6 +19,8 @@ from yt_mcp.providers.base import Provider, CallRecord
 
 
 def parse_provider_channel_ref(provider, ref):
+    if not isinstance(ref, str):
+        raise ValueError("Channel reference must be a string.")
     backend = getattr(provider, "provider", provider)
     if isinstance(backend, RecordedProvider):
         value = ref.strip()
@@ -26,7 +28,7 @@ def parse_provider_channel_ref(provider, ref):
             return "id", value
         parsed = urlparse(value)
         parts = parsed.path.strip("/").split("/")
-        if parsed.scheme in ("http", "https") and parsed.hostname in ALLOWED_VIDEO_HOSTS and len(parts) == 2 and parts[0] == "channel" and parts[1] in backend._channels:
+        if parsed.scheme in ("http", "https") and not parsed.username and not parsed.password and parsed.hostname in ALLOWED_VIDEO_HOSTS - {"youtu.be"} and len(parts) == 2 and parts[0] == "channel" and parts[1] in backend._channels:
             return "id", parts[1]
     return parse_channel_ref(ref)
 

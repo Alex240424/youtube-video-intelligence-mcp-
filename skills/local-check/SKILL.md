@@ -13,7 +13,7 @@ This skill executes the mandatory 5-step local health check before committing co
    - Run compilation and syntax validation: `python -m compileall src tests`.
    - Ensure zero syntax or import errors.
 2. **Step 2: Run Automated Test Suite**
-   - Run complete offline test suite: `python -m unittest discover tests`.
+   - Run complete offline test suite: `python -m pytest -q tests`.
    - Ensure 100% pass rate with zero network calls and 0 quota consumed.
 3. **Step 3: Start Local Server**
    - Launch the MCP server instance in a subprocess or test harness in offline fixture mode.

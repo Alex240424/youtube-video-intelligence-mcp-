@@ -1,0 +1,64 @@
+fixture
+  video synth_vid01: relevant 0/0 returned; P@5=0.000
+  video synth_vid03: relevant 1/1 returned; P@5=0.200
+  video synth_vid05: relevant 0/0 returned; P@5=0.000
+  channel UC_synth_educational: relevant 1/1 returned; P@5=0.200
+  channel UC_synth_quantum_lab: relevant 1/1 returned; P@5=0.200
+  channel UC_synth_baker: relevant 0/0 returned; P@5=0.000
+{
+  "video": {
+    "seeds": 3,
+    "relevant": 1,
+    "returned": 1,
+    "requested_slots": 15,
+    "micro_precision_returned": 1.0,
+    "micro_precision_at_k": 0.06666666666666667
+  },
+  "channel": {
+    "seeds": 3,
+    "relevant": 2,
+    "returned": 2,
+    "requested_slots": 15,
+    "micro_precision_returned": 1.0,
+    "micro_precision_at_k": 0.13333333333333333
+  },
+  "combined": {
+    "seeds": 6,
+    "relevant": 3,
+    "returned": 3,
+    "requested_slots": 30,
+    "micro_precision_returned": 1.0,
+    "micro_precision_at_k": 0.1
+  }
+}
+historical_live
+  video aircAruvnKk: relevant 5/5 returned; P@5=1.000
+  channel UCYO_jab_esuFRV4b17AJtAw: relevant 4/5 returned; P@5=0.800
+  channel UC8butISFwT-Wl7EV0hUK0BQ: relevant 4/4 returned; P@5=0.800
+{
+  "video": {
+    "seeds": 1,
+    "relevant": 5,
+    "returned": 5,
+    "requested_slots": 5,
+    "micro_precision_returned": 1.0,
+    "micro_precision_at_k": 1.0
+  },
+  "channel": {
+    "seeds": 2,
+    "relevant": 8,
+    "returned": 9,
+    "requested_slots": 10,
+    "micro_precision_returned": 0.8888888888888888,
+    "micro_precision_at_k": 0.8
+  },
+  "combined": {
+    "seeds": 3,
+    "relevant": 13,
+    "returned": 14,
+    "requested_slots": 15,
+    "micro_precision_returned": 0.9285714285714286,
+    "micro_precision_at_k": 0.8666666666666667
+  }
+}
+Offline evaluation only; human label review and broader live sampling pending.

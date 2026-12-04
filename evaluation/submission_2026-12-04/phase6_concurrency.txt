@@ -1,0 +1,33 @@
+{
+  "mode": "mock HTTP / separate session registries / shared temporary SQLite ledger",
+  "sessions": [
+    {
+      "namespace": "synthetic_a",
+      "requests": 20,
+      "http_attempts": 11,
+      "credits": 11,
+      "cache_hits": 9,
+      "cache_entries": 1
+    },
+    {
+      "namespace": "synthetic_b",
+      "requests": 20,
+      "http_attempts": 11,
+      "credits": 11,
+      "cache_hits": 9,
+      "cache_entries": 1
+    }
+  ],
+  "global_credits": 22,
+  "reserved_after": 0,
+  "parallel_overlap_verified": "barrier in both first authenticated HTTP requests",
+  "cross_namespace_proposal_access_denied": true,
+  "reservation_race": {
+    "admitted": 1,
+    "rejected": 1,
+    "spent": 8,
+    "remaining": 2
+  },
+  "limitation": "Live stdio deployment uses one anon OAuth session per local configuration. No simultaneous independent Google accounts demonstrated. Shared project quota aggregate/by-tool totals are intentionally visible; recent charge rows are namespace filtered. Cache separation here depends on distinct registry/provider/cache instances, not a multi-tenant shared cache."
+}
+PASS scoped mock concurrency; full multi-authorized-user deployment remains unverified.

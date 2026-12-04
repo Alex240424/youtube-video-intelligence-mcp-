@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] - Submission audit (2026-12-04)
+
+- Schedule a separate quota-bounded weekly public metadata health check; keep manual dispatch.
+- Reject malformed fixture channel URLs and unsupported provider modes.
+- Run the full offline pytest suite in local-check; extend secret scanning to GitHub token patterns and directory symlinks.
+- Record new regression evidence and outstanding acceptance gates in `docs/submission_audit_2026-12-04.md`.
+- No remote merge, reviewed PR, new release tag or live API run is asserted.
+
 ## [Unreleased] - Task 4d reviewer corrections (2026-12-02)
 
 - Restored `python -m pytest -q` to the CI workflow while retaining the Phase 7 documentation check.

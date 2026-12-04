@@ -1,0 +1,1 @@
+[OK] Validated 5 SKILL.md file(s) successfully.

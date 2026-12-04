@@ -14,7 +14,7 @@ $env:PYTHONPATH="src"
 $env:YT_PROVIDER="recorded"
 Remove-Item Env:YT_FIXTURES_DIR -ErrorAction SilentlyContinue
 python -m pytest -q
-python -m unittest discover tests -v
+python -m pytest -q
 python scripts/local_check.py
 python scripts/demo.py
 python scripts/validate_brain.py
@@ -22,7 +22,7 @@ python scripts/validate_skills.py
 python scripts/secret_scanner.py
 ```
 
-PR #51 adds nine regression test methods, including the numeric JSON-RPC ID follow-up. On the updated runtime at `dcdbdd4`, Windows verification reported **274 pytest tests passed, one expected POSIX-only permission test skipped, and 101 subtests passed**; local-check ran 232 unittest tests (one skipped). Linux audit verification reported 275 passed, 101 subtests passed and 232 local-check tests. The focused regression suite passed all nine methods (33 subtests). See [the final audit report](docs/final_audit_2026-12-02.md) for the baseline, initial audit and latest results separately. Expect all five local-check steps to pass, 54 Brain notes with zero broken links, five skills and zero scanner violations. These offline checks are not proof of live results. On Linux/macOS use `source .venv/bin/activate`, `export PYTHONPATH=src`, `export YT_PROVIDER=recorded`.
+Historical 2 December verification (see [4 December submission audit](docs/submission_audit_2026-12-04.md) for current counts): PR #51 adds nine regression test methods, including the numeric JSON-RPC ID follow-up. On the updated runtime at `dcdbdd4`, Windows verification reported **274 pytest tests passed, one expected POSIX-only permission test skipped, and 101 subtests passed**; local-check ran 232 unittest tests (one skipped). Linux audit verification reported 275 passed, 101 subtests passed and 232 local-check tests. The focused regression suite passed all nine methods (33 subtests). See [the final audit report](docs/final_audit_2026-12-02.md) for the baseline, initial audit and latest results separately. The historical run had all five local-check steps pass, 54 Brain notes with zero broken links, five skills and zero scanner violations. Current counts are in the submission audit; local-check now runs the full pytest suite. These offline checks are not proof of live results. On Linux/macOS use `source .venv/bin/activate`, `export PYTHONPATH=src`, `export YT_PROVIDER=recorded`.
 
 Canonical runtime: `src/yt_mcp`. Legacy `src/youtube_mcp` and legacy tests are retained for reference/migration, not as the entry point. The original four PDFs and the separately supplied revised 17-page SRS are preserved; the 1.1, 1.2, 1.2.1 and 1.3 release notes describe implementation refinements to their historical design.
 
@@ -115,7 +115,7 @@ $env:YT_CONFIG_PATH = (Resolve-Path config.toml).Path
 $env:YT_PROVIDER = "recorded"
 Remove-Item Env:YT_FIXTURES_DIR -ErrorAction SilentlyContinue
 & $py -c "import yt_mcp; print(yt_mcp.__version__)"
-& $py -m unittest discover tests -q
+& $py -m pytest -q
 & $py scripts/local_check.py
 ```
 
@@ -138,7 +138,7 @@ $env:YT_CONFIG_PATH = (Resolve-Path config.toml).Path
 $env:YT_PROVIDER = "recorded"
 Remove-Item Env:YT_FIXTURES_DIR -ErrorAction SilentlyContinue
 & $py -c "import yt_mcp; print(yt_mcp.__version__)"
-& $py -m unittest discover tests -q
+& $py -m pytest -q
 & $py scripts/local_check.py
 & $py scripts/demo.py
 & $py scripts/validate_brain.py

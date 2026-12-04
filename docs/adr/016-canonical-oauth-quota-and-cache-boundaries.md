@@ -255,8 +255,20 @@ quota ledger, not the cache.
 
 #### Privacy and invalidation behaviour
 
-The reference cache avoids caching OAuth-only live provider
-responses because they may contain private data.
+The integrated development branch removes the blanket OAuth-only
+cache restriction only for verified public video metadata. This does not mean that all
+OAuth responses are safe to cache.
+
+Video metadata is eligible for the shared public cache only when the
+response is non-empty, contains every requested video ID, and every
+returned video has an explicitly confirmed `public` privacy status.
+Empty, partial, private, unlisted, and unknown-privacy responses are
+not cached. OAuth-only channel and search responses remain uncached;
+other existing private-data exclusions are unchanged.
+
+This is an implementation change under review. It must be distinguished
+from the historical reference-runtime behaviour described above and
+must be verified by the integrated regression tests before approval.
 
 For live providers:
 

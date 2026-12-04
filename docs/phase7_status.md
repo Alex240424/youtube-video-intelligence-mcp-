@@ -1,5 +1,9 @@
 # Phase 7 handoff status - Task 4d review candidate
 
+> **Latest acceptance evidence (4 December 2026, 22:53 IST):** [Final acceptance summary](final_acceptance_2026-12-04.md) records the final Windows tests, recorded demonstration, successful live OAuth refresh and live read/planning checks. Live writes, native client skill walkthrough, final review and remote release remain unverified. Earlier counts and pending-read statements below are historical.
+
+> **Later local evidence update (4 December 2026):** see [final group evidence](final_group_evidence_2026-12-04.md) for the current candidate, 174/177 proposed mapped records, cache changes, prior remote evidence and remaining gates. Earlier counts and status statements below describe historical snapshots.
+
 > **Current status (2 December 2026):** The supplied repository status records all 19 task PRs merged, including PR #49, with one historical approval exception (PR #14). PR #50 was independently approved at `a29473c391936ea2696eb4b8cd8a1c49b6f93c72` and merged at `da626f3cd550062f28bbe0d97d83b28b71170a76`; the supplied post-merge main CI run `46897009665` succeeded. Earlier candidate/pending-merge statements below are retained as historical snapshots, not current instructions. PR #51 includes the numeric-ID implementation at `dcdbdd4` and documentation reconciliation at `9f18d2d`. Offline PR CI passed on both commits. The reviewer confirmed the implementation, tests and reconciled verification counts. This status-only follow-up addresses the remaining wording clarification. Final independent approval and merge remain pending. No merge or release is claimed. Formal release gates remain open; see [final audit report](final_audit_2026-12-02.md).
 
 Date: 1 December 2026. This document records the current local integration state. It is not a release approval or a claim that every requirement has been accepted.
@@ -53,7 +57,7 @@ The checker explicitly leaves human issue/PR/target/label/scope review pending. 
 
 ## 5. Live API workflow boundary
 
-`.github/workflows/live-api.yml` is manually triggered with `workflow_dispatch` and has `contents: read` permission. It passes the `YOUTUBE_API_KEY` repository secret to `scripts/live_check.py` as `YT_API_KEY`.
+Historical Task 4c configuration: `.github/workflows/live-api.yml` was manually triggered with `workflow_dispatch`. The 4 December candidate adds a weekly schedule (Monday 03:17 UTC), retains manual dispatch and `contents: read` permission; see [submission audit](submission_audit_2026-12-04.md). It passes the `YOUTUBE_API_KEY` repository secret to `scripts/live_check.py` as `YT_API_KEY`.
 
 The script requires that key, dispatches `get_video_details` for `YT_TEST_VIDEO_ID` (default `dQw4w9WgXcQ`), and constructs `QuotaGuard(3)`. This documents the configured quota guard; it must not be described as three retries or three API calls. Do not claim a successful live run unless an actual Actions run confirms it.
 

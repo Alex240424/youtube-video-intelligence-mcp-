@@ -254,7 +254,7 @@ class YouTubeProvider:
                     duration_seconds=dur_sec,
                     language=lang,
                     language_basis=language_basis,
-                    privacy=status.get("privacyStatus", "public"),
+                    privacy=status.get("privacyStatus", "unknown"),
                 )
                 videos.append(v)
 

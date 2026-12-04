@@ -5,7 +5,6 @@ from __future__ import annotations
 import compileall
 import json
 import sys
-import unittest
 from pathlib import Path
 
 # Add src and project root to path
@@ -15,9 +14,7 @@ sys.path.insert(0, str(ROOT_DIR / "src"))
 
 import subprocess
 import os
-# Local-check must never inherit a live-provider selection.
-os.environ["YT_PROVIDER"] = "recorded"
-from yt_mcp.server import MCPServer
+# Both subprocesses explicitly select recorded mode.
 
 
 def run_step_1_build() -> bool:
@@ -31,11 +28,15 @@ def run_step_1_build() -> bool:
 
 def run_step_2_tests() -> bool:
     """Step 2: Run automated test suite offline."""
-    loader = unittest.TestLoader()
-    suite = loader.discover(start_dir=str(ROOT_DIR / "tests"))
-    runner = unittest.TextTestRunner(verbosity=0)
-    result = runner.run(suite)
-    return result.wasSuccessful()
+    env = dict(os.environ, PYTHONPATH=str(ROOT_DIR / "src"), YT_PROVIDER="recorded")
+    env.pop("YT_FIXTURES_DIR", None)
+    try:
+        result = subprocess.run([sys.executable, "-m", "pytest", "-q", "tests"],
+                                cwd=ROOT_DIR, env=env, timeout=180)
+        return result.returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        print("Automated test suite failed to start or timed out.")
+        return False
 
 
 def run_step_3_start_server():

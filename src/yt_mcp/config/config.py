@@ -6,7 +6,7 @@ import math
 import os
 from pathlib import Path
 import tomllib
-from typing import Any, List
+from typing import Any, List, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
@@ -201,7 +201,7 @@ class AuthConfig(BaseModel):
 
 class ServerConfig(BaseModel):
     model_config = ConfigDict(frozen=True)
-    provider: str = Field(default="recorded")
+    provider: Literal["recorded", "live"] = "recorded"
 
 
 class Config(BaseModel):

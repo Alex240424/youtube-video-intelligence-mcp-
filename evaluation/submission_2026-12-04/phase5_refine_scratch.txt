@@ -1,0 +1,3 @@
+BEFORE: scratch validator rejected a deliberate broken link.
+AFTER: merged duplicate into canonical note, retained unique observation and source, repaired link to canonical concept; scratch validator passed.
+Scratch copy only; no synthetic defects or observations merged into production Brain.

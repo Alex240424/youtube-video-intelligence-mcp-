@@ -8,6 +8,8 @@ from pathlib import Path
 
 # Sensitive patterns
 SECRET_PATTERNS = [
+    (re.compile(r"gh[pousr]_[A-Za-z0-9]{36,}"), "GitHub Token"),
+    (re.compile(r"github_pat_[A-Za-z0-9_]{30,}"), "GitHub Fine-Grained Token"),
     (re.compile(r"AIza[0-9A-Za-z-_]{35}"), "Google API Key"),
     (re.compile(r"ya29\.[0-9A-Za-z\-_]{20,}"), "Google OAuth Access Token"),
     (re.compile(r"-----BEGIN (?:(?:RSA|EC|DSA|OPENSSH|ENCRYPTED) )?PRIVATE KEY-----"), "Private Key"),
@@ -60,10 +62,12 @@ def scan_file(file_path: Path) -> list[str]:
 def scan_directory(root_dir: Path) -> list[str]:
     all_violations = []
     for p in root_dir.rglob("*"):
-        if p.is_dir() or any(part in IGNORED_DIRS for part in p.parts):
+        if any(part in IGNORED_DIRS for part in p.relative_to(root_dir).parts):
             continue
         if p.is_symlink():
             all_violations.append(f"Unexpected symlink: {p}")
+            continue
+        if p.is_dir():
             continue
         if p.suffix.lower() in {'.sqlite', '.sqlite3', '.db', '.zip', '.pkl'} or p.name.lower() in {'tokens.json', 'client_secret.json', 'credentials.json'}:
             all_violations.append(f"Unreviewed private-state or archive file: {p}")

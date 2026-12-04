@@ -1,0 +1,679 @@
+find_similar_videos {
+  "ok": true,
+  "data": {
+    "seed": {
+      "id": "synth_vid01",
+      "title": "Quantum Mechanics and Wavefunctions Explained"
+    },
+    "results": [
+      {
+        "video_id": "synth_vid04",
+        "title": "Quantum Teleportation and Entanglement",
+        "channel": "Quantum Lab",
+        "duration_seconds": 850,
+        "score": 0.3611,
+        "reasons": [
+          {
+            "signal": "text",
+            "shared_terms": [
+              "quantum",
+              "physics"
+            ],
+            "contribution": 0.139145
+          },
+          {
+            "signal": "category",
+            "shared_category": "28",
+            "contribution": 0.075
+          },
+          {
+            "signal": "language",
+            "matching_language": "en",
+            "contribution": 0.075
+          },
+          {
+            "signal": "duration",
+            "duration_closeness": 0.96,
+            "contribution": 0.071908
+          }
+        ]
+      }
+    ],
+    "candidates_considered": 3,
+    "dropped": 2,
+    "relevance_basis": "title_and_tags_with_clean_description_fallback",
+    "qualified_candidates": 1
+  },
+  "text": "Found 1 similar videos for seed synth_vid01.",
+  "error": null,
+  "quota": {
+    "spent": 203,
+    "remaining": 9797,
+    "cache_hits": 0
+  }
+}
+find_similar_channels {
+  "ok": true,
+  "data": {
+    "seed": {
+      "id": "UC_synth_educational",
+      "title": "Synthetic Education"
+    },
+    "results": [
+      {
+        "channel_id": "UC_synth_quantum_lab",
+        "title": "Quantum Lab",
+        "score": 0.5136,
+        "reasons": [
+          {
+            "signal": "text",
+            "contribution": 0.364598,
+            "shared_terms": [
+              "quantum",
+              "physics"
+            ],
+            "classified_subjects": [
+              "quantum mechanics"
+            ],
+            "lexical_similarity": 0.209433,
+            "subject_similarity": 1.0
+          },
+          {
+            "signal": "language",
+            "contribution": 0.05
+          },
+          {
+            "signal": "size",
+            "contribution": 0.042474
+          },
+          {
+            "signal": "topics",
+            "shared_topics": [
+              "physics",
+              "quantum"
+            ],
+            "contribution": 0.033333
+          },
+          {
+            "signal": "duration",
+            "contribution": 0.023195
+          }
+        ],
+        "profile_evidence": {
+          "basis": "sampled_uploads",
+          "videos_sampled": 2,
+          "videos_with_topic_overlap": 2,
+          "overlap_fraction": 1.0,
+          "upload_window_fetched": 2,
+          "window_truncated": false,
+          "global_text_similarity": 0.1827,
+          "best_cluster_similarity": 0.2495,
+          "matched_subject_terms": [
+            "physics",
+            "quantum"
+          ],
+          "matched_classified_subjects": [
+            "quantum mechanics"
+          ],
+          "classified_subject_similarity": 1.0,
+          "lexical_text_similarity": 0.2094,
+          "matching_upload_examples": [
+            {
+              "video_id": "synth_vid03",
+              "title": "Linear Algebra for Quantum Computing",
+              "subjects": [
+                "quantum mechanics"
+              ]
+            },
+            {
+              "video_id": "synth_vid04",
+              "title": "Quantum Teleportation and Entanglement",
+              "subjects": [
+                "quantum mechanics"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "candidates_considered": 1,
+    "dropped": 0,
+    "qualified_candidates": 1,
+    "relevance_basis": "sampled_video_content_and_channel_metadata",
+    "discovery_queries": [
+      "quantum mechanics",
+      "quantum",
+      "schrodinger equation",
+      "mechanics wavefunction"
+    ],
+    "seed_profile": {
+      "uploads_fetched": 2,
+      "videos_sampled": 2,
+      "window_truncated": false,
+      "sampling_strategy": "evenly_spaced_within_bounded_upload_window",
+      "subject_queries": [
+        "quantum mechanics",
+        "quantum",
+        "schrodinger equation",
+        "mechanics wavefunction"
+      ],
+      "top_subject_terms": [
+        "quantum",
+        "schrodinger",
+        "equation",
+        "mathematics",
+        "mechanics",
+        "physics",
+        "potential",
+        "science",
+        "wavefunction",
+        "well"
+      ],
+      "classification_basis": "title_subject_vocabulary",
+      "classified_subject_counts": {
+        "quantum mechanics": 2
+      },
+      "sampled_titles": [
+        "Quantum Mechanics and Wavefunctions Explained",
+        "Schrodinger Equation and Potential Wells"
+      ]
+    },
+    "discovery_diagnostics": {
+      "fallback_used": true,
+      "searches": [
+        {
+          "query": "quantum mechanics",
+          "candidate_channels": 1,
+          "search_video_ids": 4,
+          "resolved_videos": 4,
+          "seed_videos_excluded": 2,
+          "videos_without_topic_evidence": 0,
+          "videos_with_topic_evidence": 2
+        },
+        {
+          "query": "quantum",
+          "candidate_channels": 1,
+          "search_video_ids": 4,
+          "resolved_videos": 4,
+          "seed_videos_excluded": 2,
+          "videos_without_topic_evidence": 0,
+          "videos_with_topic_evidence": 2
+        },
+        {
+          "query": "schrodinger equation",
+          "candidate_channels": 0,
+          "search_video_ids": 1,
+          "resolved_videos": 1,
+          "seed_videos_excluded": 1,
+          "videos_without_topic_evidence": 0,
+          "videos_with_topic_evidence": 0
+        },
+        {
+          "query": "mechanics wavefunction",
+          "candidate_channels": 0,
+          "search_video_ids": 1,
+          "resolved_videos": 1,
+          "seed_videos_excluded": 1,
+          "videos_without_topic_evidence": 0,
+          "videos_with_topic_evidence": 0
+        }
+      ],
+      "channels_independently_sampled": 1,
+      "sample_limit": 20,
+      "search_limit": 4,
+      "rejection_counts": {},
+      "rejected_candidates": []
+    }
+  },
+  "text": "Found 1 similar channels for seed UC_synth_educational.",
+  "error": null,
+  "quota": {
+    "spent": 408,
+    "remaining": 9389,
+    "cache_hits": 2
+  }
+}
+recommend_videos {
+  "ok": true,
+  "data": {
+    "results": [
+      {
+        "video_id": "synth_vid04",
+        "title": "Quantum Teleportation and Entanglement",
+        "channel": "Quantum Lab",
+        "duration_seconds": 850,
+        "score": 0.4133,
+        "reasons": [
+          {
+            "signal": "text",
+            "contribution": 0.08831,
+            "shared_terms": [
+              "quantum",
+              "physics"
+            ]
+          },
+          {
+            "signal": "preferred_creator",
+            "contribution": 0.15
+          },
+          {
+            "signal": "preferred_category",
+            "contribution": 0.1
+          },
+          {
+            "signal": "preferred_duration_range",
+            "contribution": 0.075
+          }
+        ]
+      }
+    ],
+    "basis": {
+      "likes": 2,
+      "subscriptions": 1,
+      "playlist_items": 2
+    },
+    "watch_history_used": false,
+    "coverage": {
+      "limits": {
+        "max_likes": 100,
+        "max_subscriptions": 100,
+        "max_playlists": 10,
+        "max_playlist_items": 100
+      },
+      "likes_truncated": false,
+      "subscriptions_truncated": false,
+      "playlists_truncated": false,
+      "distinct_preference_items": 4
+    }
+  },
+  "text": "Generated 1 recommendations from taste profile without watch history.",
+  "error": null,
+  "quota": {
+    "spent": 108,
+    "remaining": 9281,
+    "cache_hits": 0
+  }
+}
+analyze_engagement {
+  "ok": true,
+  "data": {
+    "scope": "all",
+    "bucket": "month",
+    "total_items": 5,
+    "top_channels": [
+      {
+        "name": "Synthetic Education",
+        "count": 4,
+        "share": 0.8
+      },
+      {
+        "name": "Quantum Lab",
+        "count": 1,
+        "share": 0.2
+      }
+    ],
+    "top_categories": [
+      {
+        "category_id": "28",
+        "count": 4,
+        "share": 1.0
+      }
+    ],
+    "channel_distribution": [
+      {
+        "name": "Synthetic Education",
+        "count": 4,
+        "share": 0.8
+      },
+      {
+        "name": "Quantum Lab",
+        "count": 1,
+        "share": 0.2
+      }
+    ],
+    "category_distribution": [
+      {
+        "category_id": "28",
+        "count": 4,
+        "share": 1.0
+      }
+    ],
+    "entry_counts": {
+      "video_entries": 4,
+      "subscription_entries": 1,
+      "known_video_durations": 4,
+      "available_videos_missing_category": 0,
+      "known_channel_entries": 5,
+      "categorized_video_entries": 4
+    },
+    "trend": [
+      {
+        "bucket": "2024-01",
+        "count": 5
+      }
+    ],
+    "duration": {
+      "mean_seconds": 1012.5,
+      "median_seconds": 975.0,
+      "min_seconds": 900,
+      "max_seconds": 1200,
+      "histogram": {
+        "<4min": 0,
+        "4-10min": 0,
+        "10-20min": 3,
+        "20-40min": 1,
+        "40-60min": 0,
+        ">60min": 0
+      },
+      "unknown_count": 0
+    },
+    "unavailable": {
+      "missing_channel": 0,
+      "missing_category": 0,
+      "category_not_applicable_or_unavailable": 1,
+      "missing_timestamp": 0,
+      "unavailable_videos": 0
+    },
+    "highlights": [
+      "Most represented creator in your library is Synthetic Education representing 80% of activity.",
+      "Average video duration is approximately 17 minutes."
+    ],
+    "coverage": {
+      "limits": {
+        "max_likes": 100,
+        "max_subscriptions": 100,
+        "max_playlists": 10,
+        "max_playlist_items": 100
+      },
+      "likes_truncated": false,
+      "subscriptions_truncated": false,
+      "playlists_truncated": false
+    }
+  },
+  "text": "Completed engagement analysis for scope 'all' over 5 items.",
+  "error": null,
+  "quota": {
+    "spent": 3,
+    "remaining": 9278,
+    "cache_hits": 2
+  }
+}
+plan_playlist {
+  "ok": true,
+  "data": {
+    "proposal_id": "e023a2c6-0cd0-4c99-bbf4-f31dbfc5b274",
+    "title": "Playlist: Quantum",
+    "videos": [
+      {
+        "id": "synth_vid04",
+        "title": "Quantum Teleportation and Entanglement",
+        "channel_id": "UC_synth_quantum_lab",
+        "channel_title": "Quantum Lab",
+        "duration_seconds": 850,
+        "language": "en",
+        "language_basis": "metadata_only",
+        "score": 0.6634,
+        "topic_term_coverage": 1.0,
+        "title_term_coverage": 1.0
+      },
+      {
+        "id": "synth_vid01",
+        "title": "Quantum Mechanics and Wavefunctions Explained",
+        "channel_id": "UC_synth_educational",
+        "channel_title": "Synthetic Education",
+        "duration_seconds": 900,
+        "language": "en",
+        "language_basis": "metadata_only",
+        "score": 0.6475,
+        "topic_term_coverage": 1.0,
+        "title_term_coverage": 1.0
+      }
+    ],
+    "total_seconds": 1750,
+    "constraint_report": {
+      "topic": {
+        "met": true,
+        "excluded_low_relevance": 1,
+        "basis": "metadata_only_title_and_tag_topic_coverage",
+        "minimum_term_coverage": 0.6666666666666666,
+        "excluded_study_roadmaps": 0,
+        "note": "Lexical relevance is not proof of curriculum quality or spoken content."
+      },
+      "min_video_seconds": {
+        "requested": 60,
+        "met": true,
+        "excluded_too_short": 0
+      },
+      "max_video_seconds": {
+        "requested": 1200,
+        "met": true,
+        "excluded_too_long": 1
+      },
+      "language": {
+        "requested": "any",
+        "met": true,
+        "basis": "metadata_only_primary_language",
+        "all_selected_have_matching_metadata": true,
+        "uncertain_selected": 0,
+        "wrong_language_excluded": 0,
+        "unknown_language_excluded": 0
+      },
+      "total_seconds": {
+        "requested": 1800,
+        "achieved": 1750,
+        "tolerance": 0.1,
+        "met": true
+      }
+    },
+    "expires_at": "2026-12-04T16:43:51.527138+00:00",
+    "requires_user_confirmation": true,
+    "estimated_write_cost": 151,
+    "privacy": "private",
+    "content_hash": "b14ac0119e98b8c54290131c6f44281c70ad3d4c4c53b4ad1e393b070614a368"
+  },
+  "text": "Prepared proposal e023a2c6-0cd0-4c99-bbf4-f31dbfc5b274 containing 2 videos (1750s). User confirmation required before creation.",
+  "error": null,
+  "quota": {
+    "spent": 101,
+    "remaining": 9177,
+    "cache_hits": 1
+  }
+}
+create_playlist {
+  "ok": false,
+  "data": null,
+  "text": null,
+  "error": {
+    "code": "PROPOSAL_INVALID",
+    "message": "PROPOSAL_INVALID: Independent user approval required.",
+    "retryable": false,
+    "field": null,
+    "next_step": "Create a new proposal.",
+    "details": {}
+  },
+  "quota": {
+    "spent": 0,
+    "remaining": 9177,
+    "cache_hits": 0
+  }
+}
+Simulating independent human approval in fixture mode ONLY
+create_playlist {
+  "ok": true,
+  "data": {
+    "status": "created",
+    "playlist_id": "PL_rec_0001",
+    "playlist_url": "https://www.youtube.com/playlist?list=PL_rec_0001",
+    "created_items": [
+      "synth_vid04",
+      "synth_vid01"
+    ],
+    "failed_items": [],
+    "unknown_items": [],
+    "not_attempted_items": [],
+    "playlist_creation_unknown": false,
+    "playlist_creation_error": null
+  },
+  "text": "Playlist created at https://www.youtube.com/playlist?list=PL_rec_0001 with 2 items.",
+  "error": null,
+  "quota": {
+    "spent": 151,
+    "remaining": 9026,
+    "cache_hits": 0
+  }
+}
+analyze_playlist {
+  "ok": true,
+  "data": {
+    "write_receipt": {
+      "status": "created",
+      "playlist_id": "PL_rec_0001",
+      "playlist_url": "https://www.youtube.com/playlist?list=PL_rec_0001",
+      "created_items": [
+        "synth_vid04",
+        "synth_vid01"
+      ],
+      "failed_items": [],
+      "unknown_items": [],
+      "not_attempted_items": [],
+      "playlist_creation_unknown": false,
+      "playlist_creation_error": null,
+      "legacy_outcome_note": null,
+      "reconciliation_required": false
+    },
+    "total_duration_seconds": 1750,
+    "video_count": 2,
+    "truncated": false,
+    "channels_represented": 2,
+    "channel_distribution": [
+      {
+        "channel": "Quantum Lab",
+        "count": 1,
+        "share": 0.5
+      },
+      {
+        "channel": "Synthetic Education",
+        "count": 1,
+        "share": 0.5
+      }
+    ],
+    "duration_spread": {
+      "mean_seconds": 875,
+      "median_seconds": 875.0,
+      "min_seconds": 850,
+      "max_seconds": 900,
+      "iqr_seconds": 50
+    },
+    "unknown_duration_count": 0,
+    "unavailable_video_count": 0,
+    "languages": [
+      "en"
+    ]
+  },
+  "text": "Analyzed playlist containing 2 videos from 2 channels.",
+  "error": null,
+  "quota": {
+    "spent": 0,
+    "remaining": 9026,
+    "cache_hits": 0
+  }
+}
+get_quota_status {
+  "ok": true,
+  "data": {
+    "budget": 10000,
+    "spent_today": 974,
+    "remaining": 9026,
+    "resets_at": "00:00 Pacific Time",
+    "by_tool": {
+      "find_similar_videos": 203,
+      "find_similar_channels": 408,
+      "recommend_videos": 108,
+      "analyze_engagement": 3,
+      "plan_playlist": 101,
+      "create_playlist": 151,
+      "analyze_playlist": 0
+    },
+    "recent_calls": [
+      {
+        "timestamp": "2026-12-04T16:13:51.381114+00:00",
+        "tool": "find_similar_videos",
+        "units": 203,
+        "user_ns": "anon"
+      },
+      {
+        "timestamp": "2026-12-04T16:13:51.389608+00:00",
+        "tool": "find_similar_channels",
+        "units": 408,
+        "user_ns": "anon"
+      },
+      {
+        "timestamp": "2026-12-04T16:13:51.390289+00:00",
+        "tool": "recommend_videos",
+        "units": 108,
+        "user_ns": "anon"
+      },
+      {
+        "timestamp": "2026-12-04T16:13:51.390698+00:00",
+        "tool": "analyze_engagement",
+        "units": 3,
+        "user_ns": "anon"
+      },
+      {
+        "timestamp": "2026-12-04T16:13:51.527522+00:00",
+        "tool": "plan_playlist",
+        "units": 101,
+        "user_ns": "anon"
+      },
+      {
+        "timestamp": "2026-12-04T16:13:51.528044+00:00",
+        "tool": "create_playlist",
+        "units": 0,
+        "user_ns": "anon"
+      },
+      {
+        "timestamp": "2026-12-04T16:13:51.528889+00:00",
+        "tool": "create_playlist",
+        "units": 151,
+        "user_ns": "anon"
+      },
+      {
+        "timestamp": "2026-12-04T16:13:51.529235+00:00",
+        "tool": "analyze_playlist",
+        "units": 0,
+        "user_ns": "anon"
+      }
+    ],
+    "cache": {
+      "hits_today": 5,
+      "hits_this_session": 5,
+      "scope": "current_server_process"
+    },
+    "auth": {
+      "state": "fixture",
+      "scopes": [],
+      "testing_mode_warning": true,
+      "testing_mode_note": "Google Testing-mode refresh tokens may expire after seven days; reauthorize locally if refresh fails."
+    },
+    "accounting_basis": "in_memory_fixture_or_local_estimates",
+    "quota_units_kind": "conservative_local_budget_credits",
+    "external_usage_included": false,
+    "google_default_quota_reference": {
+      "general_daily_units": 10000,
+      "search_calls_daily": 100,
+      "list": 1,
+      "search": 1,
+      "insert": 50,
+      "verified_on": "2026-11-26",
+      "source": "https://developers.google.com/youtube/data/determine_quota_cost"
+    }
+  },
+  "text": "Local weighted daily budget: 10000, spent today: 974, remaining: 9026. Not Google Cloud's quota dashboard.",
+  "error": null,
+  "quota": {
+    "spent": 0,
+    "remaining": 9026,
+    "cache_hits": 0
+  }
+}
+Canonical offline demonstration passed; no live API calls.

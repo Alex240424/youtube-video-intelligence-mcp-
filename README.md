@@ -79,10 +79,10 @@ Playlist creation requires explicit user confirmation.
 
 ## Project Status
 
-All 19 original task PRs are merged. The supplied main baseline is `da626f3` (PR #50, documentation cleanup); its post-merge offline CI passed. PR #51 includes the numeric-ID implementation at `dcdbdd4` and documentation reconciliation at `9f18d2d`. Offline PR CI passed on both commits. The reviewer confirmed the implementation, tests and reconciled verification counts. This status-only follow-up addresses the remaining wording clarification. Final independent approval and merge remain pending.
+**4 December 2026 — corrected academic submission candidate (v1.3.1 runtime; unreleased changes).** The supplied Git archive identifies commit `8ced628625469a47d2eb3514f5e3cde9cac7cf8f`. The archive's historical GitHub evidence is retained; remote approval, merge, CI and release tag were not independently verified in this audit.
 
-Start with the [execution guide](EXECUTION_GUIDE.md) for installation and recorded-mode verification. See the [final audit report](docs/final_audit_2026-12-02.md) for the new fixes, tests and outstanding release gates. Recorded-mode success does not establish final live acceptance or production readiness.
+Start with [SUBMISSION.md](SUBMISSION.md), then the [execution guide](EXECUTION_GUIDE.md). See the [current audit](docs/submission_audit_2026-12-04.md) for reproduced fixes, fresh offline checks and unresolved acceptance requirements. The [2 December report](docs/final_audit_2026-12-02.md) is historical evidence. Recorded-mode success does not establish live acceptance or production readiness.
 
 ## License
 
-To be decided by the team.
+No public license has been granted in the supplied project; retain this academic submission privately unless the team authorizes distribution.
