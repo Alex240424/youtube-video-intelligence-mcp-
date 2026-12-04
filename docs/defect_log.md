@@ -90,3 +90,27 @@ fault injection were not established by these tests.
 ## Final integration audit (2 December 2026)
 
 See [final audit report](final_audit_2026-12-02.md) for FINAL-01 through FINAL-06 and the numeric JSON-RPC ID follow-up, reproduced defects, repair scope and offline regression evidence. PR #51 includes the numeric-ID implementation at `dcdbdd4` and documentation reconciliation at `9f18d2d`. Offline PR CI passed on both commits. The reviewer confirmed the implementation, tests and reconciled verification counts. This status-only follow-up addresses the remaining wording clarification. Final independent approval and merge remain pending.
+
+
+## OAuth-only metadata cache regression (4 December 2026)
+
+| ID | Regression | Severity | Corrective action |
+|---|---|---|---|
+| R08 | OAuth-only video metadata cache accepted empty and partial responses | Medium | Cache only non-empty responses containing every requested video ID, with explicitly confirmed public privacy for every returned video. Add actual-provider regression tests using synthetic OAuth and httpx.MockTransport. |
+
+Final verification completed on 4 December 2026.
+
+- Independent Linux full suite: 287 tests and 101 subtests passed.
+- Focused Phase 4 suite: 59 tests and 6 subtests passed.
+- Independent OAuth cache checks: 13/13 passed.
+- Empty and partial video metadata responses are not cached.
+- Regression test confirmed to fail against the original buggy implementation.
+- Recorded benchmark: 420/420 calls passed.
+- All 5 local verification steps passed.
+- Concurrency, Brain, Agent Skills, documentation, and secret-scanning checks passed.
+- Local development worktree full suite: 286 passed, 1 skipped, 101 subtests passed.
+- No further source-code corrections were requested by the independent reviewer.
+
+The independent verification is complete. The change remains uncommitted
+and is awaiting team agreement before PR creation. Credentials, private
+review reports, and generated evidence files are excluded from the intended PR.

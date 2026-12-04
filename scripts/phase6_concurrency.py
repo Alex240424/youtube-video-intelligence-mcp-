@@ -43,7 +43,7 @@ def evaluate(rounds=10):
                     if counts[endpoint]==1: barrier.wait()
                     return httpx.Response(200,json={'items':[{'snippet':{'title':ns,'resourceId':{'channelId':'UC_'+ns},'publishedAt':'2024-01-01T00:00:00Z'}}]})
                 assert endpoint=='videos'
-                return httpx.Response(200,json={'items':[{'id':'abcdefghijk','snippet':{'title':ns,'channelId':'UC_'+ns,'channelTitle':ns},'contentDetails':{'duration':'PT5M'}}]})
+                return httpx.Response(200,json={'items':[{'id':'abcdefghijk','snippet':{'title':ns,'channelId':'UC_'+ns,'channelTitle':ns},'contentDetails':{'duration':'PT5M'},'status':{'privacyStatus':'public'}}]})
             # Same mock video ID, deliberately different session values as a cache isolation probe.
             with httpx.Client(base_url=BASE_URL,transport=httpx.MockTransport(handler)) as client:
                 provider=YouTubeProvider(api_key='mock-key',oauth_token=f'mock-{ns}',client=client)

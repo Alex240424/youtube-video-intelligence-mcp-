@@ -31,6 +31,106 @@ ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / 'tests' / 'fixtures'
 PLAN = {'topic':'quantum','total_duration_seconds':1800,'max_video_seconds':1200}
 
+
+
+class OAuthPublicMetadataCacheRegressionTests(unittest.TestCase):
+    """OAuth-only public metadata cache tests; all provider responses are synthetic."""
+
+    def _make_cache(self, privacy="public"):
+        from yt_mcp.models.video import Video
+        from yt_mcp.models.channel import Channel
+        from yt_mcp.models.untrusted import UntrustedText
+        from yt_mcp.providers.base import ProviderResult
+
+        class OAuthOnlyProvider:
+            api_key = None
+
+            def __init__(self):
+                self.video_calls = 0
+                self.channel_calls = 0
+                self.search_calls = 0
+
+            def get_videos(self, ids):
+                self.video_calls += 1
+                return ProviderResult(value=[
+                    Video(
+                        id="abcdefghijk",
+                        title=UntrustedText("Synthetic test video"),
+                        channel_id="UC_synthetic",
+                        channel_title=UntrustedText("Synthetic"),
+                        privacy=privacy,
+                    )
+                ])
+
+            def get_channels(self, *, ids=None, handle=None, username=None):
+                self.channel_calls += 1
+                return ProviderResult(value=[
+                    Channel(
+                        id="UC_synthetic",
+                        title=UntrustedText("Synthetic Test Channel"),
+                        uploads_playlist_id="UU_synthetic",
+                    )
+                ])
+
+            def search_videos(self, query, *, max_results=25, language=None):
+                self.search_calls += 1
+                return ProviderResult(value=["abcdefghijk"])
+
+        provider = OAuthOnlyProvider()
+        return provider, MemoryCache(provider)
+
+    def test_oauth_public_video_metadata_is_cached(self):
+        provider, cache = self._make_cache("public")
+        first = cache.get_videos(["abcdefghijk"])
+        second = cache.get_videos(["abcdefghijk"])
+
+        self.assertEqual(provider.video_calls, 1)
+        self.assertEqual(first.value, second.value)
+
+    def test_oauth_private_video_metadata_is_not_cached(self):
+        provider, cache = self._make_cache("private")
+        cache.get_videos(["abcdefghijk"])
+        cache.get_videos(["abcdefghijk"])
+
+        self.assertEqual(provider.video_calls, 2)
+
+    def test_oauth_unlisted_video_metadata_is_not_cached(self):
+        provider, cache = self._make_cache("unlisted")
+        cache.get_videos(["abcdefghijk"])
+        cache.get_videos(["abcdefghijk"])
+
+        self.assertEqual(provider.video_calls, 2)
+
+    def test_oauth_unknown_video_privacy_is_not_cached(self):
+        provider, cache = self._make_cache("unknown")
+        cache.get_videos(["abcdefghijk"])
+        cache.get_videos(["abcdefghijk"])
+
+        self.assertEqual(provider.video_calls, 2)
+
+    def test_oauth_public_channel_metadata_is_cached(self):
+        provider, cache = self._make_cache()
+
+        first = cache.get_channels(ids=["UC_synthetic"])
+        second = cache.get_channels(ids=["UC_synthetic"])
+
+        self.assertEqual(provider.channel_calls, 1)
+        self.assertEqual(len(first.value), 1)
+        self.assertEqual(first.value, second.value)
+        self.assertEqual(first.value[0].id, "UC_synthetic")
+        self.assertEqual(
+            first.value[0].title,
+            second.value[0].title,
+        )
+
+    def test_oauth_search_results_are_cached(self):
+        provider, cache = self._make_cache()
+        cache.search_videos("synthetic query")
+        cache.search_videos("synthetic query")
+
+        self.assertEqual(provider.search_calls, 1)
+
+
 class ValidationTests(unittest.TestCase):
     def invalid(self, tool, args, field, code='INVALID_INPUT'):
         p = FakeProvider(strict=True)
@@ -460,3 +560,110 @@ class CanonicalSkillTests(unittest.TestCase):
                 self.assertTrue(r.ok); self.assertFalse(r.data['results'])
             self.assertEqual(called,['get_video_details','find_similar_videos'] if seed_ok else ['get_video_details'])
             self.assertFalse(p._created_playlists)
+
+
+class OAuthOnlyLiveProviderCacheRegressionTests(unittest.TestCase):
+    """Exercise the real YouTubeProvider using synthetic OAuth HTTP responses."""
+
+    @staticmethod
+    def _video(video_id, privacy):
+        item = {
+            "id": video_id,
+            "snippet": {
+                "title": "Synthetic video",
+                "channelId": "UC_synthetic",
+                "channelTitle": "Synthetic channel",
+            },
+            "contentDetails": {"duration": "PT5M"},
+        }
+
+        if privacy is not None:
+            item["status"] = {"privacyStatus": privacy}
+
+        return item
+
+    def _run_video_case(self, items, requested_ids, expected_requests):
+        seen = []
+
+        def handler(request):
+            seen.append(request)
+
+            self.assertEqual(request.method, "GET")
+            self.assertTrue(request.url.path.endswith("/videos"))
+            self.assertEqual(
+                request.headers["Authorization"],
+                "Bearer synthetic-only",
+            )
+            self.assertNotIn("key", request.url.params)
+
+            return httpx.Response(200, json={"items": items})
+
+        with (
+            patch.dict(os.environ, {"YT_API_KEY": ""}),
+            patch(
+                "yt_mcp.providers.live.windows_user_api_key",
+                return_value=None,
+            ),
+            httpx.Client(
+                base_url=BASE_URL,
+                transport=httpx.MockTransport(handler),
+            ) as client,
+        ):
+            provider = YouTubeProvider(
+                oauth_token="synthetic-only",
+                client=client,
+            )
+
+            self.assertIsNone(provider.api_key)
+            cache = MemoryCache(provider)
+
+            first = cache.get_videos(requested_ids)
+            second = cache.get_videos(requested_ids)
+
+            self.assertEqual(first.value, second.value)
+            self.assertEqual(len(seen), expected_requests)
+
+            expected_hits = 1 if expected_requests == 1 else 0
+            self.assertEqual(cache.hits_today, expected_hits)
+
+    def test_actual_provider_caches_complete_public_response(self):
+        self._run_video_case(
+            [self._video("abcdefghijk", "public")],
+            ["abcdefghijk"],
+            expected_requests=1,
+        )
+
+    def test_actual_provider_does_not_cache_empty_response(self):
+        self._run_video_case(
+            [],
+            ["abcdefghijk"],
+            expected_requests=2,
+        )
+
+    def test_actual_provider_does_not_cache_partial_response(self):
+        self._run_video_case(
+            [self._video("abcdefghijk", "public")],
+            ["abcdefghijk", "lmnopqrstuv"],
+            expected_requests=2,
+        )
+
+    def test_actual_provider_does_not_cache_private_response(self):
+        self._run_video_case(
+            [self._video("abcdefghijk", "private")],
+            ["abcdefghijk"],
+            expected_requests=2,
+        )
+
+    def test_actual_provider_does_not_cache_unlisted_response(self):
+        self._run_video_case(
+            [self._video("abcdefghijk", "unlisted")],
+            ["abcdefghijk"],
+            expected_requests=2,
+        )
+
+    def test_actual_provider_does_not_cache_unknown_privacy(self):
+        self._run_video_case(
+            [self._video("abcdefghijk", None)],
+            ["abcdefghijk"],
+            expected_requests=2,
+        )

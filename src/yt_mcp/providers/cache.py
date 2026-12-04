@@ -55,9 +55,6 @@ class MemoryCache:
 
     def set(self, key: str, value: Any, ttl: int) -> None:
         self.purge_expired()
-        from yt_mcp.providers.live import YouTubeProvider
-        if isinstance(self.provider, YouTubeProvider) and not self.provider.api_key:
-            return  # OAuth-only responses may contain private data.
         now = datetime.now(timezone.utc).timestamp()
         if ttl > 0:
             self.store[key] = (now + ttl, value)
@@ -72,10 +69,38 @@ class MemoryCache:
         key = self._hash_key("videos", sorted(ids))
         cached = self.get(key)
         if cached is not None:
-            return ProviderResult(value=cached, calls=[CallRecord(method="videos.list", units=0, cache_hit=True)])
+            return ProviderResult(
+                value=cached,
+                calls=[
+                    CallRecord(
+                        method="videos.list",
+                        units=0,
+                        cache_hit=True,
+                    )
+                ],
+            )
 
         res = self.provider.get_videos(ids)
-        self.set(key, res.value, self.public_ttl)
+
+        # Cache only complete, non-empty responses containing explicitly
+        # public metadata for every requested video.
+        requested_ids = set(ids)
+        returned_ids = {video.id for video in res.value}
+
+        complete_response = (
+            bool(requested_ids)
+            and bool(res.value)
+            and requested_ids == returned_ids
+        )
+
+        all_public = all(
+            video.privacy == "public"
+            for video in res.value
+        )
+
+        if complete_response and all_public:
+            self.set(key, res.value, self.public_ttl)
+
         return res
 
     def get_channels(
